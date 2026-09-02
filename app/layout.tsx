@@ -15,19 +15,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Making Atlas — Cooking, made understandable.',
-  description: 'A welcoming cooking encyclopedia with recipes, techniques, practical advice, troubleshooting, and tools—plus photography, video, and drawing to come.',
+  title: 'Cooking Atlas — Making Atlas',
+  description: 'A concise cooking reference for techniques, ingredients, recipes, advice, troubleshooting, and kitchen tools.',
   metadataBase: new URL(siteUrl),
   openGraph: {
-    title: 'Making Atlas — Cooking, made understandable.',
-    description: 'Recipes, techniques, advice, troubleshooting, and tools for more confident cooking.',
+    title: 'Cooking Atlas — Making Atlas',
+    description: 'Techniques, ingredients, recipes, advice, troubleshooting, and kitchen tools.',
     type: 'website',
     images: [{ url: new URL('/og.png', siteUrl).toString(), width: 1731, height: 909, alt: 'Making Atlas — a warm field guide for curious makers' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Making Atlas — Cooking, made understandable.',
-    description: 'Recipes, techniques, advice, troubleshooting, and tools for more confident cooking.',
+    title: 'Cooking Atlas — Making Atlas',
+    description: 'Techniques, ingredients, recipes, advice, troubleshooting, and kitchen tools.',
     images: [new URL('/og.png', siteUrl).toString()],
   },
 };
@@ -39,6 +39,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <meta name="theme-color" content="#f4f1eb" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
