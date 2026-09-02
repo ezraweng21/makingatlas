@@ -81,8 +81,14 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { @apply scroll-smooth font-sans; }
-  body { @apply bg-background text-foreground; }
+  body {
+    @apply bg-background text-foreground;
+    background-image: radial-gradient(circle at 8% 4%, rgba(213, 176, 146, .12), transparent 25%), radial-gradient(circle at 94% 18%, rgba(101, 132, 112, .08), transparent 23%);
+    background-attachment: fixed;
+  }
   a, button { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 }
 
 @layer components {
@@ -92,7 +98,23 @@
     background-image: linear-gradient(to right, rgba(72, 55, 39, .035) 1px, transparent 1px), linear-gradient(to bottom, rgba(72, 55, 39, .035) 1px, transparent 1px);
     background-size: 28px 28px;
     mask-image: linear-gradient(to bottom, black, transparent 90%);
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 90%);
   }
 }
 
 ::selection { background: #ddad8d; color: #292720; }
+
+@keyframes soft-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .soft-enter { animation: soft-enter .65s cubic-bezier(.2,.7,.2,1) both; }
+  .soft-enter-delayed { animation-delay: .09s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

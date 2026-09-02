@@ -15,19 +15,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Making Atlas — Learn the craft. Make it your own.',
-  description: 'A warm, practical field guide to cooking, photography, video, and drawing.',
+  title: 'Making Atlas — Cooking, made understandable.',
+  description: 'A welcoming cooking encyclopedia with recipes, techniques, practical advice, troubleshooting, and tools—plus photography, video, and drawing to come.',
   metadataBase: new URL(siteUrl),
   openGraph: {
-    title: 'Making Atlas — Learn the craft. Make it your own.',
-    description: 'A warm, practical field guide to cooking, photography, video, and drawing.',
+    title: 'Making Atlas — Cooking, made understandable.',
+    description: 'Recipes, techniques, advice, troubleshooting, and tools for more confident cooking.',
     type: 'website',
     images: [{ url: new URL('/og.png', siteUrl).toString(), width: 1731, height: 909, alt: 'Making Atlas — a warm field guide for curious makers' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Making Atlas — Learn the craft. Make it your own.',
-    description: 'A warm, practical field guide to cooking, photography, video, and drawing.',
+    title: 'Making Atlas — Cooking, made understandable.',
+    description: 'Recipes, techniques, advice, troubleshooting, and tools for more confident cooking.',
     images: [new URL('/og.png', siteUrl).toString()],
   },
 };
