@@ -209,6 +209,58 @@
     @apply flex flex-col justify-between gap-4 border border-border bg-card p-4 sm:flex-row sm:items-center sm:p-5;
   }
 
+  .daily-card {
+    @apply flex flex-col justify-between gap-4 border border-primary/25 bg-[#f1e6dc] p-4 sm:flex-row sm:items-start;
+  }
+
+  .daily-mark {
+    @apply grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground;
+  }
+
+  .course-accordion {
+    @apply border-b border-border;
+  }
+
+  .course-module {
+    @apply border-b border-border last:border-b-0;
+  }
+
+  .course-content {
+    @apply ml-10 pb-5 pr-1;
+  }
+
+  .course-lessons {
+    @apply border border-border bg-card;
+  }
+
+  .course-lessons-head {
+    @apply flex items-center justify-between border-b border-border bg-secondary/60 px-3 py-2 text-[10px] font-semibold uppercase tracking-[.08em] text-muted-foreground;
+  }
+
+  .course-lesson {
+    @apply flex w-full min-w-0 items-start gap-3 border-b border-border px-3 py-3 text-left transition-colors last:border-b-0 hover:bg-secondary/60;
+  }
+
+  .course-lesson strong {
+    @apply block text-sm font-semibold text-foreground;
+  }
+
+  .course-lesson small {
+    @apply mt-0.5 line-clamp-2 block text-xs font-normal leading-4 text-muted-foreground;
+  }
+
+  .lesson-index {
+    @apply min-w-6 pt-0.5 font-mono text-[10px] text-primary;
+  }
+
+  .lesson-meta {
+    @apply flex shrink-0 items-center gap-1 pt-0.5 text-[10px] text-muted-foreground;
+  }
+
+  .lesson-work {
+    @apply grid gap-5 border-t border-border pt-4 md:grid-cols-2;
+  }
+
   .journey-list {
     @apply divide-y divide-border;
   }

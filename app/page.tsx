@@ -17,12 +17,14 @@ import {
   Clock3,
   Compass,
   ExternalLink,
+  GraduationCap,
   Globe2,
   Leaf,
   Library,
   Loader2,
   MessageCircle,
   PencilLine,
+  RefreshCw,
   Search,
   Send,
   Sparkles,
@@ -31,6 +33,7 @@ import {
 
 import { AtlasEntry, SubjectId, subjectOrder, subjects } from './atlas-data';
 import { Button } from '@/components/ui/button';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Input } from '@/components/ui/input';
 import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -39,6 +42,74 @@ type ChatMessage = { id: number; role: 'user' | 'assistant'; text: string; sourc
 type RecipeResult = { source: 'Wikibooks' | 'Internet Archive'; title: string; description: string; url: string; meta: string };
 
 const subjectIcons = { cooking: ChefHat, photography: Camera, video: Video, drawing: PencilLine };
+
+type DailyDiscovery = { label: string; title: string; fact: string; prompt: string; entry: string };
+
+const dailyDiscoveries: Record<SubjectId, DailyDiscovery[]> = {
+  cooking: [
+    { label: 'Dish of the day', title: 'Jollof rice', fact: 'Jollof is a celebrated West African rice dish with meaningful country, regional, and household variations. Its identity is tied to place—not a single neutral master recipe.', prompt: 'Try this: compare how two cooks from different West African countries build the tomato-pepper base, then cook one version faithfully.', entry: 'West African cooking: grains, stews, greens, and deep seasoning' },
+    { label: 'Cuisine note', title: 'Mole is a family, not one sauce', fact: 'Mexican moles range widely in color, ingredients, texture, and use. Chiles, seeds, nuts, fruit, herbs, spices, and chocolate may appear, but no one item defines every mole.', prompt: 'Try this: toast one dried chile and compare its aroma before and after soaking.', entry: 'Mexican cooking: maize, chiles, beans, and regions' },
+    { label: 'Dish of the day', title: 'Injera and wot', fact: 'In Ethiopian and Eritrean meals, fermented injera works as bread, plate, and utensil. Its acidity also balances richly seasoned stews and vegetable dishes.', prompt: 'Try this: make a lentil wot and pay attention to how time transforms the onion base.', entry: 'Ethiopian and Eritrean cooking: injera and layered stews' },
+    { label: 'Technique fact', title: 'Steam is hotter than it looks', fact: 'Steam transfers heat efficiently when it condenses on food. Crowding and repeatedly lifting the lid interrupt that steady environment.', prompt: 'Try this: steam the same vegetable in two equal batches and remove each at a different texture.', entry: 'Steam without making food soggy' },
+    { label: 'Ingredient fact', title: 'Chile seeds are not the main heat source', fact: 'Most capsaicin is produced in the pale inner tissue that holds the seeds. Seeds can pick up capsaicin through contact, but removing only the seeds does not reliably remove the heat.', prompt: 'Try this: taste a tiny cooked sample of outer flesh and inner membrane separately.', entry: 'Chiles: heat, fruit, and aroma' },
+    { label: 'Cuisine note', title: 'Kimchi means more than cabbage', fact: 'Kimchi names a large family of Korean fermented or seasoned vegetables. Ingredients, seasoning, fermentation, and serving purpose vary with region and season.', prompt: 'Try this: compare a fresh, lightly fermented, and mature kimchi and note texture, acidity, and aroma.', entry: 'Korean cooking: fermentation, banchan, and balance' },
+    { label: 'Dish of the day', title: 'Okonomiyaki', fact: 'Okonomiyaki is a Japanese savory pancake with notable regional styles, including Osaka- and Hiroshima-associated approaches with different assembly methods.', prompt: 'Try this: focus on controlling cabbage moisture and browning before experimenting with toppings.', entry: 'Japanese cooking: seasonality, dashi, and contrast' },
+  ],
+  photography: [
+    { label: 'Photo prompt', title: 'One window, four moods', fact: 'The apparent size and direction of a light source shape shadow transitions more than a camera brand does.', prompt: 'Try this: photograph one face looking toward, across, and away from a window; make the fourth frame with a white reflector.', entry: 'Read natural light' },
+    { label: 'Seeing exercise', title: 'Photograph the negative space', fact: 'Empty areas are active parts of a composition: they create scale, pause, direction, and isolation.', prompt: 'Try this: make 12 frames in which the subject occupies less than one quarter of the image.', entry: 'Compose with visual hierarchy' },
+    { label: 'Craft fact', title: 'Perspective comes from position', fact: 'Moving the camera changes spatial relationships. Changing focal length from the same position mainly changes framing.', prompt: 'Try this: match your subject size with a wide and long lens by moving your feet; compare the background.', entry: 'Choose a lens by perspective' },
+    { label: 'Photo prompt', title: 'Freeze, pan, blur', fact: 'There is no universally correct shutter speed for motion; the right value depends on the subject, direction, distance, and intended effect.', prompt: 'Try this: photograph one moving subject three ways—frozen, panned, and deliberately blurred.', entry: 'Photograph motion intentionally' },
+    { label: 'Editing exercise', title: 'Build a contact sheet', fact: 'Reviewing related frames together reveals habits and near-misses that are invisible when you judge images one by one.', prompt: 'Try this: select 36 frames, mark six, then write one sentence about why each survived.', entry: 'Build a cohesive photo series' },
+    { label: 'Photo prompt', title: 'Clean the edges', fact: 'Small edge collisions and bright background details can pull attention away from the subject even when focus and exposure are correct.', prompt: 'Try this: make ten frames without zooming; improve each only by changing position.', entry: 'Find cleaner backgrounds' },
+  ],
+  video: [
+    { label: 'Film craft fact', title: 'The Kuleshov effect', fact: 'Viewers infer meaning from the relationship between adjacent shots. The same neutral expression can feel different after a different preceding image.', prompt: 'Try this: cut one neutral reaction after three different shots and compare the perceived emotion.', entry: 'Edit for cause and effect' },
+    { label: 'Sound exercise', title: 'Record room tone', fact: 'A short recording of a location without dialogue helps bridge edits and keeps the sound bed from dropping into distracting silence.', prompt: 'Try this: record 30 seconds in every location and monitor it with headphones.', entry: 'Record clean dialogue' },
+    { label: 'Editing exercise', title: 'Let sound cross the cut', fact: 'A J-cut introduces the next scene’s sound early; an L-cut lets the previous scene’s sound continue. Both can smooth or reshape a transition.', prompt: 'Try this: recut one dialogue exchange with a straight cut, J-cut, and L-cut.', entry: 'Edit for cause and effect' },
+    { label: 'Production prompt', title: 'Five-shot sequence', fact: 'Coverage becomes useful when each shot has a distinct editorial purpose, not simply a different angle.', prompt: 'Try this: film a simple task as wide, medium, close detail, point-of-view, and result.', entry: 'Create a shot list that helps' },
+    { label: 'Camera exercise', title: 'Motivate the movement', fact: 'A stable frame is often clearer than movement without a storytelling reason. Movement works best when it reveals, follows, or changes emphasis.', prompt: 'Try this: make the same action once locked-off and once handheld; keep only the stronger choice.', entry: 'Handheld camera movement' },
+    { label: 'Color exercise', title: 'Match before you style', fact: 'Creative grading is easier after exposure, white balance, and contrast relationships are consistent between adjacent shots.', prompt: 'Try this: match three angles from one scene in grayscale before adjusting color.', entry: 'Color correction before grading' },
+  ],
+  drawing: [
+    { label: 'Drawing prompt', title: 'See the negative shapes', fact: 'The spaces around and between objects are measurable shapes. Comparing them can expose proportion errors without naming every object part.', prompt: 'Try this: draw a chair by focusing on the enclosed spaces between its legs and supports.', entry: 'See and simplify shapes' },
+    { label: 'Practice prompt', title: 'One object, five viewpoints', fact: 'Construction becomes durable when you can rotate a subject mentally instead of copying only one contour.', prompt: 'Try this: reduce a mug to cylinders and boxes, then draw it from five imagined camera heights.', entry: 'Construct objects from simple forms' },
+    { label: 'Value exercise', title: 'Use only three values', fact: 'A clear light, middle, and dark grouping can describe form and focus more effectively than continuous soft shading.', prompt: 'Try this: simplify a still life into white, middle gray, and black with no blending.', entry: 'Separate light from shadow' },
+    { label: 'Line exercise', title: 'Ghost, then commit', fact: 'Confident lines come from planning the motion, rehearsing it above the page, and making one deliberate stroke.', prompt: 'Try this: draw 20 pairs of dots and connect them with one stroke each.', entry: 'Train confident lines' },
+    { label: 'Figure prompt', title: 'Capture the action first', fact: 'Gesture drawing prioritizes the figure’s direction, rhythm, balance, and weight before anatomy or contour detail.', prompt: 'Try this: make ten 60-second poses using only action lines and simple masses.', entry: 'Gesture: action before anatomy' },
+    { label: 'Perspective prompt', title: 'Find eye level', fact: 'The horizon represents eye level. Objects above it reveal undersides differently from objects below it, even when no landscape horizon is visible.', prompt: 'Try this: draw six boxes crossing the horizon and check which planes should be visible.', entry: 'One-point perspective' },
+  ],
+};
+
+const courseCategories: Record<SubjectId, string[][]> = {
+  cooking: [['Basics'], ['Ingredients'], ['Techniques'], ['Recipes'], ['Cuisines'], ['Troubleshooting', 'Reference']],
+  photography: [['Camera', 'Exposure'], ['Composition'], ['Light'], ['Genres'], ['Editing'], ['Editing', 'Genres']],
+  video: [['Story', 'Camera'], ['Story', 'Camera'], ['Lighting', 'Audio'], ['Editing'], ['Delivery', 'Editing'], ['Story', 'Delivery']],
+  drawing: [['Fundamentals'], ['Form'], ['Perspective'], ['Light'], ['Figure'], ['Practice']],
+};
+
+function courseLessons(subjectId: SubjectId, stageIndex: number) {
+  const subject = subjects[subjectId];
+  const categories = courseCategories[subjectId][stageIndex];
+  const matches = subject.entries.filter((entry) => categories.includes(entry.category));
+  const offset = stageIndex === 5 && matches.length > 8 ? Math.max(0, matches.length - 8) : 0;
+  return matches.slice(offset, offset + 8);
+}
+
+function practiceBrief(subjectId: SubjectId, entry: AtlasEntry) {
+  if (subjectId === 'cooking') return entry.category === 'Ingredients' ? `Use ${entry.title.split(':')[0].toLowerCase()} in two comparable preparations. Change one variable, taste side by side, and record what the ingredient contributes.` : entry.category === 'Cuisines' ? 'Choose one named dish from the region, learn who the recipe comes from, cook it once as written, and record the technique and flavor structure before adapting it.' : `Repeat one small application of this lesson twice. Change only one variable on the second attempt and compare flavor, texture, timing, and recovery.`;
+  if (subjectId === 'photography') return 'Make a controlled 12-frame study. Hold the subject and location steady, vary only the lesson’s main decision, then review the frames together and label the cause of each miss.';
+  if (subjectId === 'video') return 'Plan a 30–60 second sequence that isolates this skill. Capture a safe version and one deliberate variation, edit both, then compare clarity, emotion, sound, and pacing.';
+  return 'Warm up for five minutes, make three focused studies from reference or observation, then apply the same idea once from imagination. Circle one error to address next time.';
+}
+
+function reviewQuestions(entry: AtlasEntry) {
+  return [
+    `What result is “${entry.title}” meant to control?`,
+    `Which visible or sensory cue would tell you to adjust your approach?`,
+    `How would you apply this lesson in a different project without copying the example?`,
+  ];
+}
 
 const broadSearchTargets = [
   { name: 'Google', url: (query: string) => `https://www.google.com/search?q=${encodeURIComponent(`${query} recipe`)}` },
@@ -160,6 +231,8 @@ export default function Home() {
   const [recipeResults, setRecipeResults] = useState<RecipeResult[]>([]);
   const [archiveResults, setArchiveResults] = useState<RecipeResult[]>([]);
   const [recipeStatus, setRecipeStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [dayIndex, setDayIndex] = useState(0);
+  const [dailyOffset, setDailyOffset] = useState(0);
   const searchRef = useRef<HTMLInputElement>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const defaultRecipeLoaded = useRef(false);
@@ -170,6 +243,8 @@ export default function Home() {
   const completedCount = subject.journey.filter((step) => completedSteps.includes(step.id)).length;
   const progressValue = Math.round((completedCount / subject.journey.length) * 100);
   const nextStep = subject.journey.find((step) => !completedSteps.includes(step.id)) ?? subject.journey[subject.journey.length - 1];
+  const discoveryList = dailyDiscoveries[subjectId];
+  const dailyDiscovery = discoveryList[(dayIndex + dailyOffset) % discoveryList.length];
 
   const counts = useMemo(() => Object.fromEntries(categories.map((category) => [
     category,
@@ -203,6 +278,8 @@ export default function Home() {
 
   useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages, assistantOpen]);
 
+  useEffect(() => { setDayIndex(Math.floor(Date.now() / 86_400_000)); }, []);
+
   useEffect(() => {
     if (subjectId === 'cooking' && !defaultRecipeLoaded.current) {
       defaultRecipeLoaded.current = true;
@@ -219,6 +296,7 @@ export default function Home() {
     setActiveDiagnosis(0);
     setMessages([assistantWelcome(nextId)]);
     setLastQuestion('');
+    setDailyOffset(0);
   }
 
   function toggleJourneyStep(stepId: string) {
@@ -329,25 +407,44 @@ export default function Home() {
               <Button size="sm" onClick={() => openEntry(subject.entries[0].title)}>Open first guide <ArrowRight className="size-3.5" /></Button>
             </section>
 
+            <section className="daily-card mt-4" aria-labelledby="daily-discovery-title">
+              <div className="flex min-w-0 flex-1 gap-3">
+                <span className="daily-mark" aria-hidden="true"><Sparkles className="size-4" /></span>
+                <div className="min-w-0"><p className="section-label text-primary">Today in the Atlas · {dailyDiscovery.label}</p><h2 id="daily-discovery-title" className="mt-1 text-lg font-semibold">{dailyDiscovery.title}</h2><p className="mt-1 text-sm leading-5 text-muted-foreground">{dailyDiscovery.fact}</p><p className="mt-2 text-sm leading-5"><strong>Try it:</strong> {dailyDiscovery.prompt.replace(/^Try this:\s*/i, '')}</p></div>
+              </div>
+              <div className="flex shrink-0 gap-2 sm:flex-col">
+                <Button variant="outline" size="sm" onClick={() => openEntry(dailyDiscovery.entry)}>Open lesson</Button>
+                <Button variant="ghost" size="sm" onClick={() => setDailyOffset((current) => current + 1)}><RefreshCw className="size-3.5" /> Another</Button>
+              </div>
+            </section>
+
             <section id="journey" className="mt-7 scroll-mt-20">
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-3">
-                <div><p className="section-label">Progression</p><h2 className="mt-1 text-xl font-semibold">Your {subject.name.toLowerCase()} journey</h2></div>
+                <div><div className="flex items-center gap-2"><GraduationCap className="size-4 text-primary" /><p className="section-label">Guided course</p></div><h2 className="mt-1 text-xl font-semibold">{subject.name} curriculum</h2><p className="mt-1 text-sm text-muted-foreground">Six modules with ordered lessons, practice work, and a clear readiness check.</p></div>
                 <div className="min-w-[190px]"><Progress value={progressValue}><ProgressLabel>Stages complete</ProgressLabel><ProgressValue>{completedCount}/{subject.journey.length}</ProgressValue></Progress></div>
               </div>
-              <ol className="journey-list">
+              <Accordion key={subjectId} defaultValue={[nextStep.id]} className="course-accordion">
                 {subject.journey.map((step, index) => {
                   const complete = completedSteps.includes(step.id);
                   const current = step.id === nextStep.id;
-                  return <li key={step.id} className={`journey-step ${complete ? 'journey-step-complete' : ''}`}>
-                    <button type="button" onClick={() => toggleJourneyStep(step.id)} aria-pressed={complete} aria-label={`${complete ? 'Mark incomplete' : 'Mark complete'}: ${step.title}`} className="journey-check">{complete ? <CheckCircle2 className="size-5" /> : <Circle className="size-5" />}</button>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="text-xs font-semibold text-primary">{step.stage}</span><h3 className="text-base font-semibold">{step.title}</h3>{current && <span className="current-badge">Next</span>}<span className="ml-auto text-xs text-muted-foreground">{step.duration}</span></div>
-                      <p className="mt-1 text-sm leading-5 text-muted-foreground">{step.objective}</p>
-                      <div className="mt-2 grid gap-2 sm:grid-cols-2"><p className="journey-note"><strong>Do:</strong> {step.project}</p><p className="journey-note"><strong>Advance when:</strong> {step.checkpoint}</p></div>
+                  const lessons = courseLessons(subjectId, index);
+                  return <AccordionItem key={step.id} value={step.id} className={`course-module ${complete ? 'journey-step-complete' : ''}`}>
+                    <div className="flex items-start gap-2">
+                      <button type="button" onClick={() => toggleJourneyStep(step.id)} aria-pressed={complete} aria-label={`${complete ? 'Mark incomplete' : 'Mark complete'}: ${step.title}`} className="journey-check">{complete ? <CheckCircle2 className="size-5" /> : <Circle className="size-5" />}</button>
+                      <AccordionTrigger className="min-w-0 py-3 hover:no-underline">
+                        <span className="min-w-0 flex-1 pr-3"><span className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="text-xs font-semibold text-primary">Module {index + 1}</span><span className="text-base font-semibold text-foreground">{step.title}</span>{current && <span className="current-badge">Next</span>}</span><span className="mt-1 block text-sm font-normal leading-5 text-muted-foreground">{step.objective}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{lessons.length} lessons · {step.duration}</span></span>
+                      </AccordionTrigger>
                     </div>
-                  </li>;
+                    <AccordionContent className="course-content">
+                      <div className="course-lessons">
+                        <div className="course-lessons-head"><span>Ordered lessons</span><span>{lessons.length} topics</span></div>
+                        {lessons.map((entry, lessonIndex) => <button key={entry.title} type="button" onClick={() => openEntry(entry.title)} className="course-lesson"><span className="lesson-index">{index + 1}.{lessonIndex + 1}</span><span className="min-w-0 flex-1"><strong>{entry.title}</strong><small>{entry.summary}</small></span><span className="lesson-meta">{entry.time}<ChevronRight className="size-3" /></span></button>)}
+                      </div>
+                      <div className="mt-3 grid gap-2 sm:grid-cols-2"><p className="journey-note"><strong>Module assignment:</strong> {step.project}</p><p className="journey-note"><strong>Ready to advance when:</strong> {step.checkpoint}</p></div>
+                    </AccordionContent>
+                  </AccordionItem>;
                 })}
-              </ol>
+              </Accordion>
             </section>
 
             {subjectId === 'cooking' && <section className="archive-panel mt-8" aria-labelledby="recipe-discovery-title">
@@ -389,7 +486,8 @@ export default function Home() {
 
             <section id="topic-detail" className="entry-detail scroll-mt-20" aria-live="polite">
               <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold text-primary">{selectedEntry.category} · {selectedEntry.kind} · {selectedEntry.time}</p><h2 className="mt-1 text-xl font-semibold">{selectedEntry.title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{selectedEntry.summary}</p></div><Button variant="outline" size="sm" onClick={() => { setAssistantOpen(true); askAtlas(`What should I know about ${selectedEntry.title}?`); }}><MessageCircle className="size-3.5" /> Ask about this</Button></div>
-              <div className="mt-4 grid gap-5 sm:grid-cols-[1fr_210px]"><div><h3 className="section-label">Key decisions</h3><ol className="mt-2 space-y-2">{selectedEntry.points.map((point, index) => <li key={point} className="flex gap-2.5 text-sm leading-5"><span className="detail-number">{index + 1}</span><span>{point}</span></li>)}</ol></div><div><h3 className="section-label">Continue with</h3><div className="mt-2 space-y-1">{selectedEntry.related.map((title) => <button key={title} type="button" onClick={() => openEntry(title)} className="related-link">{title}<ChevronRight className="size-3 shrink-0" /></button>)}</div></div></div>
+              <div className="mt-4 grid gap-5 sm:grid-cols-[1fr_220px]"><div><h3 className="section-label">Learning objectives</h3><ol className="mt-2 space-y-2">{selectedEntry.points.map((point, index) => <li key={point} className="flex gap-2.5 text-sm leading-5"><span className="detail-number">{index + 1}</span><span>{point}</span></li>)}</ol></div><div><h3 className="section-label">Continue with</h3><div className="mt-2 space-y-1">{selectedEntry.related.map((title) => <button key={title} type="button" onClick={() => openEntry(title)} className="related-link">{title}<ChevronRight className="size-3 shrink-0" /></button>)}</div></div></div>
+              <div className="lesson-work mt-5"><div><p className="section-label text-primary">Guided practice</p><p className="mt-1 text-sm leading-6">{practiceBrief(subjectId, selectedEntry)}</p></div><div><p className="section-label">Check your understanding</p><ol className="mt-2 space-y-1.5">{reviewQuestions(selectedEntry).map((question, index) => <li key={question} className="flex gap-2 text-xs leading-5 text-muted-foreground"><span className="font-mono text-primary">{index + 1}</span><span>{question}</span></li>)}</ol></div></div>
             </section>
           </div>
 
