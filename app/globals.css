@@ -126,6 +126,10 @@
     @apply flex min-w-0 items-start gap-3 py-4;
   }
 
+  .content-row-selected {
+    @apply -mx-2 bg-card px-2;
+  }
+
   .icon-button {
     @apply grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground transition-[color,background-color] hover:bg-secondary hover:text-foreground;
   }
@@ -146,6 +150,61 @@
 
   .problem-chip-active { @apply border-primary bg-primary text-primary-foreground hover:border-primary hover:text-primary-foreground; }
   .mini-button { @apply grid size-6 place-items-center rounded border border-border bg-card text-muted-foreground hover:text-foreground; }
+
+  .ask-nav-button {
+    @apply flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-primary/30 bg-primary/8 px-2.5 text-xs font-medium text-primary transition-[color,background-color,border-color] hover:border-primary/50 hover:bg-primary/12;
+  }
+
+  .ask-atlas-card {
+    @apply border border-primary/25 bg-[#f1e6dc] p-4;
+  }
+
+  .ask-suggestion {
+    @apply flex w-full items-center justify-between gap-2 py-1 text-left text-xs text-muted-foreground transition-colors hover:text-foreground;
+  }
+
+  .entry-detail {
+    @apply mt-6 border border-border bg-card p-4 sm:p-5;
+  }
+
+  .detail-number {
+    @apply grid size-5 shrink-0 place-items-center rounded-full bg-secondary text-[10px] font-semibold tabular-nums;
+  }
+
+  .related-link {
+    @apply flex w-full items-start justify-between gap-2 py-1.5 text-left text-xs leading-4 text-muted-foreground transition-colors hover:text-primary;
+  }
+
+  .path-row {
+    @apply flex w-full items-center gap-3 py-3 text-left transition-colors hover:bg-card;
+  }
+
+  .path-index {
+    @apply font-mono text-[11px] text-muted-foreground;
+  }
+
+  .chat-scroll { overscroll-behavior: contain; }
+
+  .chat-message {
+    @apply max-w-[92%] border p-3;
+  }
+
+  .chat-message-user {
+    @apply ml-auto border-primary bg-primary text-primary-foreground;
+  }
+
+  .chat-message-assistant {
+    @apply border-border bg-background text-foreground;
+  }
+
+  .chat-role {
+    @apply text-[10px] font-semibold uppercase tracking-[.08em] opacity-60;
+  }
+
+  .source-pill {
+    @apply inline-flex max-w-full items-center gap-1 rounded-md border border-border bg-card px-2 py-1 text-left text-[11px] leading-4 text-foreground transition-colors hover:border-primary hover:text-primary;
+  }
+
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
   .tabular-nums { font-variant-numeric: tabular-nums; }

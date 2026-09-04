@@ -16,18 +16,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'Cooking Atlas — Making Atlas',
-  description: 'A concise cooking reference for techniques, ingredients, recipes, advice, troubleshooting, and kitchen tools.',
+  description: 'A searchable cooking reference with techniques, ingredients, recipes, troubleshooting, learning paths, kitchen tools, and Ask Atlas.',
   metadataBase: new URL(siteUrl),
   openGraph: {
     title: 'Cooking Atlas — Making Atlas',
-    description: 'Techniques, ingredients, recipes, advice, troubleshooting, and kitchen tools.',
+    description: 'Search cooking techniques, ingredients, recipes, troubleshooting, learning paths, and Ask Atlas for a direct answer.',
     type: 'website',
     images: [{ url: new URL('/og.png', siteUrl).toString(), width: 1731, height: 909, alt: 'Making Atlas — a warm field guide for curious makers' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Cooking Atlas — Making Atlas',
-    description: 'Techniques, ingredients, recipes, advice, troubleshooting, and kitchen tools.',
+    description: 'Search cooking techniques, ingredients, recipes, troubleshooting, learning paths, and Ask Atlas for a direct answer.',
     images: [new URL('/og.png', siteUrl).toString()],
   },
 };
