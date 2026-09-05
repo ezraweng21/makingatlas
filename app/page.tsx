@@ -21,6 +21,7 @@ import {
   Loader2,
   MessageCircle,
   PencilLine,
+  PlayCircle,
   RefreshCw,
   Search,
   Send,
@@ -34,6 +35,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Input } from '@/components/ui/input';
 import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { createGuideArticle } from './guide-content';
 
 type ChatMessage = { id: number; role: 'user' | 'assistant'; text: string; sources?: string[] };
 type RecipeResult = { source: 'Wikibooks' | 'Internet Archive'; title: string; description: string; url: string; meta: string };
@@ -268,6 +270,7 @@ export default function Home() {
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
   const [activeDiagnosis, setActiveDiagnosis] = useState(0);
   const [assistantOpen, setAssistantOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [assistantInput, setAssistantInput] = useState('');
   const [lastQuestion, setLastQuestion] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([assistantWelcome('cooking')]);
@@ -290,6 +293,7 @@ export default function Home() {
   const nextStep = subject.journey.find((step) => !completedSteps.includes(step.id)) ?? subject.journey[subject.journey.length - 1];
   const discoveryList = dailyDiscoveries[subjectId];
   const dailyDiscovery = discoveryList[(dayIndex + dailyOffset) % discoveryList.length];
+  const guideArticle = createGuideArticle(subjectId, selectedEntry);
 
   const counts = useMemo(() => Object.fromEntries(categories.map((category) => [
     category,
@@ -363,7 +367,7 @@ export default function Home() {
 
   function openEntry(title: string) {
     setSelectedTitle(title);
-    requestAnimationFrame(() => document.querySelector('#topic-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    setGuideOpen(true);
   }
 
   function filterFor(term: string) {
@@ -534,11 +538,6 @@ export default function Home() {
               </div>
             </section>
 
-            <section id="topic-detail" className="entry-detail scroll-mt-20" aria-live="polite">
-              <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold text-primary">{selectedEntry.category} · {selectedEntry.kind} · {selectedEntry.time}</p><h2 className="mt-1 text-xl font-semibold">{selectedEntry.title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{selectedEntry.summary}</p></div><Button variant="outline" size="sm" onClick={() => { setAssistantOpen(true); askAtlas(`What should I know about ${selectedEntry.title}?`); }}><MessageCircle className="size-3.5" /> Ask about this</Button></div>
-              <div className="mt-4 grid gap-5 sm:grid-cols-[1fr_220px]"><div><h3 className="section-label">Learning objectives</h3><ol className="mt-2 space-y-2">{selectedEntry.points.map((point, index) => <li key={point} className="flex gap-2.5 text-sm leading-5"><span className="detail-number">{index + 1}</span><span>{point}</span></li>)}</ol></div><div><h3 className="section-label">Continue with</h3><div className="mt-2 space-y-1">{selectedEntry.related.map((title) => <button key={title} type="button" onClick={() => openEntry(title)} className="related-link">{title}<ChevronRight className="size-3 shrink-0" /></button>)}</div></div></div>
-              <div className="lesson-work mt-5"><div><p className="section-label text-primary">Guided practice</p><p className="mt-1 text-sm leading-6">{practiceBrief(subjectId, selectedEntry)}</p></div><div><p className="section-label">Check your understanding</p><ol className="mt-2 space-y-1.5">{reviewQuestions(selectedEntry).map((question, index) => <li key={question} className="flex gap-2 text-xs leading-5 text-muted-foreground"><span className="font-mono text-primary">{index + 1}</span><span>{question}</span></li>)}</ol></div></div>
-            </section>
           </div>
 
           <aside className="support-rail min-w-0 space-y-5 lg:sticky lg:top-20 lg:self-start">
@@ -552,6 +551,57 @@ export default function Home() {
           </aside>
         </div>
       </main>
+
+      <Sheet open={guideOpen} onOpenChange={setGuideOpen}>
+        <SheetContent className="guide-sheet w-full gap-0 border-l-border p-0 sm:max-w-[900px]">
+          <SheetHeader className="guide-header shrink-0 border-b border-border px-5 py-4 sm:px-8 sm:py-6">
+            <div className="flex flex-wrap items-center gap-2 pr-10 text-xs font-semibold text-primary"><BookOpen className="size-4" /><span>{subject.name} guide</span><span className="text-muted-foreground">·</span><span className="text-muted-foreground">{selectedEntry.category}</span><span className="text-muted-foreground">·</span><span className="text-muted-foreground">{selectedEntry.time}</span></div>
+            <SheetTitle className="mt-2 max-w-3xl text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{selectedEntry.title}</SheetTitle>
+            <SheetDescription className="mt-2 max-w-3xl text-base leading-7">{selectedEntry.summary}</SheetDescription>
+          </SheetHeader>
+
+          <div className="guide-scroll flex-1 overflow-y-auto">
+            <article className="guide-article mx-auto max-w-[820px] px-5 py-6 sm:px-8 sm:py-8">
+              <div className="guide-intro">
+                <p className="section-label text-primary">Core idea</p>
+                <p className="mt-2 text-base leading-7">{guideArticle.coreIdea}</p>
+              </div>
+
+              <section className="guide-section" aria-labelledby="guide-walkthrough">
+                <div className="guide-section-heading"><span className="guide-section-number">01</span><div><p className="section-label">Walkthrough</p><h2 id="guide-walkthrough">Learn the process</h2></div></div>
+                <ol className="guide-steps">
+                  {guideArticle.steps.map((step, index) => <li key={step.title} className="guide-step"><span className="guide-step-number">{index + 1}</span><div><h3>{step.title}</h3><p>{step.explanation}</p></div></li>)}
+                </ol>
+              </section>
+
+              <div className="guide-split">
+                <section className="guide-callout guide-callout-positive" aria-labelledby="guide-cues"><p className="section-label text-primary">What good looks like</p><h2 id="guide-cues" className="sr-only">What good looks like</h2><ul>{guideArticle.cues.map((cue) => <li key={cue}><CheckCircle2 className="size-4" />{cue}</li>)}</ul></section>
+                <section className="guide-callout" aria-labelledby="guide-mistakes"><p className="section-label">Common mistakes</p><h2 id="guide-mistakes" className="sr-only">Common mistakes</h2><ul>{guideArticle.mistakes.map((mistake) => <li key={mistake}><CircleHelp className="size-4" />{mistake}</li>)}</ul></section>
+              </div>
+
+              <section className="guide-section" aria-labelledby="guide-practice">
+                <div className="guide-section-heading"><span className="guide-section-number">02</span><div><p className="section-label">Guided practice</p><h2 id="guide-practice">Try it deliberately</h2></div></div>
+                <div className="guide-practice"><p>{practiceBrief(subjectId, selectedEntry)}</p><div><p className="section-label text-primary">Before you begin</p><ul>{guideArticle.checklist.map((item) => <li key={item}><span className="detail-number">✓</span>{item}</li>)}</ul></div></div>
+              </section>
+
+              <section className="guide-section" aria-labelledby="guide-video">
+                <div className="guide-section-heading"><span className="guide-section-number">03</span><div><p className="section-label">Watch</p><h2 id="guide-video">Short visual lesson</h2></div></div>
+                {guideArticle.video ? <div className="video-lesson"><div className="video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${guideArticle.video.id}`} title={`${guideArticle.video.title} by ${guideArticle.video.channel}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div><div className="video-meta"><div><p className="font-semibold">{guideArticle.video.title}</p><p className="mt-1 text-sm text-muted-foreground">{guideArticle.video.channel} · {guideArticle.video.duration}</p></div><a href={`https://www.youtube.com/watch?v=${guideArticle.video.id}`} target="_blank" rel="noreferrer" className="web-source-link shrink-0"><PlayCircle className="size-3.5" /> YouTube</a></div></div> : <div className="guide-video-fallback"><p>There is no single general video that represents this topic responsibly. Use the focused search below and prefer teachers with direct experience in the cuisine or practice.</p></div>}
+                <a href={guideArticle.videoSearchUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">Find more videos on this exact topic <ExternalLink className="size-3.5" /></a>
+              </section>
+
+              <section className="guide-section" aria-labelledby="guide-review">
+                <div className="guide-section-heading"><span className="guide-section-number">04</span><div><p className="section-label">Review</p><h2 id="guide-review">Check your understanding</h2></div></div>
+                <ol className="guide-review">{reviewQuestions(selectedEntry).map((question, index) => <li key={question}><span>{index + 1}</span><p>{question}</p></li>)}</ol>
+              </section>
+
+              <section className="guide-related" aria-labelledby="guide-related"><div><p className="section-label text-primary">Continue learning</p><h2 id="guide-related" className="mt-1 text-lg font-semibold">Related guides</h2></div><div>{selectedEntry.related.map((title) => <button key={title} type="button" onClick={() => openEntry(title)} className="related-guide-button"><span>{title}</span><ChevronRight className="size-4" /></button>)}</div></section>
+
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-5"><Button onClick={() => { setGuideOpen(false); setAssistantOpen(true); askAtlas(`What should I know about ${selectedEntry.title}?`); }}><MessageCircle className="size-4" /> Ask about this guide</Button><Button variant="outline" onClick={() => setGuideOpen(false)}>Back to the library</Button></div>
+            </article>
+          </div>
+        </SheetContent>
+      </Sheet>
 
       <Sheet open={assistantOpen} onOpenChange={setAssistantOpen}>
         <SheetContent className="w-full gap-0 border-l-border p-0 sm:max-w-[520px]">
