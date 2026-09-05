@@ -8,18 +8,15 @@ import {
   BookmarkCheck,
   BookOpen,
   Camera,
-  Check,
   CheckCircle2,
   ChefHat,
   ChevronRight,
   Circle,
   CircleHelp,
-  Clock3,
   Compass,
   ExternalLink,
   GraduationCap,
   Globe2,
-  Leaf,
   Library,
   Loader2,
   MessageCircle,
@@ -42,6 +39,12 @@ type ChatMessage = { id: number; role: 'user' | 'assistant'; text: string; sourc
 type RecipeResult = { source: 'Wikibooks' | 'Internet Archive'; title: string; description: string; url: string; meta: string };
 
 const subjectIcons = { cooking: ChefHat, photography: Camera, video: Video, drawing: PencilLine };
+const dailyImages: Record<SubjectId, { src: string; alt: string }> = {
+  cooking: { src: '/daily/cooking.jpg', alt: 'A grain dish with roasted vegetables, herbs, and spices on a dark worktable' },
+  photography: { src: '/daily/photography.jpg', alt: 'A camera, light meter, contact sheets, and photographic print on a dark worktable' },
+  video: { src: '/daily/video.jpg', alt: 'A cinema camera, field recorder, headphones, and blank clapperboard on a dark worktable' },
+  drawing: { src: '/daily/drawing.jpg', alt: 'Drawing pencils, charcoal, eraser, and a sketchbook of basic form studies on a dark worktable' },
+};
 
 type DailyDiscovery = { label: string; title: string; fact: string; prompt: string; entry: string };
 
@@ -76,7 +79,7 @@ const dailyDiscoveries: Record<SubjectId, DailyDiscovery[]> = {
     { label: 'Practice prompt', title: 'One object, five viewpoints', fact: 'Construction becomes durable when you can rotate a subject mentally instead of copying only one contour.', prompt: 'Try this: reduce a mug to cylinders and boxes, then draw it from five imagined camera heights.', entry: 'Construct objects from simple forms' },
     { label: 'Value exercise', title: 'Use only three values', fact: 'A clear light, middle, and dark grouping can describe form and focus more effectively than continuous soft shading.', prompt: 'Try this: simplify a still life into white, middle gray, and black with no blending.', entry: 'Separate light from shadow' },
     { label: 'Line exercise', title: 'Ghost, then commit', fact: 'Confident lines come from planning the motion, rehearsing it above the page, and making one deliberate stroke.', prompt: 'Try this: draw 20 pairs of dots and connect them with one stroke each.', entry: 'Train confident lines' },
-    { label: 'Figure prompt', title: 'Capture the action first', fact: 'Gesture drawing prioritizes the figure’s direction, rhythm, balance, and weight before anatomy or contour detail.', prompt: 'Try this: make ten 60-second poses using only action lines and simple masses.', entry: 'Gesture: action before anatomy' },
+    { label: 'Figure prompt', title: 'Capture the action first', fact: 'Gesture drawing prioritizes the figure’s direction, rhythm, balance, and weight before anatomy or contour detail.', prompt: 'Try this: make ten 60-second poses using only action lines and simple masses.', entry: 'Figure gesture: action before anatomy' },
     { label: 'Perspective prompt', title: 'Find eye level', fact: 'The horizon represents eye level. Objects above it reveal undersides differently from objects below it, even when no landscape horizon is visible.', prompt: 'Try this: draw six boxes crossing the horizon and check which planes should be visible.', entry: 'One-point perspective' },
   ],
 };
@@ -84,16 +87,52 @@ const dailyDiscoveries: Record<SubjectId, DailyDiscovery[]> = {
 const courseCategories: Record<SubjectId, string[][]> = {
   cooking: [['Basics'], ['Ingredients'], ['Techniques'], ['Recipes'], ['Cuisines'], ['Troubleshooting', 'Reference']],
   photography: [['Camera', 'Exposure'], ['Composition'], ['Light'], ['Genres'], ['Editing'], ['Editing', 'Genres']],
-  video: [['Story', 'Camera'], ['Story', 'Camera'], ['Lighting', 'Audio'], ['Editing'], ['Delivery', 'Editing'], ['Story', 'Delivery']],
+  video: [['Camera'], ['Story'], ['Lighting', 'Audio'], ['Editing'], ['Delivery'], ['Story', 'Delivery']],
   drawing: [['Fundamentals'], ['Form'], ['Perspective'], ['Light'], ['Figure'], ['Practice']],
+};
+
+const courseFocuses: Record<SubjectId, string[][]> = {
+  cooking: [
+    ['Safety & setup', 'Knife control', 'Heat transfer', 'Measuring', 'Tasting'],
+    ['Salt & acid', 'Fats & dairy', 'Starches & grains', 'Aromatics & spices', 'Proteins & vegetables'],
+    ['Dry heat', 'Moist heat', 'Sauces & emulsions', 'Baking & dough', 'Fermentation & preservation'],
+    ['Recipe reading', 'Doneness cues', 'Meal timing', 'Flexible formulas', 'Repeatability'],
+    ['Regional foundations', 'Staples', 'Flavor structures', 'Representative dishes', 'Respectful research'],
+    ['Diagnosis', 'Substitution', 'Storage', 'Improvisation', 'Recipe development'],
+  ],
+  photography: [
+    ['Camera handling', 'Exposure', 'Focus', 'Lenses', 'Files & backups'],
+    ['Subject hierarchy', 'Geometry', 'Depth', 'Color', 'Moment & gesture'],
+    ['Direction', 'Source size', 'Contrast', 'Natural light', 'Flash'],
+    ['Portrait', 'Street', 'Landscape', 'Product', 'Documentary'],
+    ['Selection', 'Tone & color', 'Local edits', 'Sharpness', 'Print'],
+    ['Project research', 'Ethics', 'Sequencing', 'Presentation', 'Personal voice'],
+  ],
+  video: [
+    ['Camera settings', 'Lens & perspective', 'Focus', 'Movement', 'Monitoring'],
+    ['Idea & logline', 'Shot planning', 'Blocking', 'Performance', 'Production'],
+    ['Key & fill', 'Modifiers', 'Dialogue', 'Ambience', 'Monitoring'],
+    ['Organization', 'Story edit', 'Continuity', 'Rhythm', 'Sound & color'],
+    ['Masters', 'Platform copies', 'Captions', 'Quality control', 'Archiving'],
+    ['Authorship', 'Documentary integrity', 'Collaboration', 'Revision', 'Published series'],
+  ],
+  drawing: [
+    ['Materials', 'Line', 'Shape', 'Proportion', 'Composition'],
+    ['Boxes & cylinders', 'Cross-contour', 'Intersections', 'Materials', 'Object design'],
+    ['Eye level', 'Vanishing systems', 'Rotation', 'Scale', 'Depth'],
+    ['Value groups', 'Form shadow', 'Cast shadow', 'Edges', 'Color'],
+    ['Gesture', 'Landmarks', 'Construction', 'Hands & feet', 'Clothing'],
+    ['Reference', 'Memory', 'Critique', 'Medium studies', 'Finished work'],
+  ],
 };
 
 function courseLessons(subjectId: SubjectId, stageIndex: number) {
   const subject = subjects[subjectId];
   const categories = courseCategories[subjectId][stageIndex];
-  const matches = subject.entries.filter((entry) => categories.includes(entry.category));
-  const offset = stageIndex === 5 && matches.length > 8 ? Math.max(0, matches.length - 8) : 0;
-  return matches.slice(offset, offset + 8);
+  if (stageIndex === 5 && (subjectId === 'photography' || subjectId === 'video')) {
+    return subject.entries.filter((entry) => ['Capstone', 'Project', 'Workflow', 'Essential guide'].includes(entry.kind));
+  }
+  return subject.entries.filter((entry) => categories.includes(entry.category));
 }
 
 function practiceBrief(subjectId: SubjectId, entry: AtlasEntry) {
@@ -378,7 +417,7 @@ export default function Home() {
       <main id="main-content" className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 sm:py-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-3xl"><p className="text-sm font-medium text-primary">{subject.eyebrow}</p><h1 className="mt-1 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{subject.name} Atlas</h1><p className="mt-2 text-[15px] leading-6 text-muted-foreground">{subject.description}</p></div>
-          <div className="min-w-[230px] border-l-2 border-primary pl-3"><p className="text-xs font-semibold uppercase tracking-[.08em] text-muted-foreground">Your next stage</p><p className="mt-1 text-sm font-semibold">{nextStep.title}</p><p className="mt-0.5 text-xs text-muted-foreground">{nextStep.duration}</p></div>
+          <div className="min-w-[230px] border-l-2 border-primary pl-3"><p className="text-xs font-semibold uppercase tracking-[.08em] text-muted-foreground">Your next module</p><p className="mt-1 text-sm font-semibold">{nextStep.title}</p><p className="mt-0.5 text-xs text-muted-foreground">Self-paced · complete when ready</p></div>
         </div>
 
         <form onSubmit={(event) => event.preventDefault()} role="search" className="search-shell mt-5">
@@ -395,7 +434,7 @@ export default function Home() {
             </nav>
             <div className="mt-6 hidden border-t border-border pt-5 lg:block">
               <h2 className="section-label">Your progress</h2>
-              <Progress value={progressValue} className="mt-3"><ProgressLabel>{completedCount} of {subject.journey.length} stages</ProgressLabel><ProgressValue>{progressValue}%</ProgressValue></Progress>
+              <Progress value={progressValue} className="mt-3"><ProgressLabel>{completedCount} of {subject.journey.length} modules</ProgressLabel><ProgressValue>{progressValue}%</ProgressValue></Progress>
               <p className="mt-3 text-xs leading-5 text-muted-foreground">Progress is saved on this device.</p>
               <a href="#journey" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Open journey <ArrowRight className="size-3.5" /></a>
             </div>
@@ -408,20 +447,20 @@ export default function Home() {
             </section>
 
             <section className="daily-card mt-4" aria-labelledby="daily-discovery-title">
-              <div className="flex min-w-0 flex-1 gap-3">
-                <span className="daily-mark" aria-hidden="true"><Sparkles className="size-4" /></span>
-                <div className="min-w-0"><p className="section-label text-primary">Today in the Atlas · {dailyDiscovery.label}</p><h2 id="daily-discovery-title" className="mt-1 text-lg font-semibold">{dailyDiscovery.title}</h2><p className="mt-1 text-sm leading-5 text-muted-foreground">{dailyDiscovery.fact}</p><p className="mt-2 text-sm leading-5"><strong>Try it:</strong> {dailyDiscovery.prompt.replace(/^Try this:\s*/i, '')}</p></div>
-              </div>
-              <div className="flex shrink-0 gap-2 sm:flex-col">
-                <Button variant="outline" size="sm" onClick={() => openEntry(dailyDiscovery.entry)}>Open lesson</Button>
-                <Button variant="ghost" size="sm" onClick={() => setDailyOffset((current) => current + 1)}><RefreshCw className="size-3.5" /> Another</Button>
+              <figure className="daily-visual"><img src={dailyImages[subjectId].src} alt={dailyImages[subjectId].alt} /><figcaption>{subject.name} field study</figcaption></figure>
+              <div className="daily-copy">
+                <div className="flex items-center gap-2 text-primary"><Sparkles className="size-4" aria-hidden="true" /><p className="section-label text-primary">Today in the Atlas · {dailyDiscovery.label}</p></div>
+                <h2 id="daily-discovery-title" className="mt-2 text-xl font-semibold">{dailyDiscovery.title}</h2>
+                <div className="mt-3"><p className="section-label">Why it matters</p><p className="mt-1 text-[15px] leading-6 text-muted-foreground">{dailyDiscovery.fact}</p></div>
+                <div className="daily-prompt"><p className="section-label text-primary">Practice prompt</p><p className="mt-1 text-sm leading-5">{dailyDiscovery.prompt.replace(/^Try this:\s*/i, '')}</p></div>
+                <div className="mt-4 flex flex-wrap gap-2"><Button size="sm" onClick={() => openEntry(dailyDiscovery.entry)}>Open related lesson <ArrowRight className="size-3.5" /></Button><Button variant="ghost" size="sm" onClick={() => setDailyOffset((current) => current + 1)}><RefreshCw className="size-3.5" /> Show another</Button></div>
               </div>
             </section>
 
             <section id="journey" className="mt-7 scroll-mt-20">
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-3">
-                <div><div className="flex items-center gap-2"><GraduationCap className="size-4 text-primary" /><p className="section-label">Guided course</p></div><h2 className="mt-1 text-xl font-semibold">{subject.name} curriculum</h2><p className="mt-1 text-sm text-muted-foreground">Six modules with ordered lessons, practice work, and a clear readiness check.</p></div>
-                <div className="min-w-[190px]"><Progress value={progressValue}><ProgressLabel>Stages complete</ProgressLabel><ProgressValue>{completedCount}/{subject.journey.length}</ProgressValue></Progress></div>
+                <div><div className="flex items-center gap-2"><GraduationCap className="size-4 text-primary" /><p className="section-label">Guided course</p></div><h2 className="mt-1 text-xl font-semibold">{subject.name} curriculum</h2><p className="mt-1 text-sm text-muted-foreground">Six self-paced modules from first principles to independent, advanced work.</p></div>
+                <div className="min-w-[190px]"><Progress value={progressValue}><ProgressLabel>Modules complete</ProgressLabel><ProgressValue>{completedCount}/{subject.journey.length}</ProgressValue></Progress></div>
               </div>
               <Accordion key={subjectId} defaultValue={[nextStep.id]} className="course-accordion">
                 {subject.journey.map((step, index) => {
@@ -432,10 +471,11 @@ export default function Home() {
                     <div className="flex items-start gap-2">
                       <button type="button" onClick={() => toggleJourneyStep(step.id)} aria-pressed={complete} aria-label={`${complete ? 'Mark incomplete' : 'Mark complete'}: ${step.title}`} className="journey-check">{complete ? <CheckCircle2 className="size-5" /> : <Circle className="size-5" />}</button>
                       <AccordionTrigger className="min-w-0 py-3 hover:no-underline">
-                        <span className="min-w-0 flex-1 pr-3"><span className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="text-xs font-semibold text-primary">Module {index + 1}</span><span className="text-base font-semibold text-foreground">{step.title}</span>{current && <span className="current-badge">Next</span>}</span><span className="mt-1 block text-sm font-normal leading-5 text-muted-foreground">{step.objective}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{lessons.length} lessons · {step.duration}</span></span>
+                        <span className="min-w-0 flex-1 pr-3"><span className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="text-xs font-semibold text-primary">Module {index + 1}</span><span className="text-base font-semibold text-foreground">{step.title}</span>{current && <span className="current-badge">Next</span>}</span><span className="mt-1 block text-sm font-normal leading-5 text-muted-foreground">{step.objective}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{lessons.length} lessons · self-paced</span></span>
                       </AccordionTrigger>
                     </div>
                     <AccordionContent className="course-content">
+                      <div className="focus-strip" aria-label="Module subsections">{courseFocuses[subjectId][index].map((focus) => <span key={focus}>{focus}</span>)}</div>
                       <div className="course-lessons">
                         <div className="course-lessons-head"><span>Ordered lessons</span><span>{lessons.length} topics</span></div>
                         {lessons.map((entry, lessonIndex) => <button key={entry.title} type="button" onClick={() => openEntry(entry.title)} className="course-lesson"><span className="lesson-index">{index + 1}.{lessonIndex + 1}</span><span className="min-w-0 flex-1"><strong>{entry.title}</strong><small>{entry.summary}</small></span><span className="lesson-meta">{entry.time}<ChevronRight className="size-3" /></span></button>)}

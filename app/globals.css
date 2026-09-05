@@ -36,46 +36,47 @@
 }
 
 :root {
-  --background: #f4f1eb;
-  --foreground: #24231f;
-  --card: #fbfaf7;
-  --card-foreground: #24231f;
-  --popover: #fbfaf7;
-  --popover-foreground: #24231f;
-  --primary: #9b4b34;
-  --primary-foreground: #fffaf5;
-  --secondary: #ebe6dc;
-  --secondary-foreground: #302e28;
-  --muted: #ece8e0;
-  --muted-foreground: #6c6961;
-  --accent: #e2e5dc;
-  --accent-foreground: #354038;
-  --destructive: #a13f32;
-  --border: #d7d2c9;
-  --input: #cbc5ba;
-  --ring: #9b4b34;
+  color-scheme: dark;
+  --background: #1d211f;
+  --foreground: #eceee9;
+  --card: #252a27;
+  --card-foreground: #eceee9;
+  --popover: #252a27;
+  --popover-foreground: #eceee9;
+  --primary: #b6c9bb;
+  --primary-foreground: #172019;
+  --secondary: #303633;
+  --secondary-foreground: #eceee9;
+  --muted: #2b302d;
+  --muted-foreground: #a8b0aa;
+  --accent: #34403a;
+  --accent-foreground: #f0f2ef;
+  --destructive: #e18879;
+  --border: #414944;
+  --input: #56615b;
+  --ring: #b6c9bb;
   --radius: .55rem;
 }
 
 .dark {
-  --background: #22231f;
+  --background: #151816;
   --foreground: #f0eee8;
-  --card: #292a25;
+  --card: #1e2320;
   --card-foreground: #f0eee8;
-  --popover: #292a25;
+  --popover: #1e2320;
   --popover-foreground: #f0eee8;
-  --primary: #d37a5c;
-  --primary-foreground: #201c19;
-  --secondary: #34352f;
+  --primary: #bed1c3;
+  --primary-foreground: #142018;
+  --secondary: #29302c;
   --secondary-foreground: #f0eee8;
-  --muted: #34352f;
-  --muted-foreground: #aaa79f;
-  --accent: #394039;
+  --muted: #262b28;
+  --muted-foreground: #aab2ac;
+  --accent: #303d36;
   --accent-foreground: #edf0eb;
-  --destructive: #d66c58;
-  --border: #41423b;
-  --input: #4b4c44;
-  --ring: #d37a5c;
+  --destructive: #e18879;
+  --border: #3a433e;
+  --input: #4f5b54;
+  --ring: #bed1c3;
 }
 
 @layer base {
@@ -105,7 +106,7 @@
   .count-badge { @apply min-w-4 rounded-full bg-secondary px-1 py-0.5 text-center text-[10px] tabular-nums text-foreground; }
 
   .search-shell {
-    @apply flex items-center gap-3 border border-input bg-card px-3 py-1 shadow-[0_1px_2px_rgba(35,31,25,.04)] focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10;
+    @apply flex items-center gap-3 border border-input bg-card px-3 py-1 shadow-[0_10px_30px_rgba(0,0,0,.12)] focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10;
   }
 
   .task-button {
@@ -114,7 +115,7 @@
 
   .task-button-active { @apply border-foreground bg-foreground text-background hover:border-foreground hover:bg-foreground hover:text-background; }
   .step-number { @apply grid size-5 place-items-center rounded-full bg-secondary text-[10px] font-semibold tabular-nums; }
-  .section-label { @apply text-[11px] font-semibold uppercase tracking-[.08em] text-muted-foreground; }
+  .section-label { @apply text-xs font-semibold uppercase tracking-[.08em] text-muted-foreground; }
 
   .browse-link {
     @apply flex h-8 shrink-0 items-center justify-between gap-4 rounded-md px-2.5 text-sm text-muted-foreground transition-[color,background-color] hover:bg-secondary hover:text-foreground lg:w-full;
@@ -156,7 +157,7 @@
   }
 
   .ask-atlas-card {
-    @apply border border-primary/25 bg-[#f1e6dc] p-4;
+    @apply border border-primary/25 bg-[#28322d] p-4;
   }
 
   .ask-suggestion {
@@ -210,11 +211,32 @@
   }
 
   .daily-card {
-    @apply flex flex-col justify-between gap-4 border border-primary/25 bg-[#f1e6dc] p-4 sm:flex-row sm:items-start;
+    @apply grid overflow-hidden border border-primary/25 bg-[#28322d] md:grid-cols-[minmax(220px,38%)_1fr];
   }
 
-  .daily-mark {
-    @apply grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground;
+  .daily-visual {
+    @apply relative min-h-48 overflow-hidden border-b border-border md:min-h-full md:border-b-0 md:border-r;
+  }
+
+  .daily-visual img {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+
+  .daily-visual::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent;
+  }
+
+  .daily-visual figcaption {
+    @apply absolute bottom-3 left-3 z-10 text-xs font-medium uppercase tracking-[.08em] text-white/80;
+  }
+
+  .daily-copy {
+    @apply min-w-0 p-4 sm:p-5;
+  }
+
+  .daily-prompt {
+    @apply mt-3 border-l-2 border-primary bg-black/10 px-3 py-2.5;
   }
 
   .course-accordion {
@@ -233,8 +255,16 @@
     @apply border border-border bg-card;
   }
 
+  .focus-strip {
+    @apply mb-3 flex flex-wrap gap-1.5;
+  }
+
+  .focus-strip span {
+    @apply rounded-sm border border-border bg-secondary/70 px-2 py-1 text-xs text-muted-foreground;
+  }
+
   .course-lessons-head {
-    @apply flex items-center justify-between border-b border-border bg-secondary/60 px-3 py-2 text-[10px] font-semibold uppercase tracking-[.08em] text-muted-foreground;
+    @apply flex items-center justify-between border-b border-border bg-secondary/60 px-3 py-2 text-xs font-semibold uppercase tracking-[.08em] text-muted-foreground;
   }
 
   .course-lesson {
@@ -250,11 +280,11 @@
   }
 
   .lesson-index {
-    @apply min-w-6 pt-0.5 font-mono text-[10px] text-primary;
+    @apply min-w-7 pt-0.5 font-mono text-xs text-primary;
   }
 
   .lesson-meta {
-    @apply flex shrink-0 items-center gap-1 pt-0.5 text-[10px] text-muted-foreground;
+    @apply flex shrink-0 items-center gap-1 pt-0.5 text-xs text-muted-foreground;
   }
 
   .lesson-work {
@@ -290,7 +320,7 @@
   }
 
   .archive-panel {
-    @apply border border-primary/25 bg-[#f2ebe2] p-4 sm:p-5;
+    @apply border border-primary/25 bg-[#252e2a] p-4 sm:p-5;
   }
 
   .source-status {
@@ -358,7 +388,7 @@
   .tabular-nums { font-variant-numeric: tabular-nums; }
 }
 
-::selection { background: #dcb6a6; color: #24231f; }
+::selection { background: #65786e; color: #ffffff; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
