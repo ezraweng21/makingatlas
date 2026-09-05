@@ -711,6 +711,332 @@
   .related-guide-button {
     @apply flex w-full items-center justify-between gap-3 border-b border-border py-2.5 text-left text-sm font-medium transition-colors last:border-b-0 hover:text-primary;
   }
+
+  .guide-page-header {
+    @apply sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur;
+  }
+
+  .guide-page-main {
+    @apply mx-auto max-w-[1320px] px-4 py-5 sm:px-6 sm:py-7;
+  }
+
+  .guide-breadcrumb {
+    @apply flex min-w-0 items-center gap-2 overflow-hidden text-xs text-muted-foreground;
+  }
+
+  .guide-breadcrumb a {
+    @apply shrink-0 hover:text-primary;
+  }
+
+  .guide-breadcrumb span:last-child {
+    @apply truncate;
+  }
+
+  .guide-page-layout {
+    @apply mt-5 grid min-w-0 gap-6 lg:grid-cols-[170px_minmax(0,760px)_220px] xl:gap-8;
+  }
+
+  .guide-page-toc {
+    @apply hidden self-start lg:sticky lg:top-20 lg:block;
+  }
+
+  .guide-page-toc nav {
+    @apply mt-3 border-l border-border;
+  }
+
+  .guide-page-toc a {
+    @apply block border-l-2 border-transparent py-1.5 pl-3 text-xs leading-4 text-muted-foreground transition-colors hover:border-primary hover:text-primary;
+  }
+
+  .deep-guide-article {
+    @apply min-w-0 overflow-hidden border border-border;
+    background: var(--surface-raised);
+    box-shadow: 0 20px 44px -34px var(--shadow-color);
+  }
+
+  .deep-guide-hero {
+    @apply border-b border-border p-5 sm:p-8;
+    background: var(--surface-accent);
+  }
+
+  .deep-guide-hero h1 {
+    @apply mt-3 text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl;
+  }
+
+  .deep-guide-deck {
+    @apply mt-4 max-w-3xl text-lg leading-8 text-muted-foreground;
+  }
+
+  .deep-guide-meta {
+    @apply mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4 text-xs font-medium text-muted-foreground;
+  }
+
+  .deep-guide-meta span {
+    @apply inline-flex items-center gap-1.5;
+  }
+
+  .deep-guide-section {
+    @apply border-b border-border p-5 last:border-b-0 sm:p-8;
+  }
+
+  .deep-guide-kicker {
+    @apply text-xs font-semibold uppercase tracking-[.1em] text-primary;
+  }
+
+  .deep-guide-section > h2 {
+    @apply mt-1.5 text-2xl font-semibold tracking-[-0.025em];
+  }
+
+  .deep-guide-copy {
+    @apply mt-5 space-y-4 text-base leading-8 text-foreground/90;
+  }
+
+  .deep-guide-objectives {
+    @apply mt-6 border border-border border-l-4 border-l-primary p-4 sm:p-5;
+    background: var(--surface-accent);
+  }
+
+  .deep-guide-objectives > div {
+    @apply flex items-center gap-2;
+  }
+
+  .deep-guide-objectives h3 {
+    @apply text-base font-semibold;
+  }
+
+  .deep-guide-objectives ul {
+    @apply mt-3 grid gap-2.5;
+  }
+
+  .deep-guide-objectives li {
+    @apply flex items-start gap-2.5 text-sm leading-6 text-muted-foreground;
+  }
+
+  .deep-guide-objectives li svg {
+    @apply mt-1 shrink-0 text-primary;
+  }
+
+  .deep-guide-chapter {
+    background: color-mix(in srgb, var(--surface-raised) 90%, var(--surface-soft) 10%);
+  }
+
+  .deep-guide-chapter:nth-of-type(even) {
+    background: var(--surface-soft);
+  }
+
+  .deep-guide-chapter-heading {
+    @apply flex items-start gap-3;
+  }
+
+  .deep-guide-chapter-heading > span {
+    @apply grid size-10 shrink-0 place-items-center rounded-full bg-primary font-mono text-xs font-semibold text-primary-foreground;
+  }
+
+  .deep-guide-chapter-heading h2 {
+    @apply mt-1 text-2xl font-semibold tracking-[-0.025em];
+  }
+
+  .deep-guide-procedure {
+    @apply mt-6 border border-border p-4 sm:p-5;
+    background: var(--surface-inset);
+  }
+
+  .deep-guide-procedure ol {
+    @apply mt-3 grid gap-3;
+  }
+
+  .deep-guide-procedure li {
+    @apply grid grid-cols-[2rem_1fr] gap-3 text-sm leading-6;
+  }
+
+  .deep-guide-procedure li > span {
+    @apply grid size-8 place-items-center rounded-md bg-card font-mono text-xs font-semibold text-primary;
+  }
+
+  .deep-guide-checkpoint {
+    @apply mt-4 flex items-start gap-3 border-l-4 border-primary px-4 py-3 text-sm leading-6 text-muted-foreground;
+    background: var(--surface-accent);
+  }
+
+  .deep-guide-checkpoint svg {
+    @apply mt-0.5 shrink-0 text-primary;
+  }
+
+  .deep-guide-checkpoint strong {
+    @apply text-foreground;
+  }
+
+  .deep-guide-concepts {
+    @apply mt-5 divide-y divide-border border-y border-border;
+  }
+
+  .deep-guide-concepts > div {
+    @apply grid gap-1 py-4 sm:grid-cols-[140px_1fr] sm:gap-5;
+  }
+
+  .deep-guide-concepts dt {
+    @apply font-mono text-sm font-semibold capitalize text-primary;
+  }
+
+  .deep-guide-concepts dd {
+    @apply text-sm leading-6 text-muted-foreground;
+  }
+
+  .deep-guide-diagnostics {
+    @apply mt-5 grid gap-3;
+  }
+
+  .deep-guide-diagnostics article {
+    @apply border border-border p-4;
+    background: var(--surface-soft);
+  }
+
+  .deep-guide-diagnostics article > div {
+    @apply mb-3 flex items-center gap-2;
+  }
+
+  .deep-guide-diagnostics h3 {
+    @apply text-base font-semibold;
+  }
+
+  .deep-guide-diagnostics p {
+    @apply mt-2 text-sm leading-6 text-muted-foreground;
+  }
+
+  .deep-guide-diagnostics strong {
+    @apply text-foreground;
+  }
+
+  .deep-practice-lab {
+    @apply mt-5 border border-primary/30 p-4 sm:p-5;
+    background: var(--surface-accent);
+  }
+
+  .deep-practice-setup {
+    @apply text-base leading-7;
+  }
+
+  .deep-practice-lab > div {
+    @apply mt-5 border-t border-border pt-4;
+  }
+
+  .deep-practice-lab h3 {
+    @apply text-base font-semibold;
+  }
+
+  .deep-practice-lab ol,
+  .deep-practice-lab ul {
+    @apply mt-3 grid gap-3;
+  }
+
+  .deep-practice-lab li {
+    @apply flex items-start gap-3 text-sm leading-6 text-muted-foreground;
+  }
+
+  .deep-practice-lab li > span {
+    @apply grid size-7 shrink-0 place-items-center rounded-full bg-primary font-mono text-xs font-semibold text-primary-foreground;
+  }
+
+  .deep-practice-lab li svg {
+    @apply mt-1 shrink-0 text-primary;
+  }
+
+  .deep-video-card {
+    @apply mt-5 overflow-hidden border border-border;
+    background: var(--surface-soft);
+  }
+
+  .deep-video-meta {
+    @apply flex flex-col justify-between gap-3 border-t border-border p-4 sm:flex-row sm:items-center;
+  }
+
+  .deep-video-meta h3 {
+    @apply text-base font-semibold;
+  }
+
+  .deep-video-meta p {
+    @apply mt-1 text-sm text-muted-foreground;
+  }
+
+  .deep-video-empty {
+    @apply mt-5 flex items-start gap-3 border border-border border-l-4 border-l-primary p-4;
+    background: var(--surface-soft);
+  }
+
+  .deep-video-empty svg {
+    @apply mt-0.5 shrink-0;
+  }
+
+  .deep-video-empty h3 {
+    @apply text-base font-semibold;
+  }
+
+  .deep-video-empty p {
+    @apply mt-1 text-sm leading-6 text-muted-foreground;
+  }
+
+  .deep-guide-review {
+    @apply mt-5 divide-y divide-border border-y border-border;
+  }
+
+  .deep-guide-review li {
+    @apply grid grid-cols-[2rem_1fr] gap-3 py-4 text-base leading-7;
+  }
+
+  .deep-guide-review li > span {
+    @apply font-mono text-sm font-semibold text-primary;
+  }
+
+  .deep-related-grid {
+    @apply mt-5 grid gap-2 sm:grid-cols-2;
+  }
+
+  .deep-related-grid a {
+    @apply flex items-center justify-between gap-3 border border-border p-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary;
+    background: var(--surface-soft);
+  }
+
+  .deep-source-row {
+    @apply mt-6 border-t border-border pt-5;
+  }
+
+  .deep-source-row > div {
+    @apply mt-2 flex flex-wrap gap-2;
+  }
+
+  .deep-source-row a {
+    @apply inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:border-primary hover:text-primary;
+  }
+
+  .guide-page-rail {
+    @apply hidden self-start xl:sticky xl:top-20 xl:block xl:space-y-3;
+  }
+
+  .guide-rail-card {
+    @apply border border-border p-4;
+    background: var(--surface-soft);
+  }
+
+  .guide-page-pagination {
+    @apply mt-6 grid gap-3 sm:grid-cols-2 lg:ml-[194px] lg:max-w-[760px];
+  }
+
+  .guide-page-pagination a {
+    @apply flex min-w-0 items-center gap-3 border border-border p-4 text-sm font-medium transition-colors hover:border-primary hover:text-primary;
+    background: var(--surface-raised);
+  }
+
+  .guide-page-pagination a:last-child {
+    @apply justify-end text-right;
+  }
+
+  .guide-page-pagination a span {
+    @apply min-w-0;
+  }
+
+  .guide-page-pagination small {
+    @apply mb-1 block text-xs font-normal text-muted-foreground;
+  }
 }
 
 ::selection { background: var(--feature-strong); color: var(--foreground); }
