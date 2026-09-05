@@ -39,6 +39,12 @@ type ChatMessage = { id: number; role: 'user' | 'assistant'; text: string; sourc
 type RecipeResult = { source: 'Wikibooks' | 'Internet Archive'; title: string; description: string; url: string; meta: string };
 
 const subjectIcons = { cooking: ChefHat, photography: Camera, video: Video, drawing: PencilLine };
+const paletteLabels: Record<SubjectId, string> = {
+  cooking: 'Oat · terracotta · olive',
+  photography: 'Neutral gray · slate · amber',
+  video: 'Stone · cinematic teal · warm amber',
+  drawing: 'Paper gray · graphite · ochre',
+};
 const dailyImages: Record<SubjectId, { src: string; alt: string }> = {
   cooking: { src: '/daily/cooking.jpg', alt: 'A grain dish with roasted vegetables, herbs, and spices on a dark worktable' },
   photography: { src: '/daily/photography.jpg', alt: 'A camera, light meter, contact sheets, and photographic print on a dark worktable' },
@@ -290,6 +296,10 @@ export default function Home() {
     category === 'All' ? subject.entries.length : subject.entries.filter((entry) => entry.category === category).length,
   ])), [subject, categories.join('|')]);
 
+  useEffect(() => {
+    document.documentElement.dataset.subject = subjectId;
+  }, [subjectId]);
+
   const filteredEntries = useMemo(() => {
     const term = query.trim().toLowerCase();
     return subject.entries.filter((entry) => {
@@ -416,7 +426,7 @@ export default function Home() {
 
       <main id="main-content" className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 sm:py-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-3xl"><p className="text-sm font-medium text-primary">{subject.eyebrow}</p><h1 className="mt-1 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{subject.name} Atlas</h1><p className="mt-2 text-[15px] leading-6 text-muted-foreground">{subject.description}</p></div>
+          <div className="max-w-3xl"><div className="flex flex-wrap items-center gap-x-3 gap-y-1"><p className="text-sm font-medium text-primary">{subject.eyebrow}</p><span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><span className="size-2 rounded-full bg-accent ring-1 ring-foreground/10" aria-hidden="true" />{paletteLabels[subjectId]}</span></div><h1 className="mt-1 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{subject.name} Atlas</h1><p className="mt-2 text-[15px] leading-6 text-muted-foreground">{subject.description}</p></div>
           <div className="min-w-[230px] border-l-2 border-primary pl-3"><p className="text-xs font-semibold uppercase tracking-[.08em] text-muted-foreground">Your next module</p><p className="mt-1 text-sm font-semibold">{nextStep.title}</p><p className="mt-0.5 text-xs text-muted-foreground">Self-paced · complete when ready</p></div>
         </div>
 

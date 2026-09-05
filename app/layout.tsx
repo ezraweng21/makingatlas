@@ -41,7 +41,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />
-        <meta name="theme-color" content="#1d211f" />
+        <meta name="theme-color" content="#e8dccb" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
