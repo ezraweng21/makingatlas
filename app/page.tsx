@@ -437,7 +437,7 @@ export default function Home() {
         </form>
 
         <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[180px_minmax(0,1fr)_280px]">
-          <aside className="min-w-0 lg:sticky lg:top-20 lg:self-start" aria-label={`${subject.name} navigation`}>
+          <aside className="nav-rail min-w-0 lg:sticky lg:top-20 lg:self-start" aria-label={`${subject.name} navigation`}>
             <h2 className="section-label">Browse library</h2>
             <nav className="scrollbar-none mt-2 flex gap-1 overflow-x-auto pb-1 lg:block lg:space-y-0.5">
               {categories.map((category) => <button key={category} type="button" onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category} className={`browse-link ${activeCategory === category ? 'browse-link-active' : ''}`}><span>{category}</span><span className="tabular-nums text-xs text-muted-foreground">{counts[category]}</span></button>)}
@@ -467,8 +467,8 @@ export default function Home() {
               </div>
             </section>
 
-            <section id="journey" className="mt-7 scroll-mt-20">
-              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-3">
+            <section id="journey" className="section-shell section-shell-course mt-7 scroll-mt-20">
+              <div className="section-heading flex flex-wrap items-end justify-between gap-3">
                 <div><div className="flex items-center gap-2"><GraduationCap className="size-4 text-primary" /><p className="section-label">Guided course</p></div><h2 className="mt-1 text-xl font-semibold">{subject.name} curriculum</h2><p className="mt-1 text-sm text-muted-foreground">Six self-paced modules from first principles to independent, advanced work.</p></div>
                 <div className="min-w-[190px]"><Progress value={progressValue}><ProgressLabel>Modules complete</ProgressLabel><ProgressValue>{completedCount}/{subject.journey.length}</ProgressValue></Progress></div>
               </div>
@@ -519,9 +519,9 @@ export default function Home() {
               <div className="mt-4 border-t border-border pt-3"><p className="text-xs font-semibold uppercase tracking-[.08em] text-muted-foreground">Search the wider web</p><div className="mt-2 flex flex-wrap gap-1.5">{broadSearchTargets.map((target) => <a key={target.name} href={target.url(lastRecipeQuery)} target="_blank" rel="noreferrer" className="web-source-link">{target.name}<ExternalLink className="size-3" /></a>)}</div></div>
             </section>}
 
-            <section id="library" className="mt-8 scroll-mt-20">
-              <div className="flex items-end justify-between border-b border-border pb-3"><div><p className="section-label">Curated reference</p><h2 className="mt-1 text-xl font-semibold">{query ? `Results for “${query}”` : activeCategory === 'All' ? `${subject.name} library` : activeCategory}</h2></div><div className="text-right"><span className="text-xs text-muted-foreground">{filteredEntries.length} {filteredEntries.length === 1 ? 'entry' : 'entries'}</span><button type="button" onClick={() => { setQuery(''); setActiveCategory('All'); }} className="ml-3 text-xs font-medium text-primary hover:underline">Reset</button></div></div>
-              <div className="divide-y divide-border" aria-live="polite">
+            <section id="library" className="section-shell section-shell-library mt-8 scroll-mt-20">
+              <div className="section-heading flex items-end justify-between"><div><p className="section-label">Curated reference</p><h2 className="mt-1 text-xl font-semibold">{query ? `Results for “${query}”` : activeCategory === 'All' ? `${subject.name} library` : activeCategory}</h2></div><div className="text-right"><span className="text-xs text-muted-foreground">{filteredEntries.length} {filteredEntries.length === 1 ? 'entry' : 'entries'}</span><button type="button" onClick={() => { setQuery(''); setActiveCategory('All'); }} className="ml-3 text-xs font-medium text-primary hover:underline">Reset</button></div></div>
+              <div className="library-list" aria-live="polite">
                 {filteredEntries.length ? filteredEntries.map((entry) => {
                   const key = `${subjectId}:${entry.title}`;
                   const isSaved = saved.includes(key);
@@ -541,14 +541,14 @@ export default function Home() {
             </section>
           </div>
 
-          <aside className="min-w-0 space-y-5 lg:sticky lg:top-20 lg:self-start">
+          <aside className="support-rail min-w-0 space-y-5 lg:sticky lg:top-20 lg:self-start">
             <section className="ask-atlas-card"><div className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /><p className="section-label text-primary">Question desk</p></div><h2 className="mt-2 text-lg font-semibold">Ask {subject.name} Atlas</h2><p className="mt-1 text-sm leading-5 text-muted-foreground">Get a concise answer grounded in the current library.</p><Button className="mt-3 w-full" onClick={() => setAssistantOpen(true)}><MessageCircle className="size-4" /> Ask a question</Button><div className="mt-3 space-y-1.5 border-t border-border pt-3">{subject.suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => { setAssistantOpen(true); askAtlas(suggestion); }} className="ask-suggestion">{suggestion}<ChevronRight className="size-3 shrink-0" /></button>)}</div></section>
 
-            <section className="rail-card"><div className="flex items-center gap-2"><CircleHelp className="size-4 text-primary" /><h2 className="text-base font-semibold">Quick diagnosis</h2></div><div className="mt-3 flex flex-wrap gap-1.5">{subject.diagnoses.map((item, index) => <button key={item.label} type="button" onClick={() => setActiveDiagnosis(index)} aria-pressed={activeDiagnosis === index} className={`problem-chip ${activeDiagnosis === index ? 'problem-chip-active' : ''}`}>{item.label}</button>)}</div><p className="mt-3 border-l-2 border-primary pl-3 text-sm leading-5 text-muted-foreground" aria-live="polite">{subject.diagnoses[activeDiagnosis].answer}</p><button type="button" onClick={() => openEntry(subject.diagnoses[activeDiagnosis].entry)} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Open explanation <ArrowRight className="size-3.5" /></button></section>
+            <section className="rail-card rail-card-diagnosis"><div className="rail-card-title flex items-center gap-2"><CircleHelp className="size-4 text-primary" /><h2 className="text-base font-semibold">Quick diagnosis</h2></div><div className="mt-3 flex flex-wrap gap-1.5">{subject.diagnoses.map((item, index) => <button key={item.label} type="button" onClick={() => setActiveDiagnosis(index)} aria-pressed={activeDiagnosis === index} className={`problem-chip ${activeDiagnosis === index ? 'problem-chip-active' : ''}`}>{item.label}</button>)}</div><p className="mt-3 border-l-2 border-primary pl-3 text-sm leading-5 text-muted-foreground" aria-live="polite">{subject.diagnoses[activeDiagnosis].answer}</p><button type="button" onClick={() => openEntry(subject.diagnoses[activeDiagnosis].entry)} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Open explanation <ArrowRight className="size-3.5" /></button></section>
 
-            <section className="rail-card"><div className="flex items-center gap-2"><Library className="size-4 text-primary" /><h2 className="text-base font-semibold">Working toolkit</h2></div><div className="mt-3 divide-y divide-border">{subject.tools.map((tool) => <div key={tool.label} className="py-2 first:pt-0 last:pb-0"><p className="text-sm font-semibold">{tool.label}</p><p className="mt-0.5 text-xs leading-5 text-muted-foreground">{tool.detail}</p></div>)}</div></section>
+            <section className="rail-card rail-card-toolkit"><div className="rail-card-title flex items-center gap-2"><Library className="size-4 text-primary" /><h2 className="text-base font-semibold">Working toolkit</h2></div><div className="mt-3 divide-y divide-border">{subject.tools.map((tool) => <div key={tool.label} className="py-2 first:pt-0 last:pb-0"><p className="text-sm font-semibold">{tool.label}</p><p className="mt-0.5 text-xs leading-5 text-muted-foreground">{tool.detail}</p></div>)}</div></section>
 
-            <section className="rail-card"><div className="flex items-center gap-2"><Globe2 className="size-4 text-primary" /><h2 className="text-base font-semibold">Trusted starting points</h2></div><div className="mt-3 space-y-1">{subject.sources.map((source) => <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="source-row"><span><strong>{source.label}</strong><small>{source.note}</small></span><ExternalLink className="size-3.5 shrink-0" /></a>)}</div></section>
+            <section className="rail-card rail-card-sources"><div className="rail-card-title flex items-center gap-2"><Globe2 className="size-4 text-primary" /><h2 className="text-base font-semibold">Trusted starting points</h2></div><div className="mt-3 space-y-1">{subject.sources.map((source) => <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="source-row"><span><strong>{source.label}</strong><small>{source.note}</small></span><ExternalLink className="size-3.5 shrink-0" /></a>)}</div></section>
           </aside>
         </div>
       </main>

@@ -153,6 +153,14 @@
   --feature-strong: #c5bdaf;
 }
 
+:root {
+  --surface-raised: color-mix(in srgb, var(--card) 94%, white 6%);
+  --surface-soft: color-mix(in srgb, var(--background) 55%, var(--card) 45%);
+  --surface-inset: color-mix(in srgb, var(--secondary) 58%, var(--card) 42%);
+  --surface-accent: color-mix(in srgb, var(--feature) 78%, var(--card) 22%);
+  --shadow-color: color-mix(in srgb, var(--foreground) 11%, transparent);
+}
+
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { @apply font-sans; scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
@@ -180,7 +188,8 @@
   .count-badge { @apply min-w-4 rounded-full bg-secondary px-1 py-0.5 text-center text-[10px] tabular-nums text-foreground; }
 
   .search-shell {
-    @apply flex items-center gap-3 border border-input bg-card px-3 py-1 shadow-[0_10px_30px_rgba(0,0,0,.12)] focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10;
+    @apply flex items-center gap-3 border border-input bg-card px-3 py-1 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10;
+    box-shadow: 0 10px 24px -18px var(--shadow-color);
   }
 
   .task-button {
@@ -196,6 +205,10 @@
   }
 
   .browse-link-active { @apply bg-secondary font-medium text-foreground; }
+
+  .nav-rail {
+    @apply lg:border-r lg:border-border lg:pr-4;
+  }
 
   .content-row {
     @apply flex min-w-0 items-start gap-3 py-4;
@@ -282,12 +295,15 @@
   }
 
   .start-panel {
-    @apply flex flex-col justify-between gap-4 border border-border bg-card p-4 sm:flex-row sm:items-center sm:p-5;
+    @apply flex flex-col justify-between gap-4 border border-border border-l-4 border-l-primary p-4 sm:flex-row sm:items-center sm:p-5;
+    background: var(--surface-raised);
+    box-shadow: 0 12px 26px -22px var(--shadow-color);
   }
 
   .daily-card {
     @apply grid overflow-hidden border border-primary/25 md:grid-cols-[minmax(220px,38%)_1fr];
-    background: var(--feature);
+    background: var(--surface-accent);
+    box-shadow: 0 16px 34px -26px var(--shadow-color);
   }
 
   .daily-visual {
@@ -312,23 +328,31 @@
   }
 
   .daily-prompt {
-    @apply mt-3 border-l-2 border-primary bg-card/45 px-3 py-2.5;
+    @apply mt-3 border border-border border-l-4 border-l-primary px-3 py-2.5;
+    background: var(--surface-raised);
   }
 
   .course-accordion {
-    @apply border-b border-border;
+    @apply mt-4 gap-3 border-b-0;
   }
 
   .course-module {
-    @apply border-b border-border last:border-b-0;
+    @apply border border-border;
+    background: var(--surface-raised);
+    box-shadow: 0 8px 18px -18px var(--shadow-color);
+  }
+
+  .course-module:nth-child(even) {
+    background: var(--surface-accent);
   }
 
   .course-content {
-    @apply ml-10 pb-5 pr-1;
+    @apply ml-10 border-t border-border pb-4 pr-4 pt-4;
   }
 
   .course-lessons {
-    @apply border border-border bg-card;
+    @apply border border-border;
+    background: var(--surface-inset);
   }
 
   .focus-strip {
@@ -336,15 +360,21 @@
   }
 
   .focus-strip span {
-    @apply rounded-sm border border-border bg-secondary/70 px-2 py-1 text-xs text-muted-foreground;
+    @apply rounded-sm border border-border px-2 py-1 text-xs font-medium text-muted-foreground;
+    background: var(--surface-raised);
   }
 
   .course-lessons-head {
-    @apply flex items-center justify-between border-b border-border bg-secondary/60 px-3 py-2 text-xs font-semibold uppercase tracking-[.08em] text-muted-foreground;
+    @apply flex items-center justify-between border-b border-border px-3 py-2 text-xs font-semibold uppercase tracking-[.08em] text-muted-foreground;
+    background: var(--surface-accent);
   }
 
   .course-lesson {
-    @apply flex w-full min-w-0 items-start gap-3 border-b border-border px-3 py-3 text-left transition-colors last:border-b-0 hover:bg-secondary/60;
+    @apply flex w-full min-w-0 items-start gap-3 border-b border-border bg-card px-3 py-3 text-left transition-colors last:border-b-0 hover:bg-secondary/70;
+  }
+
+  .course-lesson:nth-child(odd) {
+    background: var(--surface-raised);
   }
 
   .course-lesson strong {
@@ -388,7 +418,8 @@
   }
 
   .journey-note {
-    @apply border-l-2 border-border pl-2.5 text-xs leading-5 text-muted-foreground;
+    @apply border border-border border-l-4 border-l-primary p-2.5 text-xs leading-5 text-muted-foreground;
+    background: var(--surface-raised);
   }
 
   .journey-note strong {
@@ -397,7 +428,8 @@
 
   .archive-panel {
     @apply border border-primary/25 p-4 sm:p-5;
-    background: var(--feature);
+    background: var(--surface-accent);
+    box-shadow: 0 14px 28px -24px var(--shadow-color);
   }
 
   .source-status {
@@ -437,11 +469,61 @@
   }
 
   .atlas-row-selected {
-    @apply -mx-2 bg-card px-2;
+    @apply -mx-2 border-l-4 border-l-primary px-3;
+    background: var(--surface-accent);
   }
 
   .rail-card {
-    @apply border border-border bg-card p-4;
+    @apply border border-border p-4;
+    background: var(--surface-raised);
+    box-shadow: 0 10px 22px -22px var(--shadow-color);
+  }
+
+  .rail-card-diagnosis {
+    @apply border-t-4 border-t-primary;
+    background: var(--surface-accent);
+  }
+
+  .rail-card-toolkit {
+    @apply border-l-4 border-l-accent;
+    background: var(--surface-raised);
+  }
+
+  .rail-card-sources {
+    background: var(--surface-soft);
+  }
+
+  .rail-card-title {
+    @apply border-b border-border pb-2.5;
+  }
+
+  .support-rail {
+    @apply lg:border-l lg:border-border lg:pl-4;
+  }
+
+  .section-shell {
+    @apply border border-border p-4 sm:p-5;
+    background: var(--surface-soft);
+    box-shadow: 0 14px 30px -26px var(--shadow-color);
+  }
+
+  .section-shell-course {
+    @apply border-t-4 border-t-primary;
+  }
+
+  .section-shell-library {
+    @apply border-l-4 border-l-accent;
+    background: var(--surface-raised);
+  }
+
+  .section-heading {
+    @apply -mx-4 -mt-4 border-b border-border px-4 py-4 sm:-mx-5 sm:-mt-5 sm:px-5;
+    background: var(--surface-raised);
+  }
+
+  .library-list {
+    @apply mt-4 divide-y divide-border border border-border px-3;
+    background: var(--surface-soft);
   }
 
   .source-row {
@@ -463,6 +545,21 @@
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
   .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  .entry-detail {
+    @apply border-t-4 border-t-primary;
+    background: var(--surface-accent);
+    box-shadow: 0 16px 32px -26px var(--shadow-color);
+  }
+
+  .lesson-work {
+    @apply border-t-0 pt-0;
+  }
+
+  .lesson-work > div {
+    @apply border border-border p-3.5;
+    background: var(--surface-raised);
+  }
 }
 
 ::selection { background: var(--feature-strong); color: var(--foreground); }
