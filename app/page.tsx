@@ -454,7 +454,7 @@ export default function Home() {
               <div><p className="section-label text-primary">Recommended start</p><h2 className="mt-1 text-xl font-semibold tracking-[-0.02em]">{subject.startTitle}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{subject.startNote}</p></div>
               <Button size="sm" onClick={() => openEntry(subject.entries[0].title)}>Open first guide <ArrowRight className="size-3.5" /></Button>
             </section>
-            <div className="workshop-strip"><span className="text-sm font-semibold">Detailed workshop</span><a className="text-sm text-primary underline" href={guideUrl(subjectId,workshopTitles[subjectId])}>{workshopTitles[subjectId]} →</a><span className="text-sm text-muted-foreground">Worked examples · answer key · practice notes</span></div>
+            <div className="workshop-strip"><a className="text-sm font-semibold text-primary underline" href={`/journey/${subjectId}`}>Full learning path →</a><span className="text-sm font-semibold">Detailed workshop</span><a className="text-sm text-primary underline" href={guideUrl(subjectId,workshopTitles[subjectId])}>{workshopTitles[subjectId]} →</a><span className="text-sm text-muted-foreground">Worked examples · answer key · practice notes</span></div>
 
             <section className="daily-card mt-4" aria-labelledby="daily-discovery-title">
               <figure className="daily-visual"><img src={dailyImages[subjectId].src} alt={dailyImages[subjectId].alt} /><figcaption>{subject.name} reference image · the daily study is described alongside</figcaption></figure>

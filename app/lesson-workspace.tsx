@@ -14,7 +14,7 @@ export function LessonWorkspace({ lessonKey, chapters, diagnostics }: { lessonKe
   const [problem, setProblem] = useState<number | null>(null);
   const previousPosition = useRef(0);
   useEffect(() => {
-    try { const saved = JSON.parse(localStorage.getItem(`atlas-lesson:${lessonKey}`) || '{}'); setStage(saved.stage || 'Not started'); setNotes(saved.notes || ''); } catch { setMessage('Saved notes could not be loaded.'); }
+    try { const saved = JSON.parse(localStorage.getItem(`atlas-lesson:${lessonKey}`) || '{}'); setStage(['Read','Practiced','Independent'].includes(saved?.stage) ? saved.stage : 'Not started'); setNotes(typeof saved?.notes === 'string' ? saved.notes : ''); } catch { setMessage('Saved notes could not be loaded.'); }
     setReady(true);
   }, [lessonKey]);
   function save(nextStage: string, nextNotes: string) {
@@ -44,7 +44,7 @@ export function LessonWorkspace({ lessonKey, chapters, diagnostics }: { lessonKe
     <p role="status" className="text-sm text-muted-foreground">{message || 'Notes save as you type.'}</p>
     <Button variant="ghost" onClick={resume}>Return to saved reading position</Button>
     <details className="lesson-disclosure"><summary>Help me diagnose my result</summary><p>Choose the closest symptom, then compare the proposed cause with your setup before changing anything.</p><div className="lesson-stage-row">{diagnostics.map((d,i) => <Button key={i} variant="outline" className="h-auto whitespace-normal text-left" onClick={() => setProblem(i)}>{d.symptom}</Button>)}</div>{problem !== null && <div aria-live="polite"><p><strong>Check:</strong> {diagnostics[problem].cause}</p><p><strong>Try:</strong> {diagnostics[problem].correction}</p><p>Repeat once with that single change. If the symptom remains, reconsider the cause before adding another correction.</p></div>}</details>
-    <details className="lesson-disclosure"><summary>Ask this lesson</summary><p className="text-sm text-muted-foreground">This is a lesson lookup, not a generative AI tutor. It returns matching passages with a chapter link.</p><form onSubmit={ask} className="flex gap-2"><Input aria-label="Question about this lesson" value={question} onChange={e => setQuestion(e.target.value)} placeholder="Why does the pan keep heating?" /><Button disabled={!question.trim()}>Find explanation</Button></form>{answer && <div className="mt-4 whitespace-pre-line" aria-live="polite"><p>{answer.text}</p>{answer.chapter > 0 && <a className="text-primary underline" href={`#chapter-${answer.chapter}`}>Read chapter {answer.chapter}</a>}</div>}</details>
+    <details className="lesson-disclosure"><summary>Find an explanation in this lesson</summary><p className="text-sm text-muted-foreground">Search the written lesson by keyword. This does not use AI or generate answers.</p><form onSubmit={ask} className="flex flex-wrap gap-2"><Input aria-label="Search this lesson" value={question} onChange={e => setQuestion(e.target.value)} placeholder="Enter a concept or question…" /><Button disabled={!question.trim()}>Find explanation</Button></form>{answer && <div className="mt-4 whitespace-pre-line" aria-live="polite"><p>{answer.text}</p>{answer.chapter > 0 && <a className="text-primary underline" href={`#chapter-${answer.chapter}`}>Read chapter {answer.chapter}</a>}</div>}</details>
   </section>;
 }
 

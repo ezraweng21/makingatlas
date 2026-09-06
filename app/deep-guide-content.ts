@@ -1,15 +1,8 @@
 import { AtlasEntry, SubjectId } from './atlas-data';
-import { topicVideos, TopicVideo } from './guide-videos.generated';
-import { teachingLessons } from './teaching-lessons';
-
-type Mechanism = {
-  test: RegExp;
-  name: string;
-  explanation: string;
-  symptom: string;
-  cause: string;
-  correction: string;
-};
+import type { TopicVideo } from './guide-videos.generated';
+import { getLesson, fieldLabs } from './field-lessons';
+import { categoryContext } from './category-context';
+import { curatedVideo } from './video-curation';
 
 export type DeepGuide = {
   overview: string[];
@@ -27,82 +20,6 @@ export type DeepGuide = {
   video?: TopicVideo;
   videoSearchUrl: string;
   readingMinutes: number;
-};
-
-const foundations: Record<SubjectId, Record<string, string>> = {
-  cooking: {
-    Basics: 'The goal is not to memorize a perfect setting. It is to build a feedback loop: prepare deliberately, observe the food, identify the variable that matters, and respond before a small deviation becomes a failure.',
-    Techniques: 'Every technique coordinates heat transfer, time, moisture, movement, and ingredient structure. Once you understand the physical change being created, equipment and timing choices become easier to reason about.',
-    Ingredients: 'An ingredient’s behavior comes from its water, fat, starch, protein, acidity, sugar, fiber, and volatile aromas. Learning function makes substitutions and corrections much more reliable than memorizing lists.',
-    Cuisines: 'A cuisine is a living body of regional and household practice shaped by geography, trade, migration, religion, economics, and season. Begin with cooks from the culture, learn staple techniques and meal structure, and avoid treating one recipe as definitive.',
-    Recipes: 'A recipe is a sequence of transformations. Read for dependencies, doneness cues, and moments where timing matters; then use the written quantities as a controlled starting point rather than a substitute for observation.',
-    Troubleshooting: 'Diagnosis begins by separating the visible symptom from the underlying mechanism. Name what is wrong, list the few variables that could create it, and test the least disruptive correction first.',
-    Reference: 'Reference knowledge is useful when it supports a decision. Ratios, temperatures, and conventions establish a baseline, but ingredient condition, equipment, batch size, and desired texture still control the result.',
-  },
-  photography: {
-    Camera: 'Camera fluency means moving technical decisions into the background so attention can stay on subject, light, timing, and viewpoint. Build a dependable baseline, then change only the settings that alter the picture you intend to make.',
-    Exposure: 'Exposure is not simply making a meter read zero. Aperture controls depth of field, shutter speed controls the rendering of motion, and ISO controls amplification and available headroom; brightness is the shared result of those creative choices.',
-    Light: 'Light can be described by direction, apparent size, distance, color, intensity, and contrast. Naming those properties lets you predict the image and modify the source instead of moving lights at random.',
-    Composition: 'Composition organizes attention across the frame and over the time a viewer looks. Position, scale, contrast, edges, overlap, gesture, and negative space determine what is noticed first and how the eye moves afterward.',
-    Genres: 'A photographic genre combines visual conventions with a method of working. Portraiture, documentary, product, landscape, and street photography each create different obligations to the subject, audience, and truth of the scene.',
-    Editing: 'Editing has two separate jobs: selecting the strongest frame and developing it for the intended output. Do not use tonal or color adjustments to postpone the harder decision about which photograph actually communicates.',
-  },
-  video: {
-    Story: 'A video shot earns its place by changing information, emotion, expectation, or point of view. Story becomes clear when action, reaction, cause, and consequence are arranged so the audience always knows where to look and why the next shot matters.',
-    Camera: 'The camera establishes perspective, motion rendering, depth, and continuity. Set a stable technical baseline, choose position and lens for the story relationship, and move only when movement reveals, follows, or reinterprets something.',
-    Lighting: 'Lighting makes subject, space, time, and mood legible. Build from one motivated source, control its direction and spill, and add fill or separation only to solve a specific problem in the frame.',
-    Audio: 'Audiences will tolerate an imperfect image longer than unintelligible sound. Microphone distance, room acoustics, gain staging, wind protection, and active monitoring usually matter more than the price of the recorder.',
-    Editing: 'Editing controls information and perceived time. Assemble the clearest cause-and-effect sequence first, shape rhythm around intention and reaction, and use sound to maintain space before adding decorative transitions or effects.',
-    Delivery: 'A finished timeline is not a finished deliverable. Frame size, frame rate, color space, codec, bitrate, loudness, captions, and platform processing all affect what the audience finally receives.',
-  },
-  drawing: {
-    Fundamentals: 'Accurate drawing comes from comparing relationships rather than naming objects. Translate the subject into directions, proportions, shapes, intervals, and value groups, then correct the largest mismatch before refining detail.',
-    Form: 'Construction describes volume, not just contour. Simple solids, center lines, cross-contours, overlaps, and plane changes make it possible to rotate a subject mentally and keep it coherent from unfamiliar viewpoints.',
-    Perspective: 'Perspective is a consistent description of viewpoint. Eye level, convergence, scale change, overlap, and foreshortening must agree; a believable drawing can simplify reality, but its spatial decisions cannot contradict one another.',
-    Light: 'Value describes both illumination and local surface color. Group the light family separately from the shadow family, preserve the direction of the source, and use accents without breaking the larger value pattern.',
-    Figure: 'A convincing figure develops from gesture to mass to structure to anatomy. The action and balance of the pose come first; anatomical knowledge should explain the forces and landmarks already present rather than replace observation.',
-    Practice: 'Practice produces learning when the target is narrow, feedback is immediate, and another attempt follows. Separate exercises from finished pieces so mistakes can be made cheaply and corrected while the observation is still fresh.',
-  },
-};
-
-const mechanisms: Record<SubjectId, Mechanism[]> = {
-  cooking: [
-    { test: /heat|temperature|preheat|brown|sear|roast|fry|pan|crisp/i, name: 'Heat transfer and surface change', explanation: 'Heat reaches food through conduction from a pan, convection from moving air or liquid, and radiation from hot elements and surfaces. Browning accelerates only after surface moisture has evaporated enough for temperature to rise. This is why crowding, wet surfaces, and constant movement suppress a crust even when the pan began hot.', symptom: 'The surface stays pale or becomes soft while the interior continues cooking.', cause: 'Released water is accumulating faster than it can evaporate, or contact with the hot surface is too brief.', correction: 'Dry the ingredient, reduce the batch size, restore heat between additions, and leave the first side undisturbed long enough to develop color.' },
-    { test: /water|moisture|steam|boil|simmer|braise|stew|stock|soup/i, name: 'Moisture, phase change, and gentle cooking', explanation: 'Water limits surface temperature near its boiling point until it evaporates, while steam transfers energy efficiently as it condenses. A hard boil creates agitation and rapid reduction; a quiet simmer transfers heat more gently. The correct choice depends on whether you want intact structure, extraction, concentration, or tenderization.', symptom: 'Food breaks apart, liquid turns cloudy, or the exterior dries before connective tissue softens.', cause: 'The cooking environment is more turbulent, concentrated, or dry than the ingredient can tolerate.', correction: 'Lower the heat, restore an appropriate liquid level, cover when moisture retention matters, and judge tenderness directly rather than relying only on elapsed time.' },
-    { test: /salt|season|brine|taste|flavor|umami/i, name: 'Seasoning, diffusion, and perception', explanation: 'Salt changes taste perception and, given time, moves through water-rich foods by diffusion. Seasoning in stages creates a more even result and gives you chances to respond as liquid reduces. Acidity, sweetness, bitterness, aroma, fat, and texture are separate dimensions; adding more salt cannot repair every kind of blandness.', symptom: 'The food tastes flat, harsh, or salty on the surface but dull inside.', cause: 'Seasoning was added too late, tasted without considering reduction, or used to compensate for missing aroma and acidity.', correction: 'Taste a complete bite, name the missing quality, adjust one dimension modestly, and retaste after the addition has dispersed.' },
-    { test: /acid|vinegar|lemon|lime|tomato|pickle/i, name: 'Acidity and structural balance', explanation: 'Acid brightens flavor by changing taste balance, but pH also affects pigments, plant cell walls, proteins, and browning. Acid added early may slow the softening of some vegetables and legumes; acid added late often preserves a fresher aromatic impression. The useful amount depends on the whole bite, not the sauce tasted alone.', symptom: 'A dish feels heavy and muted, or an acidic ingredient tastes sharp and disconnected.', cause: 'Acidity is missing, poorly distributed, or unsupported by salt, fat, sweetness, and aroma.', correction: 'Add acid in small increments, mix thoroughly, taste with the main ingredient, and restore balance rather than trying to make the acid disappear.' },
-    { test: /sauce|emulsion|fat|oil|butter|tahini|mayonnaise/i, name: 'Dispersion, reduction, and emulsions', explanation: 'Sauce texture may come from reduction, dissolved gelatin, starch, suspended solids, or an emulsion of water and fat. These mechanisms are not interchangeable. Emulsions require tiny droplets, enough agitation, and stabilizing molecules; reduction removes water and intensifies every dissolved flavor, including salt.', symptom: 'The sauce is greasy, broken, watery, or thick but flavorless.', cause: 'The chosen thickening mechanism does not match the sauce, or heat and concentration moved beyond the stable range.', correction: 'Identify whether the problem is excess water, separated fat, or weak structure; then reduce, re-emulsify, or add a properly dispersed thickener as appropriate.' },
-    { test: /starch|flour|rice|pasta|grain|bread|dough|pastry|gluten/i, name: 'Starch gelatinization and dough structure', explanation: 'Starch granules absorb water and swell over a useful temperature range; flour proteins can also form gluten when hydrated and worked. Water ratio, agitation, fat, sugar, acidity, and cooling all change the final texture. A thickened liquid needs enough heat and time to set, while dough needs enough structure for its intended tenderness or lift.', symptom: 'The result is gummy, lumpy, dense, crumbly, or unable to hold its shape.', cause: 'Hydration, mixing, heat, or rest time did not match the starch or dough structure required.', correction: 'Measure the variable that matters, disperse dry starch before it clumps, allow adequate hydration or rest, and stop mixing when the desired structure is reached.' },
-    { test: /meat|fish|egg|protein|gelatin|tender|chicken|beef/i, name: 'Protein setting and connective tissue', explanation: 'Heat unfolds proteins and encourages them to bond; too much heat or time squeezes out water and creates firmness. Collagen-rich cuts are different: they need sufficient time in a moist, moderate environment for collagen to become gelatin. Delicate fish and eggs set quickly and continue cooking from retained heat.', symptom: 'Protein is dry and firm, or a tough cut remains chewy after the expected time.', cause: 'A tender protein was overheated, or connective tissue was not given enough time at a collagen-softening temperature.', correction: 'Match the method to the protein, use carryover cooking deliberately, and judge tenderness or set with direct cues rather than a universal time.' },
-    { test: /ferment|kimchi|yogurt|pickle|preserve/i, name: 'Fermentation and controlled preservation', explanation: 'Fermentation selects useful microorganisms by controlling salt, temperature, oxygen, acidity, and time. Preservation is a safety process as well as a flavor process; clean handling and a tested method matter. Aroma, gas, texture, and acidity reveal progress, but uncertain spoilage should never be tasted as an experiment.', symptom: 'Fermentation is inactive, excessively soft, unpleasantly putrid, or growing unexpected surface organisms.', cause: 'Salt concentration, temperature, submersion, cleanliness, or oxygen exposure moved outside the intended process.', correction: 'Return to a tested ratio and temperature, keep solids appropriately submerged, and discard batches that show unsafe or unexplained spoilage signs.' },
-    { test: /safety|store|storage|leftover|hygiene|knife/i, name: 'Safe and repeatable kitchen systems', explanation: 'Safe cooking separates raw and ready-to-eat food, limits time in conditions that support rapid microbial growth, and uses reliable temperature checks where needed. Physical safety also depends on a stable cutting surface, sharp controlled tools, dry handles, and an uncluttered path around heat.', symptom: 'The workflow creates cross-contact, uncertain doneness, rushed knife work, or food left at unsafe holding conditions.', cause: 'Preparation order and workspace organization were treated as optional rather than part of the method.', correction: 'Plan the sequence before starting, separate tools and surfaces, use a thermometer when safety depends on internal temperature, and cool or store food promptly.' },
-  ],
-  photography: [
-    { test: /exposure|aperture|shutter|iso|histogram|meter|highlight|shadow|dynamic range/i, name: 'Exposure and tonal placement', explanation: 'Aperture, shutter speed, and ISO share brightness but do not share visual consequences. Aperture changes depth of field and lens performance; shutter speed changes motion rendering; ISO changes amplification and available highlight headroom. A histogram describes recorded tones, not whether the scene was artistically correct, so protect important information and place tones according to intent.', symptom: 'Highlights are unrecoverable, shadows are noisy, or motion and depth look accidental.', cause: 'Brightness was corrected without first deciding which visual property aperture and shutter needed to control.', correction: 'Choose depth of field and motion rendering first, set ISO to reach a workable exposure, and check the important highlight and shadow areas rather than only the average meter.' },
-    { test: /focus|autofocus|tracking|sharp|depth of field/i, name: 'Focus placement and depth of field', explanation: 'Focus is a plane of maximum sharpness surrounded by an acceptable zone whose appearance depends on aperture, focal length, distance, output size, and viewing distance. Autofocus modes predict or react differently, so the system must match subject movement. Sharpness also depends on camera motion, subject motion, lens behavior, and contrast.', symptom: 'The camera confirms focus but the important feature is soft or inconsistent across a sequence.', cause: 'The focus area, autofocus behavior, shutter speed, or depth of field does not match the subject’s movement and geometry.', correction: 'Place the focus point on the critical feature, choose single or continuous focus appropriately, verify shutter speed, and make depth of field wide enough for the required parts of the subject.' },
-    { test: /lens|focal length|perspective|zoom|camera|tripod/i, name: 'Viewpoint, lens choice, and stability', explanation: 'Perspective is determined by camera position. Focal length changes framing from that position and therefore influences how much of the scene is included, but moving the camera is what changes the size relationship between near and far objects. Stability should support the image: a tripod preserves framing, while handheld work may respond faster to a changing moment.', symptom: 'The subject looks distorted, the background feels too large or small, or the framing is technically correct but spatially wrong.', cause: 'Focal length was used to solve a viewpoint problem, or camera support was chosen without considering subject movement.', correction: 'Move to establish the desired spatial relationship, then select focal length for framing; choose stabilization that preserves both sharpness and responsiveness.' },
-    { test: /composition|frame|framing|background|foreground|negative space|hierarchy|clutter|position/i, name: 'Visual hierarchy and frame control', explanation: 'The eye is pulled by contrast, faces, color, sharp detail, directional lines, scale, and isolation. Composition arranges these signals so they support rather than compete with the subject. Small changes in camera height or lateral position can separate overlapping shapes, clean edges, and create a clearer sequence of attention.', symptom: 'The subject is present but the viewer’s eye wanders or exits the frame.', cause: 'Bright details, edge collisions, competing scale, or unclear figure-ground separation weaken the intended hierarchy.', correction: 'Scan every edge and corner, simplify the brightest competing area, change position to separate forms, and make a second frame with a more decisive hierarchy.' },
-    { test: /light|reflector|fill|contrast|window|soft|hard|direction|flash/i, name: 'Direction, source size, and contrast', explanation: 'The apparent size of a source controls shadow-edge softness, while direction controls where light and shadow describe form. Distance affects both intensity and relative falloff. Fill does not create a second key direction; it raises shadow values and changes contrast. Evaluate light on the subject, not by the physical size or price of the fixture.', symptom: 'The subject looks flat, the shadows are distracting, or the background receives more attention than the face or object.', cause: 'Source direction, apparent size, fill level, or subject-to-background relationship is not serving the intended form and mood.', correction: 'Move the subject or source to establish direction, bring the source closer for softer wrapping light, control spill, and add only enough fill to retain the shadow information you need.' },
-    { test: /motion|blur|freeze|pan|sports|gesture|moment/i, name: 'Time, motion, and the decisive frame', explanation: 'Shutter speed records an interval, not an abstract amount of motion. The visible blur depends on subject speed, direction, distance, focal length, and camera movement. Timing then determines whether the recorded gesture feels balanced, tense, complete, or accidental.', symptom: 'Motion is neither clearly frozen nor intentionally expressive, and repeated frames miss the peak action.', cause: 'Shutter speed and release timing were selected without observing the path and rhythm of the subject.', correction: 'Predict the action, choose whether to freeze, pan, or blur, set a shutter speed for that choice, and shoot short controlled sequences around the expected peak.' },
-    { test: /edit|raw|color|palette|clipping|series|workflow|print/i, name: 'Selection, tonal development, and output', explanation: 'A raw file preserves flexible sensor data, but editing quality begins with selection. Global exposure, white balance, and contrast establish the image’s structure; local edits refine attention. Output size, display brightness, paper, sharpening, and compression change what the audience sees, so the final judgment must happen near the intended destination.', symptom: 'The edit is technically polished but visually inconsistent, overprocessed, or weak when printed or viewed small.', cause: 'Local effects were added before global structure and selection were resolved, or output conditions were ignored.', correction: 'Compare related frames, choose for meaning, establish global tone and color, use local edits sparingly, and make a proof at the final size.' },
-  ],
-  video: [
-    { test: /story|script|idea|scene|interview|documentary|plan|preproduction/i, name: 'Story purpose and audience information', explanation: 'A scene works when each beat changes what the audience understands or feels. Objectives, obstacles, revelations, and reactions create forward movement. In nonfiction, the same principle applies without manufacturing events: research, questions, access, and observation reveal a truthful sequence while preserving context and consent.', symptom: 'The footage is attractive but the sequence feels repetitive or directionless.', cause: 'Shots were collected by appearance rather than by the information, action, or reaction needed for the story.', correction: 'Write the purpose of the scene in one sentence, identify the change that must occur, and keep only shots that establish, develop, complicate, or resolve that change.' },
-    { test: /shot list|storyboard|coverage|cutaway|blocking|continuity|eyeline|screen direction/i, name: 'Coverage and spatial continuity', explanation: 'Coverage gives the editor choices only when shots have distinct functions. Establishing geography, matching eyelines and movement, protecting screen direction, and recording entrances, exits, reactions, and inserts allow cuts to feel intentional. Repeating the same information at different focal lengths is not automatically useful coverage.', symptom: 'The edit jumps, screen direction reverses, or an important action cannot be shortened cleanly.', cause: 'The production lacked a spatial plan, matching action, or cutaways that bridge time and information.', correction: 'Map positions and movement, assign a purpose to each shot, hold actions through their useful handles, and capture reactions and details that can carry the edit.' },
-    { test: /frame rate|fps|shutter|motion|camera|perspective|handheld|gimbal|stabilize|log|exposure/i, name: 'Motion cadence, exposure, and camera behavior', explanation: 'Frame rate determines temporal sampling, while shutter time controls motion blur within each frame. Lens and camera position establish spatial relationships; stabilization changes how movement is felt. Log recording can preserve grading latitude but requires correct exposure and a managed color pipeline. None of these settings substitutes for a motivated camera position.', symptom: 'Movement looks staccato, smeared, floaty, or inconsistent between shots, and grading reveals noisy or clipped material.', cause: 'Frame rate, shutter, stabilization, or log exposure was chosen as a preset rather than for the intended motion and workflow.', correction: 'Select delivery frame rate first, choose deliberate motion blur, test the stabilization style, expose with monitoring tools, and keep the pipeline consistent through post.' },
-    { test: /light|key|fill|negative fill|color temperature|white balance|mixed light|gel/i, name: 'Motivated lighting and color consistency', explanation: 'A key light establishes direction and priority; fill controls shadow density; negative fill removes unwanted ambient light; background and edge light shape separation. White balance maps recorded color to a chosen reference. Mixed sources can be expressive, but accidental mixtures make skin and neutral objects difficult to match across coverage.', symptom: 'Faces look flat or inconsistent, backgrounds compete, and adjacent angles do not share the same color world.', cause: 'Sources were added without a motivated direction or their color and spill were not controlled.', correction: 'Choose the dominant source, set or modify its direction and quality, control ambient spill, match or intentionally contrast color, and check every planned angle before recording.' },
-    { test: /audio|sound|dialogue|microphone|echo|reverb|room|mix|music|monitor/i, name: 'Signal, microphone distance, and acoustic control', explanation: 'Sound level falls rapidly as a microphone moves away from the source, while room reflections and background noise remain. Good gain staging keeps peaks below clipping without recording so quietly that noise dominates. Monitoring catches clothing rustle, interference, wind, handling noise, and intermittent failures that meters alone cannot identify.', symptom: 'Dialogue is distant, echoey, noisy, distorted, or changes noticeably between angles.', cause: 'The microphone is too far away, the room is uncontrolled, gain is poorly staged, or nobody monitored the actual recorded signal.', correction: 'Move the microphone closer, soften reflective surfaces, set conservative peaks, record isolated room tone, and monitor with closed headphones through every take.' },
-    { test: /edit|cut|pacing|rhythm|match|grade|correction|resolve|shots/i, name: 'Editorial cause, rhythm, and continuity', explanation: 'A cut asks the viewer to connect two pieces of information. Strong edits preserve or deliberately disrupt spatial, temporal, visual, and emotional continuity. Rhythm comes from the duration and internal energy of shots, not from cutting on a fixed beat. Color correction and sound continuity should unify the sequence before a creative grade or stylized mix.', symptom: 'The sequence is understandable but feels slow, abrupt, confusing, or visually inconsistent.', cause: 'Cuts follow habit or music rather than intention, reaction, and changing information; technical matching was postponed.', correction: 'Build a clear radio or story cut, trim around decisions and reactions, use J- and L-cuts where helpful, match exposure and color, and add style only after the sequence works plainly.' },
-    { test: /delivery|export|codec|bitrate|caption|archive|master|platform/i, name: 'Mastering, compression, and quality control', explanation: 'A codec defines how media is encoded; a container packages streams; bitrate and compression control the tradeoff between size and retained detail. Platform uploads are often transcoded again, so begin with a high-quality master and make destination-specific copies. Captions, audio mapping, color tags, and playback compatibility are part of the deliverable.', symptom: 'The uploaded file looks softer, shifts color, loses audio channels, or lacks readable captions.', cause: 'The export was treated as a single universal file and was not watched outside the editing timeline.', correction: 'Create a documented master, derive platform copies from it, verify frame rate and color tags, inspect captions and audio, and watch the final file from start to finish.' },
-  ],
-  drawing: [
-    { test: /line|stroke|confidence|shape|negative space|observe|measure|proportion|landmark/i, name: 'Observation, proportion, and line intent', explanation: 'A line is the result of a decision about direction, length, curvature, and emphasis. Accuracy improves when you compare angles, align landmarks, measure relative lengths, and inspect negative shapes. Ghosting a stroke separates planning from execution and encourages movement from the shoulder when a longer line requires it.', symptom: 'Contours wobble, proportions drift, or individual parts look plausible but do not fit together.', cause: 'Marks were committed before the major directions, intervals, and landmarks were compared.', correction: 'Place the largest envelope lightly, mark a few reliable landmarks, compare negative shapes and alignments, then ghost and commit longer strokes with a single intention.' },
-    { test: /form|construction|box|cylinder|sphere|ellipse|cross contour|object|construct/i, name: 'Construction and three-dimensional form', explanation: 'Construction treats the subject as volumes occupying space. Boxes establish plane direction, cylinders establish an axis and elliptical cross-section, and spheres establish orientation through cross-contours. Overlap, line weight, and visible plane changes clarify which form sits in front and how parts connect.', symptom: 'The drawing has a recognizable outline but feels flat, pasted together, or impossible to rotate mentally.', cause: 'Contours were copied without establishing the volumes, axes, and connections beneath them.', correction: 'Rebuild the subject with a few simple solids, draw through hidden structure lightly, align cross-contours to each form, and add surface contour only after the construction agrees.' },
-    { test: /perspective|horizon|vanishing|one point|two point|room|interior|scene/i, name: 'Viewpoint, convergence, and spatial consistency', explanation: 'The horizon represents eye level. Sets of parallel edges receding in space converge toward shared vanishing directions, while their apparent spacing compresses with distance. Perspective construction is a checking system: it should support observed proportion and a chosen viewpoint rather than turn every organic subject into a rigid diagram.', symptom: 'Objects seem to tilt, float, change scale unpredictably, or disagree about the viewer’s height.', cause: 'Eye level and convergence were not established consistently, or separate objects were built with unrelated spatial assumptions.', correction: 'Mark eye level, group edges by direction, test their convergence, compare scale and overlap, and correct the largest spatial contradiction before adding detail.' },
-    { test: /light|shadow|shade|value|contrast|render|edge|focus|graphite/i, name: 'Value grouping, form shadow, and edges', explanation: 'Form turns away from the light gradually, while cast shadows describe the relationship between forms and the source. The terminator separates light from form shadow; occlusion produces the darkest contact areas; reflected light remains part of the shadow family. Edge hardness changes with form, source size, distance, atmosphere, and focus.', symptom: 'The rendering is smooth but the form reads flat, metallic, dirty, or lit from several directions.', cause: 'Local shading was blended without first organizing a consistent light family, shadow family, and edge hierarchy.', correction: 'Reduce the subject to two or three value groups, place the terminator consistently, reserve the darkest accents for contact and focus, and vary edges according to form and light.' },
-    { test: /figure|gesture|pose|body|anatomy|portrait|head|face|features|quick pose|60 second/i, name: 'Gesture, mass, and anatomical landmarks', explanation: 'Gesture captures the directional flow, balance, compression, stretch, and weight of a pose. The rib cage, pelvis, and head act as major masses connected by a flexible spine; limbs can be simplified into tapered forms before anatomical refinement. Landmarks help locate structure, but anatomy should reinforce the action rather than stiffen it.', symptom: 'The figure contains many anatomical details but feels rigid, weightless, or poorly balanced.', cause: 'The contour and individual muscles were drawn before the line of action, support, major masses, and proportion were established.', correction: 'State the action with a few sweeping lines, place rib cage and pelvis, identify the supporting leg or contact, attach limbs as simple volumes, and add only anatomy that clarifies the pose.' },
-    { test: /practice|study|improve|routine|project|reference|illustration|material|fabric/i, name: 'Deliberate practice and material analysis', explanation: 'Skill grows when an exercise isolates one decision and feedback arrives soon enough to guide another attempt. Studies can analyze construction, value, edges, anatomy, or material response without carrying the burden of a finished illustration. A project then tests whether those smaller skills can be coordinated under a clear intention.', symptom: 'Many hours are spent drawing, but the same errors recur and finished pieces stall at a similar level.', cause: 'Practice goals are too broad, comparison is delayed, or each attempt ends without a diagnosis and redraw.', correction: 'Choose one measurable target, make a short study, compare it directly, write the largest error, and repeat immediately before applying the lesson to a longer piece.' },
-  ],
 };
 
 const conceptDefinitions: Record<SubjectId, Record<string, string>> = {
@@ -127,89 +44,30 @@ const fallbackConcepts: Record<SubjectId, string[]> = {
   drawing: ['gesture', 'proportion', 'form'],
 };
 
-const actionPatterns: Record<SubjectId, ((entry: AtlasEntry, point: string) => string)[]> = {
-  cooking: [
-    (entry) => `Prepare a small, controlled batch of ${entry.title.toLowerCase()} so one adjustment is easy to observe and inexpensive to repeat.`,
-    (_entry, point) => `Apply this decision deliberately: ${point.replace(/[.]$/, '').toLowerCase()}. Note the sound, aroma, color, texture, and time at the moment the result changes.`,
-    (entry) => `Repeat ${entry.title.toLowerCase()} with one variable changed—heat, moisture, size, timing, or seasoning—while keeping the remaining setup constant.`,
-  ],
-  photography: [
-    (entry) => `Make a baseline photograph for ${entry.title.toLowerCase()} and record position, focal length, exposure, focus mode, and the quality of the light.`,
-    (_entry, point) => `Make a controlled comparison that demonstrates this choice: ${point.replace(/[.]$/, '').toLowerCase()}. Change only the setting or position responsible for the effect.`,
-    () => 'Review the frames together at useful magnification. Mark the strongest result and write which visual relationship—not merely which setting—made it work.',
-  ],
-  video: [
-    (entry) => `Define what the audience should understand from ${entry.title.toLowerCase()}, then rehearse the action and record a technically clean baseline take.`,
-    (_entry, point) => `Record a second version built around this principle: ${point.replace(/[.]$/, '').toLowerCase()}. Monitor both picture and sound during the take.`,
-    () => 'Place the takes in a short sequence, remove decorative effects, and judge whether the information, continuity, and emotional emphasis are still clear.',
-  ],
-  drawing: [
-    (entry) => `Make a light structural study of ${entry.title.toLowerCase()} using only the largest directions, shapes, proportions, and value groups.`,
-    (_entry, point) => `Create a second study that isolates this decision: ${point.replace(/[.]$/, '').toLowerCase()}. Compare it directly with the reference before refining.`,
-    () => 'Mark the largest mismatch, redraw immediately, and delay contour polish until the construction or value structure survives the comparison.',
-  ],
-};
-
-function selectMechanism(subjectId: SubjectId, entry: AtlasEntry, point: string) {
-  const haystack = `${entry.title} ${entry.category} ${point} ${entry.keywords.join(' ')}`;
-  return mechanisms[subjectId].find((mechanism) => mechanism.test.test(haystack)) ?? mechanisms[subjectId][0];
-}
-
-function checkpoint(subjectId: SubjectId, entry: AtlasEntry, point: string) {
-  const endings: Record<SubjectId, string> = {
-    cooking: 'you can predict the next change from the food’s sensory cues and reproduce the result in a second batch.',
-    photography: 'you can identify the visual effect in two comparison frames and explain which decision produced it.',
-    video: 'the choice remains clear in playback and supports the sequence without needing an explanatory effect.',
-    drawing: 'the result reads clearly at thumbnail size and the major relationships remain correct when compared with the reference.',
-  };
-  return `You understand “${point.replace(/[.]$/, '')}” when ${endings[subjectId]} For ${entry.title.toLowerCase()}, save that evidence rather than relying on memory.`;
-}
-
 export function createDeepGuide(subjectId: SubjectId, entry: AtlasEntry): DeepGuide {
-  const authored = teachingLessons[`${subjectId}:${entry.title}`];
-  const selectedMechanisms = entry.points.map((point) => selectMechanism(subjectId, entry, point));
+  const lesson = getLesson(subjectId, entry);
+  const lab = fieldLabs[`${subjectId}:${entry.title}`];
   const definitions = conceptDefinitions[subjectId];
-  const matchedTerms = [...new Set(entry.keywords.map((keyword) => keyword.toLowerCase()).filter((keyword) => definitions[keyword]))];
-  const conceptTerms = [...matchedTerms, ...fallbackConcepts[subjectId]].filter((term, index, list) => list.indexOf(term) === index).slice(0, 5);
-  const subjectLabel = subjectId === 'video' ? 'filmmaking' : subjectId;
-
+  const matchedTerms = [...new Set(entry.keywords.map(k=>k.toLowerCase()).filter(k=>definitions[k]))];
+  const terms = (matchedTerms.length ? matchedTerms : fallbackConcepts[subjectId]).slice(0,5);
+  const context = categoryContext[subjectId][entry.category];
+  const chapters = [...lesson.chapters];
+  if (context) chapters.splice(1,0,{title:context.title,mechanism:`Shared ${entry.category.toLowerCase()} reference`,paragraphs:context.paragraphs,actions:[],checkpoint:entry.points[1] || entry.points[0]});
+  const practice = {
+    setup:lesson.equipment,
+    rounds:lab[1].split('|'),
+    evidence:[lab[2], 'Record the setup, one change, the observed result, and your next adjustment.'],
+  };
+  const diagnostics = [{symptom:'My result does not meet the success criterion',cause:lab[3],correction:`Return to this comparison: ${lab[2]} Use the topic-specific check above to choose one change.`}];
   return {
-    overview: [
-      entry.summary,
-      foundations[subjectId][entry.category] ?? foundations[subjectId][Object.keys(foundations[subjectId])[0]],
-      `This guide treats ${entry.title.toLowerCase()} as a practical system rather than a trick. Work through the explanations in order, make the controlled exercise, and keep evidence from the attempt so your next decision is based on observation rather than guesswork.`,
-    ],
-    objectives: entry.points,
-    chapters: authored?.chapters ?? entry.points.map((point, index) => {
-      const mechanism = selectedMechanisms[index];
-      return {
-        title: point.replace(/[.]$/, ''),
-        mechanism: mechanism.name,
-        paragraphs: [
-          mechanism.explanation,
-          `Applied to ${entry.title.toLowerCase()}, the practical requirement is straightforward: ${point.charAt(0).toLowerCase()}${point.slice(1)} The important part is not merely completing the action once; it is noticing the evidence that tells you whether the decision is producing the intended result.`,
-        ],
-        actions: actionPatterns[subjectId].map((makeAction) => makeAction(entry, point)),
-        checkpoint: checkpoint(subjectId, entry, point),
-      };
-    }),
-    concepts: conceptTerms.map((term) => ({ term, definition: definitions[term] })),
-    diagnostics: [...new Map(selectedMechanisms.map((mechanism) => [mechanism.symptom, { symptom: mechanism.symptom, cause: mechanism.cause, correction: mechanism.correction }])).values()],
-    practice: {
-      setup: authored ? authored.equipment : `Choose one modest subject or batch that lets you practice ${entry.title.toLowerCase()} at least three times. Keep the environment stable, prepare a way to record observations, and decide which visible or audible cue will count as success before beginning.`,
-      rounds: authored ? authored.examples[0].steps : [
-        `Baseline — follow the standard approach and record the result without trying to hide mistakes.`,
-        `Controlled change — repeat while changing only the variable most connected to “${entry.points[0].replace(/[.]$/, '')}.”`,
-        `Transfer — repeat in a slightly different situation and use the cue, not the previous setting or timing, to make the decision.`,
-      ],
-      evidence: authored ? [authored.examples[0].result, authored.mastery, 'Record what you changed, the observed result, and one adjustment for your next attempt.'] : [
-        'A side-by-side result, contact sheet, short sequence, or before-and-after study.',
-        'One sentence naming the variable that changed and the evidence it produced.',
-        'One specific adjustment to test during the next attempt.',
-      ],
-    },
-    video: topicVideos[`${subjectId}:${entry.title}`],
-    videoSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${entry.title} ${subjectLabel} tutorial`)}`,
-    readingMinutes: authored ? Math.ceil(JSON.stringify(authored).split(/\s+/).length / 200) : 6,
+    overview:[],
+    objectives:entry.points,
+    chapters,
+    concepts:terms.map(term=>({term,definition:definitions[term]})),
+    diagnostics,
+    practice,
+    video:curatedVideo(subjectId,entry.title),
+    videoSearchUrl:`https://www.youtube.com/results?search_query=${encodeURIComponent(entry.title+' '+(subjectId==='video'?'filmmaking':subjectId)+' tutorial')}`,
+    readingMinutes:Math.max(3,Math.ceil(JSON.stringify({chapters,practice,examples:lesson.examples,questions:lesson.questions}).split(/\s+/).length/200)),
   };
 }

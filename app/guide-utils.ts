@@ -14,7 +14,7 @@ export function guideUrl(subjectId: SubjectId, title: string) {
 }
 
 export function findGuide(subjectId: string, slug: string) {
-  if (!(subjectId in subjects)) return null;
+  if (!Object.prototype.hasOwnProperty.call(subjects, subjectId)) return null;
   const id = subjectId as SubjectId;
   const entry = subjects[id].entries.find((candidate) => guideSlug(candidate.title) === slug);
   return entry ? { subjectId: id, subject: subjects[id], entry } : null;
