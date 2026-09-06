@@ -7,6 +7,9 @@ import { subjectOrder, subjects } from '../../../atlas-data';
 import { createDeepGuide } from '../../../deep-guide-content';
 import { findGuide, guideSlug, guideUrl } from '../../../guide-utils';
 import { SubjectTheme } from '../../../subject-theme';
+import { teachingLessons } from '../../../teaching-lessons';
+import { LessonWorkspace, ExposureLab } from '../../../lesson-workspace';
+import { lessonSources } from '../../../lesson-sources';
 
 type GuidePageProps = { params: Promise<{ subject: string; slug: string }> };
 
@@ -32,6 +35,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
   const { subjectId, entry } = found;
   const subjectConfig = subjects[subjectId];
   const guide = createDeepGuide(subjectId, entry);
+  const lessonKey = `${subjectId}:${entry.title}`;
+  const lesson = teachingLessons[lessonKey];
   const currentIndex = subjectConfig.entries.findIndex((candidate) => candidate.title === entry.title);
   const previous = currentIndex > 0 ? subjectConfig.entries[currentIndex - 1] : null;
   const next = currentIndex < subjectConfig.entries.length - 1 ? subjectConfig.entries[currentIndex + 1] : null;
@@ -64,12 +69,14 @@ export default async function GuidePage({ params }: GuidePageProps) {
             <p className="section-label">On this page</p>
             <nav>
               <a href="#overview">Overview</a>
+              {lesson && <a href="#worked-examples">Worked examples</a>}
               {guide.chapters.map((chapter, index) => <a key={chapter.title} href={`#chapter-${index + 1}`}>{index + 1}. {chapter.title}</a>)}
               <a href="#concepts">Key concepts</a>
               <a href="#diagnostics">Troubleshooting</a>
               <a href="#practice">Practice lab</a>
               <a href="#video">Video lesson</a>
               <a href="#review">Review</a>
+              <a href="#my-practice">My practice & notes</a>
             </nav>
           </aside>
 
@@ -82,11 +89,14 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </header>
 
             <section id="overview" className="deep-guide-section scroll-mt-24">
+              {lesson && <div className="lesson-orientation"><p className="deep-guide-kicker">Workshop lesson</p><p><strong>Have ready:</strong> {lesson.equipment}</p><p><strong>Before this:</strong> {lesson.prerequisites.length ? lesson.prerequisites.map(title => <Link key={title} href={guideUrl(subjectId,title)} className="mr-3 text-primary underline">{title}</Link>) : 'No earlier lesson required.'}</p><p><strong>Ready to advance when:</strong> {lesson.mastery}</p><details><summary>Need an easier starting point?</summary><p>{lesson.simpler}</p></details></div>}
               <p className="deep-guide-kicker">Start here</p>
               <h2>What this skill actually involves</h2>
               <div className="deep-guide-copy">{guide.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
               <div className="deep-guide-objectives"><div><Target className="size-5 text-primary" /><h3>By the end, you should be able to</h3></div><ul>{guide.objectives.map((objective) => <li key={objective}><CheckCircle2 className="size-4" />{objective}</li>)}</ul></div>
             </section>
+
+            {lesson && <section className="deep-guide-section" id="worked-examples"><p className="deep-guide-kicker">See the decisions in context</p><h2>Worked examples</h2>{lesson.examples.map(example => <div key={example.title} className="worked-example"><h3>{example.title}</h3><ol>{example.steps.map(step => <li key={step}>{step}</li>)}</ol><p className="example-result"><strong>What to look for:</strong> {example.result}</p></div>)}{subjectId === 'photography' && <ExposureLab />}</section>}
 
             {guide.chapters.map((chapter, index) => <section key={chapter.title} id={`chapter-${index + 1}`} className="deep-guide-section deep-guide-chapter scroll-mt-24">
               <div className="deep-guide-chapter-heading"><span>{String(index + 1).padStart(2, '0')}</span><div><p className="deep-guide-kicker">{chapter.mechanism}</p><h2>{chapter.title}</h2></div></div>
@@ -111,24 +121,32 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </section>
 
             <section id="video" className="deep-guide-section scroll-mt-24">
-              <p className="deep-guide-kicker">Selected visual lesson</p><h2>A video specifically matched to this topic</h2>
+              <p className="deep-guide-kicker">Watch alongside the lesson</p><h2>Supplementary video</h2>
+              <p className="mb-4 text-muted-foreground">{lesson?.videoScope || 'This supplementary video may cover one part of the topic. Check the title, language, and duration before watching.'}</p>
+              <p className="mb-4 text-sm text-muted-foreground">Availability and title checked September 5, 2026. Videos have not been reviewed end to end; coverage and teaching quality can vary.</p>
               {guide.video ? <div className="deep-video-card"><div className="video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${guide.video.id}`} title={`${guide.video.title} by ${guide.video.channel}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div><div className="deep-video-meta"><div><h3>{guide.video.title}</h3><p>{guide.video.channel} · {guide.video.duration}</p></div><a href={`https://www.youtube.com/watch?v=${guide.video.id}`} target="_blank" rel="noreferrer" className="web-source-link"><PlayCircle className="size-4" /> Watch on YouTube</a></div></div> : <div className="deep-video-empty"><CircleAlert className="size-5 text-primary" /><div><h3>No video attached yet</h3><p>The available results did not match this lesson closely enough, so the site does not pretend that a generic video is specific. Use the exact-topic search below if you want to compare current options.</p></div></div>}
               <a href={guide.videoSearchUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">Search YouTube for this exact lesson <ExternalLink className="size-3.5" /></a>
             </section>
 
             <section id="review" className="deep-guide-section scroll-mt-24">
               <p className="deep-guide-kicker">Retrieval practice</p><h2>Explain it without looking back</h2>
-              <ol className="deep-guide-review">
+              {lesson && lesson.questions.map(q => <details key={q.question} className="lesson-disclosure"><summary>{q.question}</summary><p>{q.answer}</p></details>)}
+              {!lesson && <p className="mb-3 text-muted-foreground">Use the chapter checkpoints to check your answers. A question-specific answer key is not yet available for this reference guide.</p>}
+              {!lesson && <ol className="deep-guide-review">
                 <li><span>1</span><p>What is the main mechanism behind {entry.title.toLowerCase()}, and which variable has the greatest effect?</p></li>
                 <li><span>2</span><p>Which observable cue tells you the process is moving in the intended direction?</p></li>
                 <li><span>3</span><p>How would you diagnose and correct the most common failure without changing several variables at once?</p></li>
                 <li><span>4</span><p>What evidence from your practice would prove that you can repeat the result?</p></li>
-              </ol>
+              </ol>}
             </section>
+
+            {lesson && <details className="lesson-disclosure advanced-reading"><summary>Go further: {lesson.advanced.title}</summary><p>{lesson.advanced.text}</p></details>}
+            <LessonWorkspace lessonKey={lessonKey} chapters={guide.chapters} diagnostics={guide.diagnostics} />
 
             <section className="deep-guide-section">
               <p className="deep-guide-kicker">Continue learning</p><h2>Related guides</h2>
               <div className="deep-related-grid">{relatedEntries.map((relatedEntry) => <Link key={relatedEntry.title} href={guideUrl(subjectId, relatedEntry.title)}><span>{relatedEntry.title}</span><ArrowRight className="size-4" /></Link>)}</div>
+              {lesson && lessonSources[subjectId] && <div className="deep-source-row"><p className="section-label">Further reading for this workshop</p><div>{lessonSources[subjectId].map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink className="size-3" /></a>)}</div></div>}
               <div className="deep-source-row"><p className="section-label">Trusted starting points</p><div>{subjectConfig.sources.map((source) => <a key={source.label} href={source.url} target="_blank" rel="noreferrer">{source.label}<ExternalLink className="size-3" /></a>)}</div></div>
             </section>
           </article>

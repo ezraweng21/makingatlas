@@ -1,5 +1,6 @@
 import { AtlasEntry, SubjectId } from './atlas-data';
 import { topicVideos, TopicVideo } from './guide-videos.generated';
+import { teachingLessons } from './teaching-lessons';
 
 type Mechanism = {
   test: RegExp;
@@ -165,6 +166,7 @@ function checkpoint(subjectId: SubjectId, entry: AtlasEntry, point: string) {
 }
 
 export function createDeepGuide(subjectId: SubjectId, entry: AtlasEntry): DeepGuide {
+  const authored = teachingLessons[`${subjectId}:${entry.title}`];
   const selectedMechanisms = entry.points.map((point) => selectMechanism(subjectId, entry, point));
   const definitions = conceptDefinitions[subjectId];
   const matchedTerms = [...new Set(entry.keywords.map((keyword) => keyword.toLowerCase()).filter((keyword) => definitions[keyword]))];
@@ -178,7 +180,7 @@ export function createDeepGuide(subjectId: SubjectId, entry: AtlasEntry): DeepGu
       `This guide treats ${entry.title.toLowerCase()} as a practical system rather than a trick. Work through the explanations in order, make the controlled exercise, and keep evidence from the attempt so your next decision is based on observation rather than guesswork.`,
     ],
     objectives: entry.points,
-    chapters: entry.points.map((point, index) => {
+    chapters: authored?.chapters ?? entry.points.map((point, index) => {
       const mechanism = selectedMechanisms[index];
       return {
         title: point.replace(/[.]$/, ''),
@@ -192,15 +194,15 @@ export function createDeepGuide(subjectId: SubjectId, entry: AtlasEntry): DeepGu
       };
     }),
     concepts: conceptTerms.map((term) => ({ term, definition: definitions[term] })),
-    diagnostics: selectedMechanisms.map((mechanism) => ({ symptom: mechanism.symptom, cause: mechanism.cause, correction: mechanism.correction })),
+    diagnostics: [...new Map(selectedMechanisms.map((mechanism) => [mechanism.symptom, { symptom: mechanism.symptom, cause: mechanism.cause, correction: mechanism.correction }])).values()],
     practice: {
-      setup: `Choose one modest subject or batch that lets you practice ${entry.title.toLowerCase()} at least three times. Keep the environment stable, prepare a way to record observations, and decide which visible or audible cue will count as success before beginning.`,
-      rounds: [
+      setup: authored ? authored.equipment : `Choose one modest subject or batch that lets you practice ${entry.title.toLowerCase()} at least three times. Keep the environment stable, prepare a way to record observations, and decide which visible or audible cue will count as success before beginning.`,
+      rounds: authored ? authored.examples[0].steps : [
         `Baseline — follow the standard approach and record the result without trying to hide mistakes.`,
         `Controlled change — repeat while changing only the variable most connected to “${entry.points[0].replace(/[.]$/, '')}.”`,
         `Transfer — repeat in a slightly different situation and use the cue, not the previous setting or timing, to make the decision.`,
       ],
-      evidence: [
+      evidence: authored ? [authored.examples[0].result, authored.mastery, 'Record what you changed, the observed result, and one adjustment for your next attempt.'] : [
         'A side-by-side result, contact sheet, short sequence, or before-and-after study.',
         'One sentence naming the variable that changed and the evidence it produced.',
         'One specific adjustment to test during the next attempt.',
@@ -208,6 +210,6 @@ export function createDeepGuide(subjectId: SubjectId, entry: AtlasEntry): DeepGu
     },
     video: topicVideos[`${subjectId}:${entry.title}`],
     videoSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${entry.title} ${subjectLabel} tutorial`)}`,
-    readingMinutes: Math.max(14, entry.points.length * 5 + 4),
+    readingMinutes: authored ? Math.ceil(JSON.stringify(authored).split(/\s+/).length / 200) : 6,
   };
 }

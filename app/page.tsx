@@ -35,6 +35,9 @@ import { Input } from '@/components/ui/input';
 import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { guideUrl } from './guide-utils';
+import { searchScore, learningIntent } from './library-search';
+import { LearningProgress, workshopTitles } from './learning-progress';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 type ChatMessage = { id: number; role: 'user' | 'assistant'; text: string; sources?: string[] };
 type RecipeResult = { source: 'Wikibooks' | 'Internet Archive'; title: string; description: string; url: string; meta: string };
@@ -249,6 +252,9 @@ export default function Home() {
   const [subjectId, setSubjectId] = useState<SubjectId>('cooking');
   const [activeCategory, setActiveCategory] = useState('All');
   const [query, setQuery] = useState('');
+  const [intentFilter, setIntentFilter] = useState('All purposes');
+  const [levelFilter, setLevelFilter] = useState('All levels');
+  const [timeFilter, setTimeFilter] = useState('Any time');
   const [selectedTitle, setSelectedTitle] = useState(subjects.cooking.entries[0].title);
   const [saved, setSaved] = useState<string[]>([]);
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
@@ -292,13 +298,14 @@ export default function Home() {
   }, []);
 
   const filteredEntries = useMemo(() => {
-    const term = query.trim().toLowerCase();
     return subject.entries.filter((entry) => {
       const matchesCategory = activeCategory === 'All' || entry.category === activeCategory;
-      const haystack = `${entry.title} ${entry.category} ${entry.kind} ${entry.summary} ${entry.points.join(' ')} ${entry.keywords.join(' ')}`.toLowerCase();
-      return matchesCategory && (!term || haystack.includes(term));
-    });
-  }, [subject, activeCategory, query]);
+      return matchesCategory && searchScore(entry, query) > 0
+        && (intentFilter === 'All purposes' || learningIntent(entry) === intentFilter)
+        && (levelFilter === 'All levels' || entry.level === levelFilter || entry.level === 'All levels')
+        && (timeFilter === 'Any time' || parseInt(entry.time) <= parseInt(timeFilter));
+    }).sort((a,b) => searchScore(b,query) - searchScore(a,query));
+  }, [subject, activeCategory, query, intentFilter, levelFilter, timeFilter]);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(`making-atlas-progress-${subjectId}`);
@@ -332,6 +339,7 @@ export default function Home() {
     setSubjectId(nextId);
     setActiveCategory('All');
     setQuery('');
+    setIntentFilter('All purposes'); setLevelFilter('All levels'); setTimeFilter('Any time');
     setSelectedTitle(next.entries[0].title);
     setActiveDiagnosis(0);
     setMessages([assistantWelcome(nextId)]);
@@ -435,7 +443,7 @@ export default function Home() {
             </nav>
             <div className="mt-6 hidden border-t border-border pt-5 lg:block">
               <h2 className="section-label">Your progress</h2>
-              <Progress value={progressValue} className="mt-3"><ProgressLabel>{completedCount} of {subject.journey.length} modules</ProgressLabel><ProgressValue>{progressValue}%</ProgressValue></Progress>
+              <Progress value={progressValue} className="mt-3"><ProgressLabel>{completedCount} of {subject.journey.length} modules</ProgressLabel><ProgressValue>{() => `${progressValue}%`}</ProgressValue></Progress>
               <p className="mt-3 text-xs leading-5 text-muted-foreground">Progress is saved on this device.</p>
               <a href="#journey" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Open journey <ArrowRight className="size-3.5" /></a>
             </div>
@@ -446,14 +454,16 @@ export default function Home() {
               <div><p className="section-label text-primary">Recommended start</p><h2 className="mt-1 text-xl font-semibold tracking-[-0.02em]">{subject.startTitle}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{subject.startNote}</p></div>
               <Button size="sm" onClick={() => openEntry(subject.entries[0].title)}>Open first guide <ArrowRight className="size-3.5" /></Button>
             </section>
+            <div className="workshop-strip"><span className="text-sm font-semibold">Detailed workshop</span><a className="text-sm text-primary underline" href={guideUrl(subjectId,workshopTitles[subjectId])}>{workshopTitles[subjectId]} →</a><span className="text-sm text-muted-foreground">Worked examples · answer key · practice notes</span></div>
 
             <section className="daily-card mt-4" aria-labelledby="daily-discovery-title">
-              <figure className="daily-visual"><img src={dailyImages[subjectId].src} alt={dailyImages[subjectId].alt} /><figcaption>{subject.name} field study</figcaption></figure>
+              <figure className="daily-visual"><img src={dailyImages[subjectId].src} alt={dailyImages[subjectId].alt} /><figcaption>{subject.name} reference image · the daily study is described alongside</figcaption></figure>
               <div className="daily-copy">
                 <div className="flex items-center gap-2 text-primary"><Sparkles className="size-4" aria-hidden="true" /><p className="section-label text-primary">Today in the Atlas · {dailyDiscovery.label}</p></div>
                 <h2 id="daily-discovery-title" className="mt-2 text-xl font-semibold">{dailyDiscovery.title}</h2>
                 <div className="mt-3"><p className="section-label">Why it matters</p><p className="mt-1 text-[15px] leading-6 text-muted-foreground">{dailyDiscovery.fact}</p></div>
                 <div className="daily-prompt"><p className="section-label text-primary">Practice prompt</p><p className="mt-1 text-sm leading-5">{dailyDiscovery.prompt.replace(/^Try this:\s*/i, '')}</p></div>
+                <details className="lesson-disclosure mt-3"><summary>How to review your study</summary><p>{subjectId === 'cooking' ? 'Record the preparation you followed, the ingredient or heat decision you changed, and how aroma, texture, and flavor differed. For cuisine studies, identify the cook and region behind the recipe before adapting it.' : subjectId === 'photography' ? 'Review the frames together. Pick one for the clearest light or compositional decision, then explain what changed between that image and the weakest frame. Keep both for comparison.' : subjectId === 'video' ? 'Watch the sequence once without music and once listening closely to sound. Identify where meaning becomes unclear or continuity breaks. Make one revision and compare both edits.' : 'Keep the first study visible beside the revision. Name the largest mismatch in direction, proportion, form, or value. Correct that relationship before adding detail.'}</p><a href={guideUrl(subjectId,dailyDiscovery.entry)+'#my-practice'} className="text-sm text-primary underline">Save observations in the related lesson</a></details>
                 <div className="mt-4 flex flex-wrap gap-2"><Button size="sm" onClick={() => openEntry(dailyDiscovery.entry)}>Open related lesson <ArrowRight className="size-3.5" /></Button><Button variant="ghost" size="sm" onClick={() => setDailyOffset((current) => current + 1)}><RefreshCw className="size-3.5" /> Show another</Button></div>
               </div>
             </section>
@@ -461,7 +471,7 @@ export default function Home() {
             <section id="journey" className="section-shell section-shell-course mt-7 scroll-mt-20">
               <div className="section-heading flex flex-wrap items-end justify-between gap-3">
                 <div><div className="flex items-center gap-2"><GraduationCap className="size-4 text-primary" /><p className="section-label">Guided course</p></div><h2 className="mt-1 text-xl font-semibold">{subject.name} curriculum</h2><p className="mt-1 text-sm text-muted-foreground">Six self-paced modules from first principles to independent, advanced work.</p></div>
-                <div className="min-w-[190px]"><Progress value={progressValue}><ProgressLabel>Modules complete</ProgressLabel><ProgressValue>{completedCount}/{subject.journey.length}</ProgressValue></Progress></div>
+                <div className="min-w-[190px]"><Progress value={progressValue}><ProgressLabel>Modules complete</ProgressLabel><ProgressValue>{() => `${completedCount}/${subject.journey.length}`}</ProgressValue></Progress></div>
               </div>
               <Accordion key={subjectId} defaultValue={[nextStep.id]} className="course-accordion">
                 {subject.journey.map((step, index) => {
@@ -511,6 +521,12 @@ export default function Home() {
             </section>}
 
             <section id="library" className="section-shell section-shell-library mt-8 scroll-mt-20">
+              <div className="search-controls">
+                <Select value={intentFilter} onValueChange={v => setIntentFilter(v || 'All purposes')}><SelectTrigger aria-label="Learning purpose"><SelectValue /></SelectTrigger><SelectContent>{['All purposes','Learn','Fix','Practice','Reference'].map(v => <SelectItem key={v} value={v}>{v}</SelectItem>)}</SelectContent></Select>
+                <Select value={levelFilter} onValueChange={v => setLevelFilter(v || 'All levels')}><SelectTrigger aria-label="Experience level"><SelectValue /></SelectTrigger><SelectContent>{['All levels','Beginner','Intermediate','Advanced'].map(v => <SelectItem key={v} value={v}>{v}</SelectItem>)}</SelectContent></Select>
+                <Select value={timeFilter} onValueChange={v => setTimeFilter(v || 'Any time')}><SelectTrigger aria-label="Suggested activity time"><SelectValue /></SelectTrigger><SelectContent>{['Any time','10 minutes','20 minutes','30 minutes'].map(v => <SelectItem key={v} value={v}>{v}</SelectItem>)}</SelectContent></Select>
+                <Button variant="ghost" size="sm" onClick={() => { setQuery(''); setActiveCategory('All'); setIntentFilter('All purposes'); setLevelFilter('All levels'); setTimeFilter('Any time'); }}>Clear all filters</Button>
+              </div>
               <div className="section-heading flex items-end justify-between"><div><p className="section-label">Curated reference</p><h2 className="mt-1 text-xl font-semibold">{query ? `Results for “${query}”` : activeCategory === 'All' ? `${subject.name} library` : activeCategory}</h2></div><div className="text-right"><span className="text-xs text-muted-foreground">{filteredEntries.length} {filteredEntries.length === 1 ? 'entry' : 'entries'}</span><button type="button" onClick={() => { setQuery(''); setActiveCategory('All'); }} className="ml-3 text-xs font-medium text-primary hover:underline">Reset</button></div></div>
               <div className="library-list" aria-live="polite">
                 {filteredEntries.length ? filteredEntries.map((entry) => {
@@ -528,6 +544,7 @@ export default function Home() {
           </div>
 
           <aside className="support-rail min-w-0 space-y-5 lg:sticky lg:top-20 lg:self-start">
+            <LearningProgress subjectId={subjectId} />
             <section className="ask-atlas-card"><div className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /><p className="section-label text-primary">Question desk</p></div><h2 className="mt-2 text-lg font-semibold">Ask {subject.name} Atlas</h2><p className="mt-1 text-sm leading-5 text-muted-foreground">Get a concise answer grounded in the current library.</p><Button className="mt-3 w-full" onClick={() => setAssistantOpen(true)}><MessageCircle className="size-4" /> Ask a question</Button><div className="mt-3 space-y-1.5 border-t border-border pt-3">{subject.suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => { setAssistantOpen(true); askAtlas(suggestion); }} className="ask-suggestion">{suggestion}<ChevronRight className="size-3 shrink-0" /></button>)}</div></section>
 
             <section className="rail-card rail-card-diagnosis"><div className="rail-card-title flex items-center gap-2"><CircleHelp className="size-4 text-primary" /><h2 className="text-base font-semibold">Quick diagnosis</h2></div><div className="mt-3 flex flex-wrap gap-1.5">{subject.diagnoses.map((item, index) => <button key={item.label} type="button" onClick={() => setActiveDiagnosis(index)} aria-pressed={activeDiagnosis === index} className={`problem-chip ${activeDiagnosis === index ? 'problem-chip-active' : ''}`}>{item.label}</button>)}</div><p className="mt-3 border-l-2 border-primary pl-3 text-sm leading-5 text-muted-foreground" aria-live="polite">{subject.diagnoses[activeDiagnosis].answer}</p><button type="button" onClick={() => openEntry(subject.diagnoses[activeDiagnosis].entry)} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Open explanation <ArrowRight className="size-3.5" /></button></section>
@@ -541,7 +558,7 @@ export default function Home() {
 
       <Sheet open={assistantOpen} onOpenChange={setAssistantOpen}>
         <SheetContent className="w-full gap-0 border-l-border p-0 sm:max-w-[520px]">
-          <SheetHeader className="border-b border-border px-5 py-4"><div className="flex items-center gap-2 text-primary"><Sparkles className="size-4" /><span className="section-label text-primary">{subject.name} question desk</span></div><SheetTitle className="mt-1 text-xl">Ask Atlas</SheetTitle><SheetDescription>Curated guidance with visible source entries.</SheetDescription></SheetHeader>
+          <SheetHeader className="border-b border-border px-5 py-4"><div className="flex items-center gap-2 text-primary"><Sparkles className="size-4" /><span className="section-label text-primary">{subject.name} question desk</span></div><SheetTitle className="mt-1 text-xl">Ask Atlas</SheetTitle><SheetDescription>Rule-based library guidance with source entries. For chapter passages, use “Ask this lesson” inside a guide. An AI service is not connected.</SheetDescription></SheetHeader>
           <div className="chat-scroll flex-1 overflow-y-auto px-5 py-4" aria-live="polite" aria-label="Conversation with Ask Atlas"><div className="space-y-4">{messages.map((message) => <div key={message.id} className={`chat-message ${message.role === 'user' ? 'chat-message-user' : 'chat-message-assistant'}`}><p className="chat-role">{message.role === 'user' ? 'You' : 'Atlas'}</p><p className="mt-1 whitespace-pre-line text-sm leading-6">{message.text}</p>{message.role === 'assistant' && message.sources && message.sources.length > 0 && <div className="mt-3 border-t border-current/10 pt-2"><p className="text-[10px] font-semibold uppercase tracking-[.08em] opacity-60">From the Atlas</p><div className="mt-1.5 flex flex-wrap gap-1.5">{message.sources.map((source) => <button key={source} type="button" onClick={() => { setAssistantOpen(false); openEntry(source); }} className="source-pill"><BookOpen className="size-3" />{source}</button>)}</div></div>}</div>)}<div ref={chatEndRef} /></div></div>
           <div className="border-t border-border bg-card px-5 py-4"><div className="scrollbar-none mb-3 flex gap-1.5 overflow-x-auto">{subject.suggestions.map((prompt) => <button key={prompt} type="button" onClick={() => askAtlas(prompt)} className="problem-chip shrink-0 bg-background">{prompt}</button>)}</div><form onSubmit={(event) => { event.preventDefault(); askAtlas(assistantInput); }} className="flex items-end gap-2"><label htmlFor="atlas-question" className="sr-only">Ask Atlas a question</label><textarea id="atlas-question" name="atlas-question" autoComplete="off" rows={2} value={assistantInput} onChange={(event) => setAssistantInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); askAtlas(assistantInput); } }} placeholder={`Ask a ${subject.name.toLowerCase()} question…`} className="assistant-input" /><Button type="submit" size="icon" disabled={!assistantInput.trim()} aria-label="Send question"><Send className="size-4" /></Button></form><div className="mt-2 flex min-h-6 items-center justify-between gap-3 text-[11px] text-muted-foreground"><button type="button" onClick={() => { setMessages([assistantWelcome(subjectId)]); setLastQuestion(''); }} className="hover:text-foreground">Clear conversation</button>{lastQuestion && <a href={webSearchUrl(lastQuestion)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">Search the web <ExternalLink className="size-3" /></a>}</div></div>
         </SheetContent>

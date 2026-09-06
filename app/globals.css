@@ -1045,3 +1045,22 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+/* Teaching surfaces: readable prose, focused examples, and practical tools. */
+.lesson-orientation { background: color-mix(in srgb, var(--primary) 7%, var(--background)); border-left: 3px solid var(--primary); padding: 1.4rem; margin-bottom: 2rem; }
+.lesson-orientation p { margin: .7rem 0; line-height: 1.8; }
+.lesson-orientation summary, .lesson-disclosure summary { cursor: pointer; font-weight: 600; padding: .8rem 0; }
+.worked-example { margin: 1.6rem 0; padding: 1.4rem 0; border-top: 1px solid var(--border); }
+.worked-example h3, .exposure-lab h3 { font-size: 1.15rem; font-weight: 650; margin-bottom: .8rem; }
+.worked-example ol { list-style: decimal; padding-left: 1.5rem; }
+.worked-example li { padding: .4rem 0 .4rem .3rem; line-height: 1.85; }
+.example-result { margin-top: 1rem; padding: 1rem; background: color-mix(in srgb, var(--primary) 6%, var(--background)); line-height: 1.8; }
+.lesson-disclosure { border-block-start: 1px solid var(--border); padding: .5rem 0; }
+.lesson-disclosure p { margin: .8rem 0; line-height: 1.85; }
+.lesson-stage-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.lesson-notes { width: 100%; min-height: 160px; padding: 1rem; margin: .7rem 0; border: 1px solid var(--border); border-radius: .4rem; background: var(--background); font-size: 1rem; line-height: 1.7; }
+.exposure-lab { padding: 1.5rem; margin-top: 1.5rem; border: 1px solid var(--border); background: var(--card); }
+.exposure-lab p { line-height: 1.8; }
+.search-controls { display: flex; flex-wrap: wrap; gap: .6rem; padding: 1rem 0; }
+.search-controls select { border: 1px solid var(--border); background: var(--background); border-radius: .4rem; padding: .55rem .7rem; font-size: .875rem; }
+.workshop-strip { border-bottom: 1px solid var(--border); padding: 1rem 0; display: flex; gap: .6rem; flex-wrap: wrap; }
+@media print { .guide-page-header,.guide-page-toc,.guide-page-rail,.lesson-workspace,.deep-video-card,.guide-page-pagination { display:none; } .guide-page-layout { display:block; } .deep-guide-article { max-width:none; } }
