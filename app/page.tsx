@@ -38,6 +38,8 @@ import { guideUrl } from './guide-utils';
 import { searchScore, learningIntent } from './library-search';
 import { LearningProgress, workshopTitles } from './learning-progress';
 import { DailyStudy } from './daily-study';
+import { TopicPreview } from './topic-preview';
+import { LevelPaths } from './level-paths';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 type ChatMessage = { id: number; role: 'user' | 'assistant'; text: string; sources?: string[] };
@@ -458,6 +460,7 @@ export default function Home() {
             <div className="workshop-strip"><a className="text-sm font-semibold text-primary underline" href={`/references/${subjectId}`}>Visual reference desk →</a><a className="text-sm font-semibold text-primary underline" href="/journal">Private journal →</a><a className="text-sm font-semibold text-primary underline" href={`/journey/${subjectId}`}>Full learning path →</a><span className="text-sm font-semibold">Detailed workshop</span><a className="text-sm text-primary underline" href={guideUrl(subjectId,workshopTitles[subjectId])}>{workshopTitles[subjectId]} →</a><span className="text-sm text-muted-foreground">Worked examples · answer key · practice notes</span></div>
 
             <DailyStudy subjectId={subjectId} index={dayIndex+dailyOffset} onNext={()=>setDailyOffset(v=>v+1)} extraPrompt={dailyDiscovery}/>
+            <LevelPaths subjectId={subjectId}/>
 
             <section id="journey" className="section-shell section-shell-course mt-7 scroll-mt-20">
               <div className="section-heading flex flex-wrap items-end justify-between gap-3">
@@ -480,7 +483,7 @@ export default function Home() {
                       <div className="focus-strip" aria-label="Module subsections">{courseFocuses[subjectId][index].map((focus) => <span key={focus}>{focus}</span>)}</div>
                       <div className="course-lessons">
                         <div className="course-lessons-head"><span>Ordered lessons</span><span>{lessons.length} topics</span></div>
-                        {lessons.map((entry, lessonIndex) => <button key={entry.title} type="button" onClick={() => openEntry(entry.title)} className="course-lesson"><span className="lesson-index">{index + 1}.{lessonIndex + 1}</span><span className="min-w-0 flex-1"><strong>{entry.title}</strong><small>{entry.summary}</small></span><span className="lesson-meta">{entry.time}<ChevronRight className="size-3" /></span></button>)}
+                        {lessons.map((entry, lessonIndex) => <div key={entry.title} className="course-lesson"><TopicPreview subjectId={subjectId} entry={entry} compact/><button type="button" onClick={() => openEntry(entry.title)} className="min-w-0 flex-1 text-left"><span className="lesson-index">{index + 1}.{lessonIndex + 1} · {entry.level}</span><strong>{entry.title}</strong><small>{entry.summary}</small></button><span className="lesson-meta">{entry.time}<ChevronRight className="size-3" /></span></div>)}
                       </div>
                       <div className="mt-3 grid gap-2 sm:grid-cols-2"><p className="journey-note"><strong>Module assignment:</strong> {step.project}</p><p className="journey-note"><strong>Ready to advance when:</strong> {step.checkpoint}</p></div>
                     </AccordionContent>
@@ -524,6 +527,7 @@ export default function Home() {
                   const key = `${subjectId}:${entry.title}`;
                   const isSaved = saved.includes(key);
                   return <article key={entry.title} className={`atlas-row group ${selectedEntry.title === entry.title ? 'atlas-row-selected' : ''}`}>
+                    <TopicPreview subjectId={subjectId} entry={entry}/>
                     <button type="button" onClick={() => openEntry(entry.title)} className="min-w-0 flex-1 text-left"><span className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground"><span className="font-semibold text-primary">{entry.kind}</span><span>·</span><span>{entry.level}</span><span>·</span><span>{entry.time}</span></span><span className="mt-1 block text-[15px] font-semibold group-hover:text-primary">{entry.title}</span><span className="mt-1 block text-sm leading-5 text-muted-foreground">{entry.summary}</span></button>
                     <button type="button" onClick={() => toggleSaved(entry.title)} className="icon-button" aria-label={`${isSaved ? 'Remove' : 'Save'} ${entry.title}`}>{isSaved ? <BookmarkCheck className="size-4 text-primary" /> : <Bookmark className="size-4" />}</button>
                     <button type="button" onClick={() => openEntry(entry.title)} className="icon-button" aria-label={`Open ${entry.title}`}><ArrowRight className="size-4" /></button>

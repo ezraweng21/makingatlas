@@ -1,5 +1,9 @@
 // Source links and attribution travel with every displayed asset. Files are unaltered previews.
 export const visualAssets = {
+  'chopping-potatoes': {src:'/teaching/chopping-potatoes.jpg',alt:'Peeled potatoes cut into uneven chunks on an orange board beside a peeler and spoon.',credit:'Leslie Seaton / CC BY 2.0 · resized and re-encoded',source:'https://commons.wikimedia.org/wiki/File:Chopping_(5591428424).jpg',license:'https://creativecommons.org/licenses/by/2.0/'},
+  'drawing-pencils': {src:'/teaching/drawing-pencils.jpg',alt:'Colored pencils arranged around a circle with their points facing inward.',credit:'MichaelMaggs / CC BY-SA 3.0 · resized and re-encoded',source:'https://commons.wikimedia.org/wiki/File:Colouring_pencils.jpg',license:'https://creativecommons.org/licenses/by-sa/3.0/'},
+  'photography-lighting': {src:'/teaching/photography-lighting.jpg',alt:'A studio with a white backdrop and several large light modifiers on stands and overhead.',credit:'Alexander Dummer / CC0 · resized and re-encoded',source:'https://commons.wikimedia.org/wiki/File:Photographic_studio_(Unsplash).jpg',license:'https://creativecommons.org/publicdomain/zero/1.0/'},
+  'video-boom-microphone': {src:'/teaching/video-boom-microphone.jpg',alt:'A furry boom microphone is positioned near a performer during an outdoor short-film shoot.',credit:'Dorieo / Jerónimo Roure Pérez / CC BY-SA 4.0 · resized and re-encoded',source:'https://commons.wikimedia.org/wiki/File:Making-of_del_cortometraje_Macarril_bici_33.jpg',license:'https://creativecommons.org/licenses/by-sa/4.0/'},
   jollof: {
     src: '/teaching/jollof.jpg',
     alt: 'Close view of orange-brown jollof rice in a large serving vessel.',
