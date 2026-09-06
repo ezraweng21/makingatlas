@@ -37,6 +37,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 import { guideUrl } from './guide-utils';
 import { searchScore, learningIntent } from './library-search';
 import { LearningProgress, workshopTitles } from './learning-progress';
+import { DailyStudy } from './daily-study';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 type ChatMessage = { id: number; role: 'user' | 'assistant'; text: string; sources?: string[] };
@@ -454,19 +455,9 @@ export default function Home() {
               <div><p className="section-label text-primary">Recommended start</p><h2 className="mt-1 text-xl font-semibold tracking-[-0.02em]">{subject.startTitle}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{subject.startNote}</p></div>
               <Button size="sm" onClick={() => openEntry(subject.entries[0].title)}>Open first guide <ArrowRight className="size-3.5" /></Button>
             </section>
-            <div className="workshop-strip"><a className="text-sm font-semibold text-primary underline" href={`/journey/${subjectId}`}>Full learning path →</a><span className="text-sm font-semibold">Detailed workshop</span><a className="text-sm text-primary underline" href={guideUrl(subjectId,workshopTitles[subjectId])}>{workshopTitles[subjectId]} →</a><span className="text-sm text-muted-foreground">Worked examples · answer key · practice notes</span></div>
+            <div className="workshop-strip"><a className="text-sm font-semibold text-primary underline" href={`/references/${subjectId}`}>Visual reference desk →</a><a className="text-sm font-semibold text-primary underline" href="/journal">Private journal →</a><a className="text-sm font-semibold text-primary underline" href={`/journey/${subjectId}`}>Full learning path →</a><span className="text-sm font-semibold">Detailed workshop</span><a className="text-sm text-primary underline" href={guideUrl(subjectId,workshopTitles[subjectId])}>{workshopTitles[subjectId]} →</a><span className="text-sm text-muted-foreground">Worked examples · answer key · practice notes</span></div>
 
-            <section className="daily-card mt-4" aria-labelledby="daily-discovery-title">
-              <figure className="daily-visual"><img src={dailyImages[subjectId].src} alt={dailyImages[subjectId].alt} /><figcaption>{subject.name} reference image · the daily study is described alongside</figcaption></figure>
-              <div className="daily-copy">
-                <div className="flex items-center gap-2 text-primary"><Sparkles className="size-4" aria-hidden="true" /><p className="section-label text-primary">Today in the Atlas · {dailyDiscovery.label}</p></div>
-                <h2 id="daily-discovery-title" className="mt-2 text-xl font-semibold">{dailyDiscovery.title}</h2>
-                <div className="mt-3"><p className="section-label">Why it matters</p><p className="mt-1 text-[15px] leading-6 text-muted-foreground">{dailyDiscovery.fact}</p></div>
-                <div className="daily-prompt"><p className="section-label text-primary">Practice prompt</p><p className="mt-1 text-sm leading-5">{dailyDiscovery.prompt.replace(/^Try this:\s*/i, '')}</p></div>
-                <details className="lesson-disclosure mt-3"><summary>How to review your study</summary><p>{subjectId === 'cooking' ? 'Record the preparation you followed, the ingredient or heat decision you changed, and how aroma, texture, and flavor differed. For cuisine studies, identify the cook and region behind the recipe before adapting it.' : subjectId === 'photography' ? 'Review the frames together. Pick one for the clearest light or compositional decision, then explain what changed between that image and the weakest frame. Keep both for comparison.' : subjectId === 'video' ? 'Watch the sequence once without music and once listening closely to sound. Identify where meaning becomes unclear or continuity breaks. Make one revision and compare both edits.' : 'Keep the first study visible beside the revision. Name the largest mismatch in direction, proportion, form, or value. Correct that relationship before adding detail.'}</p><a href={guideUrl(subjectId,dailyDiscovery.entry)+'#my-practice'} className="text-sm text-primary underline">Save observations in the related lesson</a></details>
-                <div className="mt-4 flex flex-wrap gap-2"><Button size="sm" onClick={() => openEntry(dailyDiscovery.entry)}>Open related lesson <ArrowRight className="size-3.5" /></Button><Button variant="ghost" size="sm" onClick={() => setDailyOffset((current) => current + 1)}><RefreshCw className="size-3.5" /> Show another</Button></div>
-              </div>
-            </section>
+            <DailyStudy subjectId={subjectId} index={dayIndex+dailyOffset} onNext={()=>setDailyOffset(v=>v+1)} extraPrompt={dailyDiscovery}/>
 
             <section id="journey" className="section-shell section-shell-course mt-7 scroll-mt-20">
               <div className="section-heading flex flex-wrap items-end justify-between gap-3">

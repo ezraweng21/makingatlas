@@ -14,6 +14,7 @@ import { learningPath } from '../../../learning-path';
 import { videoScope } from '../../../video-curation';
 import { lessonSources } from '../../../lesson-sources';
 import { SafetyReference } from '../../../safety-reference';
+import { VisualLesson } from '../../../visual-lessons';
 
 type GuidePageProps = { params: Promise<{ subject: string; slug: string }> };
 
@@ -93,6 +94,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               <h1>{entry.title}</h1>
               <p className="deep-guide-deck">{entry.summary}</p>
               <div className="deep-guide-meta"><span><Clock3 className="size-4" /> About {guide.readingMinutes} min reading</span><span><Target className="size-4" /> {entry.time} practice</span><span>{guide.chapters.length} teaching chapters</span></div>
+              <div className="lesson-stage-row"><Link className="primary-link" href={`/practice/${subjectId}/${slug}`}>Practice mode</Link><Link className="secondary-link" href={'/references/'+subjectId}>Reference desk</Link><Link className="secondary-link" href={'/journal?lesson='+encodeURIComponent(lessonKey)}>Private journal + photos</Link></div>
             </header>
 
             <section id="overview" className="deep-guide-section scroll-mt-24">
@@ -111,6 +113,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </section>)}
 
             <TopicTool subjectId={subjectId} title={entry.title} category={entry.category} />
+            <VisualLesson subjectId={subjectId} title={entry.title}/>
             {subjectId === 'cooking' && <SafetyReference />}
 
             <section id="concepts" className="deep-guide-section scroll-mt-24">
@@ -150,7 +153,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
             {lesson && <details className="lesson-disclosure advanced-reading"><summary>Go further: {lesson.advanced.title}</summary><p>{lesson.advanced.text}</p></details>}
             <LessonWorkspace lessonKey={lessonKey} chapters={guide.chapters} diagnostics={guide.diagnostics} />
-            <PracticeJournal key={lessonKey} lessonKey={lessonKey} />
+            <section className="deep-guide-section" id="attempt-journal"><p className="deep-guide-kicker">Keep your evidence</p><h2>Private journal and comparison photos</h2><p className="mb-4 leading-8">Save attempts and up to two images privately with sign-in. Access the new journal across devices; existing browser notes are not automatically uploaded.</p><Link className="primary-link" href={'/journal?lesson='+encodeURIComponent(lessonKey)}>Open private journal</Link></section>
+            <details className="lesson-disclosure"><summary>Previous device-only journal</summary><PracticeJournal key={lessonKey} lessonKey={lessonKey} /></details>
 
             <section className="deep-guide-section">
               <p className="deep-guide-kicker">Continue learning</p><h2>Related guides</h2>

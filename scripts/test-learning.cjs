@@ -36,3 +36,10 @@ assert.equal(total,203);assert.equal(Object.keys(fieldLabs).length,203);
 assert.equal(findGuide('constructor','anything'),null);assert.equal(findGuide('__proto__','anything'),null);assert.equal(findGuide('drawing','missing'),null);
 for(const key of Object.keys(videoExclusions)){const colon=key.indexOf(':');assert.equal(curatedVideo(key.slice(0,colon),key.slice(colon+1)),undefined);}
 console.log(JSON.stringify({passed:true,total,questions,counts},null,2));
+const {dailyStudies}=require('../app/daily-study-data.ts');
+const {visualAssets}=require('../app/visual-assets.ts');
+const {referenceSheets}=require('../app/reference-data.ts');
+for(const [id,studies] of Object.entries(dailyStudies))for(const study of studies){assert.ok(subjects[id].entries.some(e=>e.title===study.entry),study.entry);if(study.asset)assert.ok(visualAssets[study.asset]);if(study.video)assert.match(study.video,/^[a-zA-Z0-9_-]{11}$/);}
+for(const asset of Object.values(visualAssets)){assert.ok(fs.existsSync('public'+asset.src),asset.src);assert.match(asset.source,/^https:\/\//);assert.match(asset.license,/^https:\/\//);assert.ok(asset.alt&&asset.credit);}
+for(const sheet of Object.values(referenceSheets))for(const row of sheet.rows)assert.equal(row.length,sheet.columns.length);
+console.log('PASS: daily-study lesson links, visual files and credits, reference-table structure.');
