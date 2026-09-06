@@ -1,0 +1,1829 @@
+{
+  "cooking:Control heat without guessing": {
+    "src": "/topics/cooking-01-control-heat-without-guessing.jpg",
+    "alt": "Reference image for Control heat without guessing: BBQ",
+    "credit": "Phalinn Ooi · BY 2.0",
+    "source": "https://www.flickr.com/photos/17868205@N00/511945028",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "BBQ",
+    "assetId": "155dee34-b9b2-4298-8557-5fbc0de68471"
+  },
+  "cooking:Season as you cook": {
+    "src": "/topics/cooking-02-season-as-you-cook.jpg",
+    "alt": "Reference image for Season as you cook: kochen kann so schön sein / be your own chef",
+    "credit": "PhyreWorX · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/27003445@N03/3467142312",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "kochen kann so schön sein / be your own chef",
+    "assetId": "8794fafa-7bac-4218-87c4-deb10c7f2249"
+  },
+  "cooking:Organize mise en place": {
+    "src": "/topics/cooking-03-organize-mise-en-place.jpg",
+    "alt": "Reference image for Organize mise en place: 20111031-FNS-LSC-0131",
+    "credit": "USDAgov · BY 2.0",
+    "source": "https://www.flickr.com/photos/41284017@N08/6677173317",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "20111031-FNS-LSC-0131",
+    "assetId": "2edc087b-36c8-43b2-830f-8a151355c5a5"
+  },
+  "cooking:Browning: moisture, space, and contact": {
+    "src": "/topics/cooking-04-browning-moisture-space-and-contact.jpg",
+    "alt": "Reference image for Browning: moisture, space, and contact: Italian Dining in Tokyo with Bulgari Il Ristorante",
+    "credit": "localjapantimes · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/46912242@N02/5014842672",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Italian Dining in Tokyo with Bulgari Il Ristorante",
+    "assetId": "9d9f6631-e709-4fad-8abe-cf9b8a64a5a2"
+  },
+  "cooking:Sauté without steaming": {
+    "src": "/topics/cooking-05-saut-without-steaming.jpg",
+    "alt": "Reference image for Sauté without steaming: ginger chicken",
+    "credit": "ginnerobot · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/78011127@N00/3168342551",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "ginger chicken",
+    "assetId": "28377b85-08ae-4b7c-aa01-323fa841be4c"
+  },
+  "cooking:Roast vegetables evenly": {
+    "src": "/topics/cooking-06-roast-vegetables-evenly.jpg",
+    "alt": "Reference image for Roast vegetables evenly: Roasted Cauliflower Soup",
+    "credit": "rikkis_refuge · BY 2.0",
+    "source": "https://www.flickr.com/photos/60109376@N00/16045043009",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Roasted Cauliflower Soup",
+    "assetId": "2a0499d4-2cc9-4041-bf16-f7afb826f196"
+  },
+  "cooking:Deglaze and build a pan sauce": {
+    "src": "/topics/cooking-07-deglaze-and-build-a-pan-sauce.jpg",
+    "alt": "Reference image for Deglaze and build a pan sauce: deglaze pan",
+    "credit": "austinevan · BY 2.0",
+    "source": "https://www.flickr.com/photos/19762676@N00/4120181903",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "deglaze pan",
+    "assetId": "26724049-0475-4784-9f87-946fa1bfdce7"
+  },
+  "cooking:Braise for tenderness": {
+    "src": "/topics/cooking-08-braise-for-tenderness.jpg",
+    "alt": "Reference image for Braise for tenderness: Julia's Braised Red Cabbage with Pigeon and Blueberries - from My French Vue - Bistro Cooking at Home, Shannon Bennett - dark",
+    "credit": "avlxyz · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/10559879@N00/4400373495",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Julia's Braised Red Cabbage with Pigeon and Blueberries - from My French Vue - Bistro Cooking at Home, Shannon Bennett - dark",
+    "assetId": "3ffd092c-ade7-4959-88b7-f91c9dc52bb6"
+  },
+  "cooking:Eggs: eight methods compared": {
+    "src": "/topics/cooking-09-eggs-eight-methods-compared.jpg",
+    "alt": "Reference image for Eggs: eight methods compared: Hard-cooked eggs",
+    "credit": "sylvar · BY 2.0",
+    "source": "https://www.flickr.com/photos/44124401501@N01/3174872625",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Hard-cooked eggs",
+    "assetId": "e163ef42-6f0e-40b0-a5c4-503d2cd94018"
+  },
+  "cooking:Lentils: types, ratios, and uses": {
+    "src": "/topics/cooking-10-lentils-types-ratios-and-uses.jpg",
+    "alt": "Reference image for Lentils: types, ratios, and uses: Cooked lentil mush",
+    "credit": "theresac · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/44927322@N00/5605874635",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Cooked lentil mush",
+    "assetId": "4cb640ab-0055-487d-bd57-b9c48565bf24"
+  },
+  "cooking:Flour, starch, and thickening": {
+    "src": "/topics/cooking-11-flour-starch-and-thickening.jpg",
+    "alt": "Reference image for Flour, starch, and thickening: Sunday Dinner",
+    "credit": "goblinbox_(queen_of_ad_hoc_bento) · BY 2.0",
+    "source": "https://www.flickr.com/photos/25977089@N00/29581646736",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Sunday Dinner",
+    "assetId": "394fb1bf-d57f-4682-aca0-b6f55095bbb9"
+  },
+  "cooking:Braised lentils with greens": {
+    "src": "/topics/cooking-12-braised-lentils-with-greens.jpg",
+    "alt": "Reference image for Braised lentils with greens: Confit Duck Leg with Braised Lentils, Winter Greens and Jus Gras - Bistro Rex",
+    "credit": "Haydn Blackey · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/54549113@N00/53989170254",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Confit Duck Leg with Braised Lentils, Winter Greens and Jus Gras - Bistro Rex",
+    "assetId": "1b414daf-3330-459d-9cd9-c713f3b8344e"
+  },
+  "cooking:Sheet-pan vegetables and grains": {
+    "src": "/topics/cooking-13-sheet-pan-vegetables-and-grains.jpg",
+    "alt": "Reference image for Sheet-pan vegetables and grains: Gold wire (Breckenridge, Colorado, USA) 2",
+    "credit": "James St. John · BY 2.0",
+    "source": "https://www.flickr.com/photos/47445767@N05/16992288777",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Gold wire (Breckenridge, Colorado, USA) 2",
+    "assetId": "a11a361c-faf2-49bc-9ddf-19e36ceca8d3"
+  },
+  "cooking:Weeknight tomato pasta": {
+    "src": "/topics/cooking-14-weeknight-tomato-pasta.jpg",
+    "alt": "Reference image for Weeknight tomato pasta: Weeknight cooking",
+    "credit": "urbanfoodie33 · BY 2.0",
+    "source": "https://www.flickr.com/photos/75574760@N00/7040918753",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Weeknight cooking",
+    "assetId": "7c950e22-21b8-4561-83b0-7cc0596ea764"
+  },
+  "cooking:Breakfast eggs and greens": {
+    "src": "/topics/cooking-15-breakfast-eggs-and-greens.jpg",
+    "alt": "Reference image for Breakfast eggs and greens: Malaysia Airlines' Pan Fried Fish With Potatoes",
+    "credit": "thienzieyung · BY 2.0",
+    "source": "https://www.flickr.com/photos/26978304@N08/5267603559",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Malaysia Airlines' Pan Fried Fish With Potatoes",
+    "assetId": "35cf2967-305b-4516-a0d2-6f7a5c99d0c4"
+  },
+  "cooking:Why a sauce turns watery": {
+    "src": "/topics/cooking-16-why-a-sauce-turns-watery.jpg",
+    "alt": "Reference image for Why a sauce turns watery: Steamed Cheong Fun Rice Noodles with 6 pieces of Yong Tofu with Curry Sauce - Coconut House AUD8",
+    "credit": "avlxyz · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/10559879@N00/3313930384",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Steamed Cheong Fun Rice Noodles with 6 pieces of Yong Tofu with Curry Sauce - Coconut House AUD8",
+    "assetId": "11e4b837-f942-4330-ba19-8008dc0abcb4"
+  },
+  "cooking:Rescue an oversalted dish": {
+    "src": "/topics/cooking-17-rescue-an-oversalted-dish.jpg",
+    "alt": "Reference image for Rescue an oversalted dish: Salty Peanut",
+    "credit": "MasterPhoto-DK · BY 2.0",
+    "source": "https://www.flickr.com/photos/26865339@N00/2351628831",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Salty Peanut",
+    "assetId": "07e80765-f6a0-4b43-af74-cd3e2ed963e4"
+  },
+  "cooking:Why food sticks": {
+    "src": "/topics/cooking-18-why-food-sticks.webp",
+    "alt": "Reference image for Why food sticks: Udon- Cuttlefish Bento with Peach Rabbit's Sister (complete with recipe and cost evaluation!)",
+    "credit": "I Love Egg · BY 2.0",
+    "source": "https://www.flickr.com/photos/29664345@N08/2786044372",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Udon- Cuttlefish Bento with Peach Rabbit's Sister (complete with recipe and cost evaluation!)",
+    "assetId": "0010bc37-d2c8-4dd5-a542-dfc44eede8c1"
+  },
+  "cooking:Build flavor in layers": {
+    "src": "/topics/cooking-19-build-flavor-in-layers.jpg",
+    "alt": "Reference image for Build flavor in layers: Green-Leaves-of-Celery_41423-480x360",
+    "credit": "Public Domain Photos · BY 2.0",
+    "source": "https://www.flickr.com/photos/28958738@N06/4904477507",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Green-Leaves-of-Celery_41423-480x360",
+    "assetId": "177a25e1-1375-4241-82b5-d13ca5976715"
+  },
+  "cooking:Balance flavor deliberately": {
+    "src": "/topics/cooking-20-balance-flavor-deliberately.jpg",
+    "alt": "Reference image for Balance flavor deliberately: Roasted Red Pepper Soup with Cheese Tortellini",
+    "credit": "Erik Anestad · BY 2.0",
+    "source": "https://www.flickr.com/photos/58541536@N00/6795857148",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Roasted Red Pepper Soup with Cheese Tortellini",
+    "assetId": "2edd8341-358a-4d31-b0a2-37d9c4ef5577"
+  },
+  "cooking:Choose the right pan": {
+    "src": "/topics/cooking-21-choose-the-right-pan.jpg",
+    "alt": "Reference image for Choose the right pan: 2017. Cooking pan heating milk for tea atop wood-fired stove in camp ger (yurt) at airfield near Erdenet, Selenge Province. The pilot and spray crew slept in this ger while they worked in the area. A hired cook prepared food for them.",
+    "credit": "USDA Forest Service · PDM 1.0",
+    "source": "https://www.flickr.com/photos/151887236@N05/38686071085",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "assetTitle": "2017. Cooking pan heating milk for tea atop wood-fired stove in camp ger (yurt) at airfield near Erdenet, Selenge Province. The pilot and spray crew slept in this ger while they worked in the area. A hired cook prepared food for them.",
+    "assetId": "a359350a-bcce-4c9b-97aa-44916e43b50c"
+  },
+  "cooking:Cook grains by absorption": {
+    "src": "/topics/cooking-22-cook-grains-by-absorption.jpg",
+    "alt": "Reference image for Cook grains by absorption: Paczki",
+    "credit": "La.Catholique · BY 2.0",
+    "source": "https://www.flickr.com/photos/38559542@N02/5200538795",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Paczki",
+    "assetId": "4ab19b18-fdde-41d1-804e-f67f72a9994b"
+  },
+  "cooking:Sequence a complete meal": {
+    "src": "/topics/cooking-23-sequence-a-complete-meal.jpg",
+    "alt": "Reference image for Sequence a complete meal: Cooking Time",
+    "credit": "•strong pham • graphic design • · PDM 1.0",
+    "source": "https://www.flickr.com/photos/134012140@N06/19678891365",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "assetTitle": "Cooking Time",
+    "assetId": "f02705ba-3283-4c18-947f-a5a41dc437c2"
+  },
+  "cooking:Substitute by function": {
+    "src": "/topics/cooking-24-substitute-by-function.jpg",
+    "alt": "Reference image for Substitute by function: Garden fresh cilantro",
+    "credit": "Qfamily · BY 2.0",
+    "source": "https://www.flickr.com/photos/98545783@N00/2648343226",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Garden fresh cilantro",
+    "assetId": "8c1be905-e507-41e3-a184-2d2d5d47eb48"
+  },
+  "cooking:Cook without recipes": {
+    "src": "/topics/cooking-25-cook-without-recipes.jpg",
+    "alt": "Reference image for Cook without recipes: Trinxat de la Cerdanya.",
+    "credit": "Lablascovegmenu · BY 2.0",
+    "source": "https://www.flickr.com/photos/35022955@N06/7980590835",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Trinxat de la Cerdanya.",
+    "assetId": "7f71fb70-7c94-43c2-ace5-81d00f3028f8"
+  },
+  "cooking:Poach gently and precisely": {
+    "src": "/topics/cooking-26-poach-gently-and-precisely.jpg",
+    "alt": "Reference image for Poach gently and precisely: kale, potatoes, and eggs",
+    "credit": "Stacy Spensley · BY 2.0",
+    "source": "https://www.flickr.com/photos/21001756@N06/5957832471",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "kale, potatoes, and eggs",
+    "assetId": "9d53b071-dd0c-4e81-96bb-bee439308dff"
+  },
+  "cooking:Steam without making food soggy": {
+    "src": "/topics/cooking-27-steam-without-making-food-soggy.jpg",
+    "alt": "Reference image for Steam without making food soggy: Army NCO inspires Ugandan teens - Natural Fire 10 - US Army Africa - 091012",
+    "credit": "US Army Africa · BY 2.0",
+    "source": "https://www.flickr.com/photos/36281822@N08/4006447382",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Army NCO inspires Ugandan teens - Natural Fire 10 - US Army Africa - 091012",
+    "assetId": "e3868db9-c206-44e1-a3a3-6bb09ed958c6"
+  },
+  "cooking:Shallow- and deep-fry safely": {
+    "src": "/topics/cooking-28-shallow-and-deep-fry-safely.jpg",
+    "alt": "Reference image for Shallow- and deep-fry safely: Shrimp and Scallop Curry Dinner",
+    "credit": "Tobyotter · BY 2.0",
+    "source": "https://www.flickr.com/photos/78428166@N00/5770153468",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Shrimp and Scallop Curry Dinner",
+    "assetId": "eadff3d5-4fd8-440e-a6cd-74f9f4d965bb"
+  },
+  "cooking:Bake by understanding structure": {
+    "src": "/topics/cooking-29-bake-by-understanding-structure.jpg",
+    "alt": "Reference image for Bake by understanding structure: Sguar Cookies - Beards and Mustaches",
+    "credit": "betsyweber · BY 2.0",
+    "source": "https://www.flickr.com/photos/34666709@N00/5902421276",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Sguar Cookies - Beards and Mustaches",
+    "assetId": "cf5816f6-b7b0-46b1-a2fe-6c57ebab4d49"
+  },
+  "cooking:Develop gluten on purpose": {
+    "src": "/topics/cooking-30-develop-gluten-on-purpose.jpg",
+    "alt": "Reference image for Develop gluten on purpose: Gluten-free-bao-dough-cut",
+    "credit": "Andrea_Nguyen · BY 2.0",
+    "source": "https://www.flickr.com/photos/41993463@N08/6497652591",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Gluten-free-bao-dough-cut",
+    "assetId": "cfb9983e-5b18-4253-bd1f-a38e94ef3a4f"
+  },
+  "cooking:Build and repair an emulsion": {
+    "src": "/topics/cooking-31-build-and-repair-an-emulsion.jpg",
+    "alt": "Reference image for Build and repair an emulsion: Chorizo Infused Scallops and Egg cooked Sous Vide, Dandelion Green Emulsion",
+    "credit": "JGNY · BY 2.0",
+    "source": "https://www.flickr.com/photos/51977969@N00/3859168474",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Chorizo Infused Scallops and Egg cooked Sous Vide, Dandelion Green Emulsion",
+    "assetId": "164eab59-fa02-498b-ace8-58abb7bb6523"
+  },
+  "cooking:Pickle for brightness and preservation": {
+    "src": "/topics/cooking-32-pickle-for-brightness-and-preservation.jpg",
+    "alt": "Reference image for Pickle for brightness and preservation: 泡菜 Pickled Radish and Cabbage - 味艺食府 WeiYiShiFu",
+    "credit": "avlxyz · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/10559879@N00/2941547380",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "泡菜 Pickled Radish and Cabbage - 味艺食府 WeiYiShiFu",
+    "assetId": "4cbeb95e-92ef-4d2e-8ed8-6f19f95331fb"
+  },
+  "cooking:Fermentation fundamentals": {
+    "src": "/topics/cooking-33-fermentation-fundamentals.jpg",
+    "alt": "Reference image for Fermentation fundamentals: SCOBY",
+    "credit": "~Twon~ · BY 2.0",
+    "source": "https://www.flickr.com/photos/29534978@N00/2450666926",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "SCOBY",
+    "assetId": "e9e8f9bb-3818-45d0-9239-000d48e36486"
+  },
+  "cooking:Grill with direct and indirect heat": {
+    "src": "/topics/cooking-34-grill-with-direct-and-indirect-heat.jpg",
+    "alt": "Reference image for Grill with direct and indirect heat: Summertime and the grilling is easy",
+    "credit": "Samer Farha · BY 2.0",
+    "source": "https://www.flickr.com/photos/46944656@N00/155147995",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Summertime and the grilling is easy",
+    "assetId": "8e5b4727-1588-4c0d-b73a-0eaf8bcee2b6"
+  },
+  "cooking:Salt: seasoning and structure": {
+    "src": "/topics/cooking-35-salt-seasoning-and-structure.jpg",
+    "alt": "Reference image for Salt: seasoning and structure: Solar cooked vegetarian chili",
+    "credit": "EBKauai · BY 2.0",
+    "source": "https://www.flickr.com/photos/13470115@N08/6734016371",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Solar cooked vegetarian chili",
+    "assetId": "3e8fda58-a025-4934-b318-8c2b486d6916"
+  },
+  "cooking:Acids: balance, tenderizing, and preservation": {
+    "src": "/topics/cooking-36-acids-balance-tenderizing-and-preservation.jpg",
+    "alt": "Reference image for Acids: balance, tenderizing, and preservation: Pasta and Sauce",
+    "credit": "Tim Patterson · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/72248790@N00/2333458635",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Pasta and Sauce",
+    "assetId": "7eb97e4a-c3b0-4b77-a8d4-ebc0178e618a"
+  },
+  "cooking:Cooking fats: flavor and heat": {
+    "src": "/topics/cooking-37-cooking-fats-flavor-and-heat.jpg",
+    "alt": "Reference image for Cooking fats: flavor and heat: Baby Acapulco's Soup in Paris!",
+    "credit": "austinevan · BY 2.0",
+    "source": "https://www.flickr.com/photos/19762676@N00/3237830858",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Baby Acapulco's Soup in Paris!",
+    "assetId": "d21faddd-9754-4ebe-8464-3f7268b81142"
+  },
+  "cooking:Aromatics: onions, garlic, ginger, and beyond": {
+    "src": "/topics/cooking-38-aromatics-onions-garlic-ginger-and-beyond.jpg",
+    "alt": "Reference image for Aromatics: onions, garlic, ginger, and beyond: 11/52 - Beauty in the Everyday Details",
+    "credit": "Nanagyei · BY 2.0",
+    "source": "https://www.flickr.com/photos/32876353@N04/6977484315",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "11/52 - Beauty in the Everyday Details",
+    "assetId": "0959a2a8-fb47-4ac2-a478-505f437d5727"
+  },
+  "cooking:Tomatoes: fresh, canned, paste, and dried": {
+    "src": "/topics/cooking-39-tomatoes-fresh-canned-paste-and-dried.jpg",
+    "alt": "Reference image for Tomatoes: fresh, canned, paste, and dried: Tomato Soup with Crab and Feta",
+    "credit": "redazadi · BY 2.0",
+    "source": "https://www.flickr.com/photos/89626269@N00/3089858821",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Tomato Soup with Crab and Feta",
+    "assetId": "6a548642-f684-44a0-987f-bd7a41a44d0a"
+  },
+  "cooking:Dairy: richness, tang, and stability": {
+    "src": "/topics/cooking-40-dairy-richness-tang-and-stability.jpg",
+    "alt": "Reference image for Dairy: richness, tang, and stability: coconut cream pie",
+    "credit": "Stacy Spensley · BY 2.0",
+    "source": "https://www.flickr.com/photos/21001756@N06/4345671678",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "coconut cream pie",
+    "assetId": "4bc114ba-3e10-4350-80ce-0886ccb5b9b7"
+  },
+  "cooking:Stocks and broths: body versus seasoning": {
+    "src": "/topics/cooking-41-stocks-and-broths-body-versus-seasoning.jpg",
+    "alt": "Reference image for Stocks and broths: body versus seasoning: Cauliflower and potato curry",
+    "credit": "rovingI · BY 2.0",
+    "source": "https://www.flickr.com/photos/70522326@N00/301319642",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Cauliflower and potato curry",
+    "assetId": "5c54a322-a13b-44f1-8b9a-c0a34b8b4138"
+  },
+  "cooking:Spices: bloom, toast, or finish": {
+    "src": "/topics/cooking-42-spices-bloom-toast-or-finish.jpg",
+    "alt": "Reference image for Spices: bloom, toast, or finish: spice_1",
+    "credit": "srqpix · BY 2.0",
+    "source": "https://www.flickr.com/photos/85549619@N00/5519129659",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "spice_1",
+    "assetId": "2b4625c6-2e9e-4e83-b27d-eb8a04b84ca1"
+  },
+  "cooking:Soy sauce, miso, and fermented umami": {
+    "src": "/topics/cooking-43-soy-sauce-miso-and-fermented-umami.jpg",
+    "alt": "Reference image for Soy sauce, miso, and fermented umami: Tofu and Avocado Salad topped with Tuna in Sesame Sauce - Horoki",
+    "credit": "avlxyz · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/10559879@N00/923675633",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Tofu and Avocado Salad topped with Tuna in Sesame Sauce - Horoki",
+    "assetId": "128d718b-3fbf-4bc9-89e3-de6a74fbe2ed"
+  },
+  "cooking:Sugar and sweeteners": {
+    "src": "/topics/cooking-44-sugar-and-sweeteners.jpg",
+    "alt": "Reference image for Sugar and sweeteners: Just What The Doctor Ordered... A Shot Of Coffee",
+    "credit": "Lisa Zins · BY 2.0",
+    "source": "https://www.flickr.com/photos/94846844@N04/33110704018",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Just What The Doctor Ordered... A Shot Of Coffee",
+    "assetId": "6f95cc8f-a1d0-47d7-a35f-ec25a5e640a4"
+  },
+  "cooking:Chiles: heat, fruit, and aroma": {
+    "src": "/topics/cooking-45-chiles-heat-fruit-and-aroma.jpg",
+    "alt": "Reference image for Chiles: heat, fruit, and aroma: Vegetarian Chiles en Nogada",
+    "credit": "madprime · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/66843181@N00/3850755768",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Vegetarian Chiles en Nogada",
+    "assetId": "e3cf1679-3534-48c3-bdcb-652e74785a40"
+  },
+  "cooking:Nuts and seeds: flavor, body, and crunch": {
+    "src": "/topics/cooking-46-nuts-and-seeds-flavor-body-and-crunch.jpg",
+    "alt": "Reference image for Nuts and seeds: flavor, body, and crunch: Almonds!",
+    "credit": "mynameisharsha · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/27526538@N07/3060935008",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Almonds!",
+    "assetId": "3e75379f-133f-41e2-89d9-c4defb958329"
+  },
+  "cooking:Gelatin and agar compared": {
+    "src": "/topics/cooking-47-gelatin-and-agar-compared.jpg",
+    "alt": "Reference image for Gelatin and agar compared: Jam for days",
+    "credit": "bluemasonjars · BY 2.0",
+    "source": "https://www.flickr.com/photos/67607949@N00/5944785597",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Jam for days",
+    "assetId": "efbd6da1-5916-423a-a7b6-1c061f11f8bc"
+  },
+  "cooking:Rice and grains: choose by final texture": {
+    "src": "/topics/cooking-48-rice-and-grains-choose-by-final-texture.jpg",
+    "alt": "Reference image for Rice and grains: choose by final texture: cooked rice noodles",
+    "credit": "Stacy Spensley · BY 2.0",
+    "source": "https://www.flickr.com/photos/21001756@N06/3484344109",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "cooked rice noodles",
+    "assetId": "113239a1-05cf-469c-b9d3-2d43a0ac040c"
+  },
+  "cooking:Italian cooking: regions, restraint, and pasta": {
+    "src": "/topics/cooking-49-italian-cooking-regions-restraint-and-pasta.jpg",
+    "alt": "Reference image for Italian cooking: regions, restraint, and pasta: Walnut, Parsley and Parmesan Linguine",
+    "credit": "simpleprovisions · BY 2.0",
+    "source": "https://www.flickr.com/photos/80665970@N03/9455455592",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Walnut, Parsley and Parmesan Linguine",
+    "assetId": "9777f451-1985-4652-99b0-16a8fe48e8e7"
+  },
+  "cooking:Mexican cooking: maize, chiles, beans, and regions": {
+    "src": "/topics/cooking-50-mexican-cooking-maize-chiles-beans-and-regions.jpg",
+    "alt": "Reference image for Mexican cooking: maize, chiles, beans, and regions: Mexican Pulled Pork (Carnitas) Tacos with Corn-and-Red-Onion Salsa",
+    "credit": "thebittenword.com · BY 2.0",
+    "source": "https://www.flickr.com/photos/22198928@N00/2404689541",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Mexican Pulled Pork (Carnitas) Tacos with Corn-and-Red-Onion Salsa",
+    "assetId": "ea4ca5da-aa7a-4b0f-9446-08debc0baf15"
+  },
+  "cooking:Chinese cooking: regional systems and wok logic": {
+    "src": "/topics/cooking-51-chinese-cooking-regional-systems-and-wok-logic.jpg",
+    "alt": "Reference image for Chinese cooking: regional systems and wok logic: Minced meat and pak choi fried in sesame oil, dark and light soy sauce, a little vinegar, gochujang and sesame paste/tahina and of course plenty of garlic. Then make quick-cooking Chinese noodles and toss them in the pan. Sprinkle sesame seeds on top and",
+    "credit": "johl · BY 2.0",
+    "source": "https://www.flickr.com/photos/37996627153@N01/52040871917",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Minced meat and pak choi fried in sesame oil, dark and light soy sauce, a little vinegar, gochujang and sesame paste/tahina and of course plenty of garlic. Then make quick-cooking Chinese noodles and toss them in the pan. Sprinkle sesame seeds on top and",
+    "assetId": "c4c30c06-a7f5-4322-9894-6dcdd0ae8510"
+  },
+  "cooking:Indian cooking: tempering, masala, and regional diversity": {
+    "src": "/topics/cooking-52-indian-cooking-tempering-masala-and-regional-diversi.jpg",
+    "alt": "Reference image for Indian cooking: tempering, masala, and regional diversity: Lay's Kettle Cooked Indian Tikka Masala Potato Chips 2",
+    "credit": "theimpulsivebuy · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/27410581@N07/28154618493",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Lay's Kettle Cooked Indian Tikka Masala Potato Chips 2",
+    "assetId": "11379e83-7c2a-4a5b-815e-47b34339c18a"
+  },
+  "cooking:Japanese cooking: seasonality, dashi, and contrast": {
+    "src": "/topics/cooking-53-japanese-cooking-seasonality-dashi-and-contrast.jpg",
+    "alt": "Reference image for Japanese cooking: seasonality, dashi, and contrast: Monday Bento",
+    "credit": "I Love Egg · BY 2.0",
+    "source": "https://www.flickr.com/photos/29664345@N08/2903853962",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Monday Bento",
+    "assetId": "4c420b1b-c34d-4e87-8f37-ce7d2ddbb344"
+  },
+  "cooking:Korean cooking: fermentation, banchan, and balance": {
+    "src": "/topics/cooking-54-korean-cooking-fermentation-banchan-and-balance.jpg",
+    "alt": "Reference image for Korean cooking: fermentation, banchan, and balance: ACS “Fun & Easy Korean Cooking Class” – U.S.Army Garrison Humphreys – 31 October 2012",
+    "credit": "USAG-Humphreys · BY 2.0",
+    "source": "https://www.flickr.com/photos/31687107@N07/8160454252",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "ACS “Fun & Easy Korean Cooking Class” – U.S.Army Garrison Humphreys – 31 October 2012",
+    "assetId": "00c2026a-3c89-4b87-9626-036dd89d7638"
+  },
+  "cooking:Thai cooking: aromatic pastes and dynamic balance": {
+    "src": "/topics/cooking-55-thai-cooking-aromatic-pastes-and-dynamic-balance.jpg",
+    "alt": "Reference image for Thai cooking: aromatic pastes and dynamic balance: Cooking Thai dinner by candlelight",
+    "credit": "deerkoski · BY 2.0",
+    "source": "https://www.flickr.com/photos/87677022@N00/6618935135",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Cooking Thai dinner by candlelight",
+    "assetId": "d60b36f2-aee7-4bfe-97aa-0db6e6703a72"
+  },
+  "cooking:Vietnamese cooking: herbs, broths, rice, and freshness": {
+    "src": "/topics/cooking-56-vietnamese-cooking-herbs-broths-rice-and-freshness.jpg",
+    "alt": "Reference image for Vietnamese cooking: herbs, broths, rice, and freshness: bánh mì thịt and phơ bo - Superior Pho",
+    "credit": "Tim Evanson · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/23165290@N00/45868833774",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "bánh mì thịt and phơ bo - Superior Pho",
+    "assetId": "ee461eb7-c1ec-4bb9-b674-cd022e6b5792"
+  },
+  "cooking:French cooking: foundations and regional range": {
+    "src": "/topics/cooking-57-french-cooking-foundations-and-regional-range.jpg",
+    "alt": "Reference image for French cooking: foundations and regional range: Baguette French Toast with Bacon, Caremelised Apples and Apple Syrup - Icoco Cafe & Food Store",
+    "credit": "avlxyz · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/10559879@N00/745528507",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Baguette French Toast with Bacon, Caremelised Apples and Apple Syrup - Icoco Cafe & Food Store",
+    "assetId": "54cc6d8b-bbfa-4aee-b410-baa2ae3f96ec"
+  },
+  "cooking:Levantine cooking: grains, legumes, herbs, and mezze": {
+    "src": "/topics/cooking-58-levantine-cooking-grains-legumes-herbs-and-mezze.jpg",
+    "alt": "Reference image for Levantine cooking: grains, legumes, herbs, and mezze: Quinoa mix, Du Puy Lentils, Dandelion Tea Bags - Oasis Bakery",
+    "credit": "avlxyz · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/10559879@N00/5067568036",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Quinoa mix, Du Puy Lentils, Dandelion Tea Bags - Oasis Bakery",
+    "assetId": "b8aa1e58-8091-4c60-ac40-8ec25b517712"
+  },
+  "cooking:West African cooking: grains, stews, greens, and deep seasoning": {
+    "src": "/topics/cooking-59-west-african-cooking-grains-stews-greens-and-deep-se.jpg",
+    "alt": "Reference image for West African cooking: grains, stews, greens, and deep seasoning: Pots, lids and stone supports for cooking, Southeast Sénégal (West Africa)",
+    "credit": "gbaku · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/72105154@N00/3272749560",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Pots, lids and stone supports for cooking, Southeast Sénégal (West Africa)",
+    "assetId": "38480d52-9a15-4bbd-b7c7-1057cdbb5ec8"
+  },
+  "cooking:Ethiopian and Eritrean cooking: injera and layered stews": {
+    "src": "/topics/cooking-60-ethiopian-and-eritrean-cooking-injera-and-layered-st.jpg",
+    "alt": "Reference image for Ethiopian and Eritrean cooking: injera and layered stews: Making Injera, Mekele",
+    "credit": "Rod Waddington · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/64607715@N05/9816380964",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Making Injera, Mekele",
+    "assetId": "762e055b-2691-4793-ba76-263a3b7ee0f5"
+  },
+  "cooking:Caribbean cooking: many islands, histories, and flavor systems": {
+    "src": "/topics/cooking-61-caribbean-cooking-many-islands-histories-and-flavor-.jpg",
+    "alt": "Reference image for Caribbean cooking: many islands, histories, and flavor systems: chicken curry at Island Style",
+    "credit": "stu_spivack · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/35034346243@N01/2590309781",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "chicken curry at Island Style",
+    "assetId": "b11716f1-3fec-4386-8b25-7da68bb33c96"
+  },
+  "cooking:Mediterranean is a region, not one cuisine": {
+    "src": "/topics/cooking-62-mediterranean-is-a-region-not-one-cuisine.jpg",
+    "alt": "Reference image for Mediterranean is a region, not one cuisine: 8/365",
+    "credit": "mmtzphoto · BY 2.0",
+    "source": "https://www.flickr.com/photos/26152710@N08/5351126684",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "8/365",
+    "assetId": "db01dc6a-fd28-433d-bad6-e3216a639b5b"
+  },
+  "cooking:Kitchen safety and sanitation": {
+    "src": "/topics/cooking-63-kitchen-safety-and-sanitation.jpg",
+    "alt": "Reference image for Kitchen safety and sanitation: DSC_5801: a person in black gloves is putting a hamburger in a wrapper",
+    "credit": "PattayaPatrol · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/194424926@N05/54127913387",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "DSC_5801: a person in black gloves is putting a hamburger in a wrapper",
+    "assetId": "60c57c64-b35d-4fe7-878e-251327b4268d"
+  },
+  "cooking:Knife skills from the beginning": {
+    "src": "/topics/cooking-64-knife-skills-from-the-beginning.jpg",
+    "alt": "Reference image for Knife skills from the beginning: Steak cut sweet potato fries",
+    "credit": "dollen · BY 2.0",
+    "source": "https://www.flickr.com/photos/39804614253@N01/10656434026",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Steak cut sweet potato fries",
+    "assetId": "77f17288-9e5c-4f18-9fc5-d46cdf141a9c"
+  },
+  "cooking:Read a recipe like a cook": {
+    "src": "/topics/cooking-65-read-a-recipe-like-a-cook.jpg",
+    "alt": "Reference image for Read a recipe like a cook: Grits, Cornbread, and Survival in Virginia",
+    "credit": "Counselman Collection · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/80029441@N00/31406622112",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Grits, Cornbread, and Survival in Virginia",
+    "assetId": "d28a1d9d-847c-43c7-b02d-1da7a0eaf82f"
+  },
+  "cooking:Measure accurately when it matters": {
+    "src": "/topics/cooking-66-measure-accurately-when-it-matters.jpg",
+    "alt": "Reference image for Measure accurately when it matters: Baking powder",
+    "credit": "Mel B. · BY 2.0",
+    "source": "https://www.flickr.com/photos/93587218@N00/2452866650",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Baking powder",
+    "assetId": "8a8da33c-2269-4491-af8a-6c07b15d6e86"
+  },
+  "cooking:Boil, simmer, and blanch": {
+    "src": "/topics/cooking-67-boil-simmer-and-blanch.jpg",
+    "alt": "Reference image for Boil, simmer, and blanch: Pasta Pomodoro Recipe",
+    "credit": "oropeza · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/49503155650@N01/14617112009",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Pasta Pomodoro Recipe",
+    "assetId": "2057fe40-0817-4dd3-a673-1cfe409ee07d"
+  },
+  "cooking:How heat moves through food": {
+    "src": "/topics/cooking-68-how-heat-moves-through-food.jpg",
+    "alt": "Reference image for How heat moves through food: Palak Paneer (Pureed Spinach with cottage cheese)",
+    "credit": "rovingI · BY 2.0",
+    "source": "https://www.flickr.com/photos/70522326@N00/1517531815",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Palak Paneer (Pureed Spinach with cottage cheese)",
+    "assetId": "e59133a0-9127-442a-bbb7-501a8fb03a4a"
+  },
+  "cooking:Use temperature as evidence": {
+    "src": "/topics/cooking-69-use-temperature-as-evidence.jpg",
+    "alt": "Reference image for Use temperature as evidence: Solar Cooking Thermometer - °F version",
+    "credit": "EBKauai · BY 2.0",
+    "source": "https://www.flickr.com/photos/13470115@N08/5155145075",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Solar Cooking Thermometer - °F version",
+    "assetId": "c9e0db4f-1b4e-4af1-bf83-d354cb431868"
+  },
+  "cooking:Taste methodically": {
+    "src": "/topics/cooking-70-taste-methodically.jpg",
+    "alt": "Reference image for Taste methodically: 35th U.S. Army Culinary Arts Competition - March 2010 100303-A-5449R-329",
+    "credit": "US Army Africa · BY 2.0",
+    "source": "https://www.flickr.com/photos/36281822@N08/4456191025",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "35th U.S. Army Culinary Arts Competition - March 2010 100303-A-5449R-329",
+    "assetId": "99415a16-6954-4a59-81e3-faffb2fcf5b7"
+  },
+  "cooking:Proteins and doneness": {
+    "src": "/topics/cooking-71-proteins-and-doneness.jpg",
+    "alt": "Reference image for Proteins and doneness: Steak In Kota Kinabalu, Malaysia",
+    "credit": "thienzieyung · BY 2.0",
+    "source": "https://www.flickr.com/photos/26978304@N08/5953080833",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Steak In Kota Kinabalu, Malaysia",
+    "assetId": "be1adaac-616c-425c-89c6-7f19fdc68998"
+  },
+  "cooking:Vegetables by structure and water": {
+    "src": "/topics/cooking-72-vegetables-by-structure-and-water.jpg",
+    "alt": "Reference image for Vegetables by structure and water: Historic Canyon Creek Station: Interior of the station showing reconstruction and newly installed 2nd floor joists",
+    "credit": "BLMIdaho · BY 2.0",
+    "source": "https://www.flickr.com/photos/90525319@N07/43001080331",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Historic Canyon Creek Station: Interior of the station showing reconstruction and newly installed 2nd floor joists",
+    "assetId": "5d30e97d-b003-453c-9865-c6337d76c885"
+  },
+  "cooking:Store food safely": {
+    "src": "/topics/cooking-73-store-food-safely.jpg",
+    "alt": "Reference image for Store food safely: 20200608-FSIS-LSC-0123",
+    "credit": "USDAgov · PDM 1.0",
+    "source": "https://www.flickr.com/photos/41284017@N08/49990351311",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "assetTitle": "20200608-FSIS-LSC-0123",
+    "assetId": "d075086e-262c-4e76-aa4c-63330efd0648"
+  },
+  "cooking:Choose and care for kitchen tools": {
+    "src": "/topics/cooking-74-choose-and-care-for-kitchen-tools.jpg",
+    "alt": "Reference image for Choose and care for kitchen tools: Cooking Tools and Pans",
+    "credit": "Didriks · BY 2.0",
+    "source": "https://www.flickr.com/photos/49889671@N03/14191609243",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Cooking Tools and Pans",
+    "assetId": "d193e76d-8cd5-4abe-9dad-fb5d9f484e30"
+  },
+  "photography:Exposure triangle without the jargon": {
+    "src": "/topics/photography-01-exposure-triangle-without-the-jargon.jpg",
+    "alt": "Reference image for Exposure triangle without the jargon: Zenit-E",
+    "credit": "Martin Dvoracek CZ · BY 2.0",
+    "source": "https://www.flickr.com/photos/118382614@N04/16538960120",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Zenit-E",
+    "assetId": "d6901513-b11c-401f-8aef-56691ec629df"
+  },
+  "photography:Use the histogram": {
+    "src": "/topics/photography-02-use-the-histogram.jpg",
+    "alt": "Reference image for Use the histogram: Coelioxys sodalis, M, Side, NY, Pullout by river_2014-09-11-15.57.19 ZS PMax--histogram=4;f7.1;flash=.5",
+    "credit": "Sam Droege · PDM 1.0",
+    "source": "https://www.flickr.com/photos/54563451@N08/40206207831",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "assetTitle": "Coelioxys sodalis, M, Side, NY, Pullout by river_2014-09-11-15.57.19 ZS PMax--histogram=4;f7.1;flash=.5",
+    "assetId": "1d0b3b9c-804c-4c6c-b3fc-02286b9a0b83"
+  },
+  "photography:Metering modes explained": {
+    "src": "/topics/photography-03-metering-modes-explained.jpg",
+    "alt": "Reference image for Metering modes explained: Select your Exposure Meter GE / Goerz Lenses and Filters 1939",
+    "credit": "Nesster · BY 2.0",
+    "source": "https://www.flickr.com/photos/80682954@N00/4867907539",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Select your Exposure Meter GE / Goerz Lenses and Filters 1939",
+    "assetId": "573743c3-ab8b-45a0-801f-12071465f0db"
+  },
+  "photography:Focus modes and autofocus areas": {
+    "src": "/topics/photography-04-focus-modes-and-autofocus-areas.jpg",
+    "alt": "Reference image for Focus modes and autofocus areas: Small boy Rundle Mall Adelaide #dailyshoot # leshainesimages",
+    "credit": "Leshaines123 · BY 2.0",
+    "source": "https://www.flickr.com/photos/46018453@N06/16270412782",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Small boy Rundle Mall Adelaide #dailyshoot # leshainesimages",
+    "assetId": "24af8b17-71fa-4a27-a6a5-35ce5a1289cc"
+  },
+  "photography:Choose a lens by perspective": {
+    "src": "/topics/photography-05-choose-a-lens-by-perspective.jpg",
+    "alt": "Reference image for Choose a lens by perspective: My new nikon 50mm 1.8d",
+    "credit": "EmilySalazar · BY 2.0",
+    "source": "https://www.flickr.com/photos/28716758@N02/3380609332",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "My new nikon 50mm 1.8d",
+    "assetId": "aefb31d5-3992-4bcc-ad77-c53ec4bedc08"
+  },
+  "photography:Compose with visual hierarchy": {
+    "src": "/topics/photography-06-compose-with-visual-hierarchy.jpg",
+    "alt": "Reference image for Compose with visual hierarchy: Day 144: Grocery Shopping",
+    "credit": "SodanieChea · BY 2.0",
+    "source": "https://www.flickr.com/photos/41942551@N02/7259669024",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Day 144: Grocery Shopping",
+    "assetId": "c170b35b-c20f-4897-8b1b-bf0131e1bb57"
+  },
+  "photography:Use foreground, middle, background": {
+    "src": "/topics/photography-07-use-foreground-middle-background.jpg",
+    "alt": "Reference image for Use foreground, middle, background: Interior view of the Hollyhock House, Los Angeles, 1921 (shulman-1997-JS-222-ISLA)",
+    "credit": "Fæ · BY 2.0",
+    "source": "https://www.flickr.com/photos/50398299@N08/16012775383",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Interior view of the Hollyhock House, Los Angeles, 1921 (shulman-1997-JS-222-ISLA)",
+    "assetId": "52dd003a-95dd-4325-aeed-c49a0e784311"
+  },
+  "photography:Find cleaner backgrounds": {
+    "src": "/topics/photography-08-find-cleaner-backgrounds.jpg",
+    "alt": "Reference image for Find cleaner backgrounds: Patterns Of Mylapore",
+    "credit": "VinothChandar · BY 2.0",
+    "source": "https://www.flickr.com/photos/44345361@N06/8208181080",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Patterns Of Mylapore",
+    "assetId": "63ab71a1-c42b-4984-bd69-254cc84fdc23"
+  },
+  "photography:Read natural light": {
+    "src": "/topics/photography-09-read-natural-light.jpg",
+    "alt": "Reference image for Read natural light: JUST SHOOT IT.",
+    "credit": "Eric Seneca Kim · PDM 1.0",
+    "source": "https://www.flickr.com/photos/77356818@N00/33396200581",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "assetTitle": "JUST SHOOT IT.",
+    "assetId": "e592d09b-a680-4b8c-b131-91f2c3bbf0a0"
+  },
+  "photography:Window-light portrait": {
+    "src": "/topics/photography-10-window-light-portrait.jpg",
+    "alt": "Reference image for Window-light portrait: IMG_8271",
+    "credit": "cappuginobambino · BY 2.0",
+    "source": "https://www.flickr.com/photos/131394698@N07/17938853533",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "IMG_8271",
+    "assetId": "b842e317-13dd-4929-bb14-f4cac1738615"
+  },
+  "photography:Shape light with one reflector": {
+    "src": "/topics/photography-11-shape-light-with-one-reflector.jpg",
+    "alt": "Reference image for Shape light with one reflector: Pink Reflector",
+    "credit": "darkday. · BY 2.0",
+    "source": "https://www.flickr.com/photos/99649389@N02/16559163010",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Pink Reflector",
+    "assetId": "19df98d9-aeb3-49f5-bb3d-2f365dc00929"
+  },
+  "photography:Photograph motion intentionally": {
+    "src": "/topics/photography-12-photograph-motion-intentionally.jpg",
+    "alt": "Reference image for Photograph motion intentionally: burgerking drifting. lol.",
+    "credit": "EmilySalazar · BY 2.0",
+    "source": "https://www.flickr.com/photos/28716758@N02/3150371233",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "burgerking drifting. lol.",
+    "assetId": "79966d15-ceb3-4ed9-92d9-e908776da6d6"
+  },
+  "photography:Portrait session workflow": {
+    "src": "/topics/photography-13-portrait-session-workflow.jpg",
+    "alt": "Reference image for Portrait session workflow: Street Photography Portrait",
+    "credit": "Flavio~ · BY 2.0",
+    "source": "https://www.flickr.com/photos/37873897@N06/4334741366",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Street Photography Portrait",
+    "assetId": "d9116a65-a483-49dd-850e-d0209837df00"
+  },
+  "photography:Edit for natural contrast": {
+    "src": "/topics/photography-14-edit-for-natural-contrast.jpg",
+    "alt": "Reference image for Edit for natural contrast: Close of Business for Mr surfer",
+    "credit": "Lenny K Photography · BY 2.0",
+    "source": "https://www.flickr.com/photos/57527070@N06/26962336755",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Close of Business for Mr surfer",
+    "assetId": "12455c0d-189d-4013-904e-24490709714b"
+  },
+  "photography:White balance by intent": {
+    "src": "/topics/photography-15-white-balance-by-intent.jpg",
+    "alt": "Reference image for White balance by intent: Elegance in Motion: Black-winged Stilts on Emerald Waters",
+    "credit": "Carlos Eduardo Joos · BY 2.0",
+    "source": "https://www.flickr.com/photos/40181214@N06/53124852088",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Elegance in Motion: Black-winged Stilts on Emerald Waters",
+    "assetId": "250d62fd-f79c-450d-ac87-384a3a613ebe"
+  },
+  "photography:Build a cohesive photo series": {
+    "src": "/topics/photography-16-build-a-cohesive-photo-series.jpg",
+    "alt": "Reference image for Build a cohesive photo series: postcards from morocco - ahmed polat",
+    "credit": "andrevanb · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/9987501@N08/49185926328",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "postcards from morocco - ahmed polat",
+    "assetId": "544f872d-a7cc-41be-a971-971848f472b9"
+  },
+  "photography:RAW, JPEG, and a durable file workflow": {
+    "src": "/topics/photography-17-raw-jpeg-and-a-durable-file-workflow.jpg",
+    "alt": "Reference image for RAW, JPEG, and a durable file workflow: my little angel who will always watch over me [Explored]",
+    "credit": "Real Cowboys Drive Cadillacs · BY 2.0",
+    "source": "https://www.flickr.com/photos/68013881@N04/14336408649",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "my little angel who will always watch over me [Explored]",
+    "assetId": "4deffb18-bc02-4cc0-a3b1-e475f799f315"
+  },
+  "photography:Sensor size, crop factor, and field of view": {
+    "src": "/topics/photography-18-sensor-size-crop-factor-and-field-of-view.jpg",
+    "alt": "Reference image for Sensor size, crop factor, and field of view: Nerd-Tographer Desk Ornament",
+    "credit": "Zach Dischner · BY 2.0",
+    "source": "https://www.flickr.com/photos/35557234@N07/9698639550",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Nerd-Tographer Desk Ornament",
+    "assetId": "36baa1fe-63b5-4626-b280-7da5ceacce67"
+  },
+  "photography:Manual mode as a decision tool": {
+    "src": "/topics/photography-19-manual-mode-as-a-decision-tool.jpg",
+    "alt": "Reference image for Manual mode as a decision tool: Nikon F2A",
+    "credit": "NickNguyen · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/24606258@N05/4217633325",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Nikon F2A",
+    "assetId": "6a7a38c6-d4e4-4513-b601-26e3c64054cf"
+  },
+  "photography:Camera support: hands, straps, tripods, and monopods": {
+    "src": "/topics/photography-20-camera-support-hands-straps-tripods-and-monopods.jpg",
+    "alt": "Reference image for Camera support: hands, straps, tripods, and monopods: Milf Drain Photographer",
+    "credit": "darkday. · BY 2.0",
+    "source": "https://www.flickr.com/photos/99649389@N02/14108787341",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Milf Drain Photographer",
+    "assetId": "49a6cab7-53f6-4d41-b0e3-5a04342abc50"
+  },
+  "photography:Depth of field in practice": {
+    "src": "/topics/photography-21-depth-of-field-in-practice.jpg",
+    "alt": "Reference image for Depth of field in practice: practice with e500",
+    "credit": "flickrPrince · BY 2.0",
+    "source": "https://www.flickr.com/photos/22598847@N00/1052752335",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "practice with e500",
+    "assetId": "c9107307-61a0-46b1-80fe-080f75a49a29"
+  },
+  "photography:Freeze or blur motion": {
+    "src": "/topics/photography-22-freeze-or-blur-motion.jpg",
+    "alt": "Reference image for Freeze or blur motion: KPA Meet & Shoot: Blur",
+    "credit": "JOE-3PO · BY 2.0",
+    "source": "https://www.flickr.com/photos/33638902@N05/4718652939",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "KPA Meet & Shoot: Blur",
+    "assetId": "4c8fd7ca-8646-492c-8b15-3ff28c8e505c"
+  },
+  "photography:ISO and noise in real conditions": {
+    "src": "/topics/photography-23-iso-and-noise-in-real-conditions.jpg",
+    "alt": "Reference image for ISO and noise in real conditions: ...",
+    "credit": "seyed mostafa zamani · BY 2.0",
+    "source": "https://www.flickr.com/photos/35660391@N08/7054535857",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "...",
+    "assetId": "9e70bf5a-a7b1-4da9-984e-1cd13de3e86b"
+  },
+  "photography:Dynamic range and highlight control": {
+    "src": "/topics/photography-24-dynamic-range-and-highlight-control.jpg",
+    "alt": "Reference image for Dynamic range and highlight control: Rainbow Rose Macro",
+    "credit": "Bold Frontiers · BY 2.0",
+    "source": "https://www.flickr.com/photos/82955120@N05/8691488200",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Rainbow Rose Macro",
+    "assetId": "2b4f16f8-6beb-4bea-9904-430d9cd3726d"
+  },
+  "photography:Long exposure in the field": {
+    "src": "/topics/photography-25-long-exposure-in-the-field.jpg",
+    "alt": "Reference image for Long exposure in the field: Paddy Field at Dusk",
+    "credit": "Malinda Rathnayake · BY 2.0",
+    "source": "https://www.flickr.com/photos/84229558@N05/11977418674",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Paddy Field at Dusk",
+    "assetId": "e57b2b63-2c0e-46f9-8c5b-8f01d1107407"
+  },
+  "photography:Exposure bracketing and HDR restraint": {
+    "src": "/topics/photography-26-exposure-bracketing-and-hdr-restraint.jpg",
+    "alt": "Reference image for Exposure bracketing and HDR restraint: Bought these for the backyard but can't decide where to plant them. X.x So I pulled out my phone to test the resolution and HDR settings. Lmao. #flowers #gardening #DIY #photography #hdr #cameras #technology #purple #plants",
+    "credit": "Hikaru Kazushime · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/38305502@N05/10619379596",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Bought these for the backyard but can't decide where to plant them. X.x So I pulled out my phone to test the resolution and HDR settings. Lmao. #flowers #gardening #DIY #photography #hdr #cameras #technology #purple #plants",
+    "assetId": "596a97d4-fbcd-41f8-9a1c-47c74d79d210"
+  },
+  "photography:Geometry, rhythm, and visual weight": {
+    "src": "/topics/photography-27-geometry-rhythm-and-visual-weight.jpg",
+    "alt": "Reference image for Geometry, rhythm, and visual weight: Abstract Light Painting",
+    "credit": "NiePhotography · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/124240658@N06/15821646318",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Abstract Light Painting",
+    "assetId": "01c77225-81b7-4c3c-b3f7-29a94a366511"
+  },
+  "photography:Color as a compositional tool": {
+    "src": "/topics/photography-28-color-as-a-compositional-tool.jpg",
+    "alt": "Reference image for Color as a compositional tool: Ye Olde Stream of Life",
+    "credit": "Lenny K Photography · BY 2.0",
+    "source": "https://www.flickr.com/photos/57527070@N06/26794085236",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Ye Olde Stream of Life",
+    "assetId": "9d0e9ae7-f8d3-4408-8706-de760084daf1"
+  },
+  "photography:Frame within a frame": {
+    "src": "/topics/photography-29-frame-within-a-frame.jpg",
+    "alt": "Reference image for Frame within a frame: L1008977 Tibetan Cowboys ; he’s a cowboy up to the brim, cocking his hat back as he swallows that gin , not so innocent you can see from that grin; but he's clearly a fun loving cowboy deep from within.",
+    "credit": "Dai Luo · BY 2.0",
+    "source": "https://www.flickr.com/photos/57669526@N04/13852967585",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "L1008977 Tibetan Cowboys ; he’s a cowboy up to the brim, cocking his hat back as he swallows that gin , not so innocent you can see from that grin; but he's clearly a fun loving cowboy deep from within.",
+    "assetId": "1328571a-cf49-4ebe-a639-20036b30781c"
+  },
+  "photography:Moment, gesture, and anticipation": {
+    "src": "/topics/photography-30-moment-gesture-and-anticipation.jpg",
+    "alt": "Reference image for Moment, gesture, and anticipation: Wow",
+    "credit": "João Lavinha · BY 2.0",
+    "source": "https://www.flickr.com/photos/100072129@N06/13903532652",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Wow",
+    "assetId": "99cdf925-6be2-4db0-b032-1369009e76ce"
+  },
+  "photography:Hard light, soft light, and source size": {
+    "src": "/topics/photography-31-hard-light-soft-light-and-source-size.jpg",
+    "alt": "Reference image for Hard light, soft light, and source size: Hereford Bull and Black and White House #dailyshoot #Hereford",
+    "credit": "Leshaines123 · BY 2.0",
+    "source": "https://www.flickr.com/photos/46018453@N06/8082671854",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Hereford Bull and Black and White House #dailyshoot #Hereford",
+    "assetId": "2133e4ac-5a9e-489a-b6c5-6d5444699071"
+  },
+  "photography:Control contrast with fill and negative fill": {
+    "src": "/topics/photography-32-control-contrast-with-fill-and-negative-fill.jpg",
+    "alt": "Reference image for Control contrast with fill and negative fill: “The road of life is filled with sunshine and clouds, black and white, triumphs and tragedies. As we continue down the road, we decide which things we bring with us, and which we leave in the rear-view mirror.” ― Julie-Anne",
+    "credit": "umairadeeb · BY 2.0",
+    "source": "https://www.flickr.com/photos/85594718@N07/14301517201",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "“The road of life is filled with sunshine and clouds, black and white, triumphs and tragedies. As we continue down the road, we decide which things we bring with us, and which we leave in the rear-view mirror.” ― Julie-Anne",
+    "assetId": "867f1e81-ffe4-45ec-9ddc-ebea2a9c78a2"
+  },
+  "photography:Flash fundamentals off camera": {
+    "src": "/topics/photography-33-flash-fundamentals-off-camera.jpg",
+    "alt": "Reference image for Flash fundamentals off camera: Milk Twin Flash",
+    "credit": "Joe Dyer · BY 2.0",
+    "source": "https://www.flickr.com/photos/69294818@N07/7105415151",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Milk Twin Flash",
+    "assetId": "a134217f-75ed-44d9-bb64-c4e00358ae8e"
+  },
+  "photography:Street photography contact sheet": {
+    "src": "/topics/photography-34-street-photography-contact-sheet.jpg",
+    "alt": "Reference image for Street photography contact sheet: 35MM Contact Sheet Shots -- photo class, Fall 2002",
+    "credit": "crschmidt · BY 2.0",
+    "source": "https://www.flickr.com/photos/56541240@N00/532886307",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "35MM Contact Sheet Shots -- photo class, Fall 2002",
+    "assetId": "a5134d39-da0c-4e64-a1bf-6aba7c85fe35"
+  },
+  "photography:Landscape field workflow": {
+    "src": "/topics/photography-35-landscape-field-workflow.jpg",
+    "alt": "Reference image for Landscape field workflow: “馬鞍山運動場 Ma On Shan Sports Ground” / 香港體育建築全景之形 Hong Kong Sports Architecture Panoramic Forms / SML.20130326.7D.36333-SML.20130326.7D.36359-Pano.Cylindrical-360x78",
+    "credit": "See-ming Lee (SML) · BY 2.0",
+    "source": "https://www.flickr.com/photos/48973657@N00/8636788249",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "“馬鞍山運動場 Ma On Shan Sports Ground” / 香港體育建築全景之形 Hong Kong Sports Architecture Panoramic Forms / SML.20130326.7D.36333-SML.20130326.7D.36359-Pano.Cylindrical-360x78",
+    "assetId": "65f9d768-2e64-4c16-a560-99c06a30e2f7"
+  },
+  "photography:Product photograph with one light": {
+    "src": "/topics/photography-36-product-photograph-with-one-light.jpg",
+    "alt": "Reference image for Product photograph with one light: Apple",
+    "credit": "d_pham · BY 2.0",
+    "source": "https://www.flickr.com/photos/69004005@N02/8875449040",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Apple",
+    "assetId": "5a89e0f2-1741-4e86-9469-9df776176698"
+  },
+  "photography:Portrait direction and posing": {
+    "src": "/topics/photography-37-portrait-direction-and-posing.jpg",
+    "alt": "Reference image for Portrait direction and posing: Aryan",
+    "credit": "Czar Hey · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/161174688@N08/53128475546",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Aryan",
+    "assetId": "3d9b44d2-63ac-436a-81f3-4ba0dad9fd3c"
+  },
+  "photography:Documentary practice and ethics": {
+    "src": "/topics/photography-38-documentary-practice-and-ethics.jpg",
+    "alt": "Reference image for Documentary practice and ethics: transport work",
+    "credit": "Nicolas Alejandro Street Photography · BY 2.0",
+    "source": "https://www.flickr.com/photos/80835334@N07/11963406246",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "transport work",
+    "assetId": "d924aa0c-b7d0-4ed0-9495-3a09a3205a8d"
+  },
+  "photography:Local adjustments with restraint": {
+    "src": "/topics/photography-39-local-adjustments-with-restraint.jpg",
+    "alt": "Reference image for Local adjustments with restraint: Product Photography: Mask",
+    "credit": "Mervtography · BY 2.0",
+    "source": "https://www.flickr.com/photos/165346544@N04/49726160161",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Product Photography: Mask",
+    "assetId": "7a9bc093-8d64-41b4-9a39-b5d94676ddd1"
+  },
+  "photography:Noise reduction and sharpening": {
+    "src": "/topics/photography-40-noise-reduction-and-sharpening.jpg",
+    "alt": "Reference image for Noise reduction and sharpening: Splash!",
+    "credit": "The Blue Boy · BY 2.0",
+    "source": "https://www.flickr.com/photos/13668044@N07/3229736816",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Splash!",
+    "assetId": "fe4f485e-22cb-4bff-8132-61ccacf71035"
+  },
+  "photography:Edit a consistent color palette": {
+    "src": "/topics/photography-41-edit-a-consistent-color-palette.jpg",
+    "alt": "Reference image for Edit a consistent color palette: tower'n moon",
+    "credit": "ugur akinci · BY 2.0",
+    "source": "https://www.flickr.com/photos/151768056@N06/39116147370",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "tower'n moon",
+    "assetId": "f5accb05-5f49-4e5f-bd19-d5604d17d3b5"
+  },
+  "photography:Color management from screen to print": {
+    "src": "/topics/photography-42-color-management-from-screen-to-print.jpg",
+    "alt": "Reference image for Color management from screen to print: Marrakech Colourful Old Palace (El Bahia Palace)",
+    "credit": "Vincent_AF · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/25704219@N04/4527143397",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Marrakech Colourful Old Palace (El Bahia Palace)",
+    "assetId": "0f389451-ff8e-4f59-a680-30e7135cddd2"
+  },
+  "video:Turn an idea into a scene": {
+    "src": "/topics/video-01-turn-an-idea-into-a-scene.jpg",
+    "alt": "Reference image for Turn an idea into a scene: Filmakers in Somerset House",
+    "credit": "pavlinajane · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/60291025@N05/13880957485",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Filmakers in Somerset House",
+    "assetId": "be76c69d-275f-4c1a-84a6-fcbae5371a4d"
+  },
+  "video:Create a shot list that helps": {
+    "src": "/topics/video-02-create-a-shot-list-that-helps.jpg",
+    "alt": "Reference image for Create a shot list that helps: Homage to Maya Deren",
+    "credit": "DerrickT · BY 2.0",
+    "source": "https://www.flickr.com/photos/16231096@N00/64662741",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Homage to Maya Deren",
+    "assetId": "3c82a1f5-29f3-4e78-9b18-302fe90a0d14"
+  },
+  "video:Coverage for a simple scene": {
+    "src": "/topics/video-03-coverage-for-a-simple-scene.jpg",
+    "alt": "Reference image for Coverage for a simple scene: action-camera-camera-crew-2397607",
+    "credit": "Quaries Official · BY 2.0",
+    "source": "https://www.flickr.com/photos/184369116@N05/48717456713",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "action-camera-camera-crew-2397607",
+    "assetId": "fdffb114-aeea-4b99-a6ec-95968bcb0af7"
+  },
+  "video:Frame rate and shutter speed": {
+    "src": "/topics/video-04-frame-rate-and-shutter-speed.jpg",
+    "alt": "Reference image for Frame rate and shutter speed: Creating a Timelapse with CineSkates",
+    "credit": "Cinetics · BY 2.0",
+    "source": "https://www.flickr.com/photos/68033373@N04/6322619825",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Creating a Timelapse with CineSkates",
+    "assetId": "9a7a9e7c-4d72-4968-a847-fbbb85b0fc75"
+  },
+  "video:Expose log footage safely": {
+    "src": "/topics/video-05-expose-log-footage-safely.jpg",
+    "alt": "Reference image for Expose log footage safely: Lincoln Logs for StopMotion Movies",
+    "credit": "Wesley Fryer · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/31442459@N00/2613739298",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Lincoln Logs for StopMotion Movies",
+    "assetId": "dcc04ce6-3ee6-4e7b-9e38-e3ebf22ee46f"
+  },
+  "video:Handheld camera movement": {
+    "src": "/topics/video-06-handheld-camera-movement.jpg",
+    "alt": "Reference image for Handheld camera movement: action-adult-camera-2397599",
+    "credit": "Quaries Official · BY 2.0",
+    "source": "https://www.flickr.com/photos/184369116@N05/48716844351",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "action-adult-camera-2397599",
+    "assetId": "915147d3-cfb2-4670-8d55-5872543dfe40"
+  },
+  "video:Light an interview with one source": {
+    "src": "/topics/video-07-light-an-interview-with-one-source.jpg",
+    "alt": "Reference image for Light an interview with one source: Janet & Wayne Gretzky - DSC_0214",
+    "credit": "RedCarpetReport · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/47170787@N05/11357350304",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Janet & Wayne Gretzky - DSC_0214",
+    "assetId": "6d6716e0-b342-4624-94e7-5842bcdeb996"
+  },
+  "video:Control mixed color temperatures": {
+    "src": "/topics/video-08-control-mixed-color-temperatures.jpg",
+    "alt": "Reference image for Control mixed color temperatures: Lost second unit goes to Nigeria.",
+    "credit": "jai Mansson's photography. · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/75348994@N00/269586482",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Lost second unit goes to Nigeria.",
+    "assetId": "8f06ffd5-321f-44e8-8d37-46daeef677be"
+  },
+  "video:Record clean dialogue": {
+    "src": "/topics/video-09-record-clean-dialogue.jpg",
+    "alt": "Reference image for Record clean dialogue: Film prop testing! #specialfx #oscilloscope #signalgenerator #audiovisual #filmmaking",
+    "credit": "Jon_Callow_Images · BY 2.0",
+    "source": "https://www.flickr.com/photos/62195404@N07/26365177145",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Film prop testing! #specialfx #oscilloscope #signalgenerator #audiovisual #filmmaking",
+    "assetId": "13798e20-0bc5-40d4-8b7e-2cbf957030a2"
+  },
+  "video:Reduce room echo at the source": {
+    "src": "/topics/video-10-reduce-room-echo-at-the-source.jpg",
+    "alt": "Reference image for Reduce room echo at the source: Collaborative Filmmaking Flowchart for Echo Chamber Project",
+    "credit": "kentbye · BY 2.0",
+    "source": "https://www.flickr.com/photos/45366949@N00/148310828",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Collaborative Filmmaking Flowchart for Echo Chamber Project",
+    "assetId": "959c985f-a75c-4c69-969a-b65746d82fe4"
+  },
+  "video:Edit for cause and effect": {
+    "src": "/topics/video-11-edit-for-cause-and-effect.jpg",
+    "alt": "Reference image for Edit for cause and effect: Royalty - High Street, Harborne",
+    "credit": "ell brown · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/39415781@N06/13975820706",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Royalty - High Street, Harborne",
+    "assetId": "c19b92e3-0e2b-469d-8f57-653fa23aebe0"
+  },
+  "video:Continuity that survives the edit": {
+    "src": "/topics/video-12-continuity-that-survives-the-edit.jpg",
+    "alt": "Reference image for Continuity that survives the edit: The Making of Harry Potter 29-05-2012",
+    "credit": "Karen Roe · BY 2.0",
+    "source": "https://www.flickr.com/photos/28752865@N08/7387692194",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "The Making of Harry Potter 29-05-2012",
+    "assetId": "c5c9c999-4ef7-459c-9e94-4a7aa85c97d4"
+  },
+  "video:Color correction before grading": {
+    "src": "/topics/video-13-color-correction-before-grading.jpg",
+    "alt": "Reference image for Color correction before grading: Toronto Alley 2010",
+    "credit": "Tiws · BY 2.0",
+    "source": "https://www.flickr.com/photos/43164453@N08/6120340438",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Toronto Alley 2010",
+    "assetId": "3f8d0531-e6d7-4074-94e6-a9d37dcb4f59"
+  },
+  "video:Mix dialogue, music, and ambience": {
+    "src": "/topics/video-14-mix-dialogue-music-and-ambience.jpg",
+    "alt": "Reference image for Mix dialogue, music, and ambience: SHANGHAI 2020 - Swat Chicks Party",
+    "credit": "@yakobusan Jakob Montrasio · BY 2.0",
+    "source": "https://www.flickr.com/photos/37803129@N00/3318922468",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "SHANGHAI 2020 - Swat Chicks Party",
+    "assetId": "8f81418f-8c7d-4596-bc76-7118757661db"
+  },
+  "video:Match shots across a scene": {
+    "src": "/topics/video-15-match-shots-across-a-scene.jpg",
+    "alt": "Reference image for Match shots across a scene: 李小龍",
+    "credit": "tonynetone · BY 2.0",
+    "source": "https://www.flickr.com/photos/26208889@N05/11187475384",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "李小龍",
+    "assetId": "8ec7f2b7-a690-4ccb-8824-2179f3c31ba0"
+  },
+  "video:Export settings by destination": {
+    "src": "/topics/video-16-export-settings-by-destination.jpg",
+    "alt": "Reference image for Export settings by destination: Trapped in coding & exporting... will I get through...? #nuoveofficinecinematografiche #noc #lucacaserta #filmmaker #filmmaking #cinema #movie #film #export #coding",
+    "credit": "nuoveofficinecinematografiche · BY 2.0",
+    "source": "https://www.flickr.com/photos/114201996@N05/14204575093",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Trapped in coding & exporting... will I get through...? #nuoveofficinecinematografiche #noc #lucacaserta #filmmaker #filmmaking #cinema #movie #film #export #coding",
+    "assetId": "d8dbd383-b97e-4a6c-8f6c-c9eab33e35f8"
+  },
+  "video:Build a 60-second film": {
+    "src": "/topics/video-17-build-a-60-second-film.jpg",
+    "alt": "Reference image for Build a 60-second film: Gundermann-Dreharbeiten im Tagebau Nochten",
+    "credit": "LEAG_DE · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/147295035@N04/37767628014",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Gundermann-Dreharbeiten im Tagebau Nochten",
+    "assetId": "a3e9d509-864e-4bf0-97e9-0be355122e9d"
+  },
+  "video:Write a useful logline and treatment": {
+    "src": "/topics/video-18-write-a-useful-logline-and-treatment.jpg",
+    "alt": "Reference image for Write a useful logline and treatment: Self-Portrait(B/W): Filmmaker",
+    "credit": "FailedImitator · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/25144737@N08/3941773783",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Self-Portrait(B/W): Filmmaker",
+    "assetId": "af186f08-0a49-4557-bf16-c43f0094c7de"
+  },
+  "video:Storyboard only what needs solving": {
+    "src": "/topics/video-19-storyboard-only-what-needs-solving.jpg",
+    "alt": "Reference image for Storyboard only what needs solving: Storyboarding",
+    "credit": "eelke dekker · BY 2.0",
+    "source": "https://www.flickr.com/photos/93472036@N00/10305370666",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Storyboarding",
+    "assetId": "fce0b77b-ef85-414c-99d7-38987f70442c"
+  },
+  "video:Block actors and camera together": {
+    "src": "/topics/video-20-block-actors-and-camera-together.jpg",
+    "alt": "Reference image for Block actors and camera together: Shorts Block 1 Q&A",
+    "credit": "LA 3-D Club · BY 2.0",
+    "source": "https://www.flickr.com/photos/53968928@N06/11415770465",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Shorts Block 1 Q&A",
+    "assetId": "0d902879-afe6-420b-9f48-248458870a2d"
+  },
+  "video:Direct a natural performance": {
+    "src": "/topics/video-21-direct-a-natural-performance.jpg",
+    "alt": "Reference image for Direct a natural performance: Orson Welles",
+    "credit": "Harry Warnecke, 1900 - 1984 and Lee Elkins, active 1930s–1950s · CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.94.50",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "Orson Welles",
+    "assetId": "27e5e99b-545c-4a30-8538-230e27862743"
+  },
+  "video:Interview for usable stories": {
+    "src": "/topics/video-22-interview-for-usable-stories.jpg",
+    "alt": "Reference image for Interview for usable stories: Farragut Square Interview (Washington, DC)",
+    "credit": "takomabibelot · BY 2.0",
+    "source": "https://www.flickr.com/photos/38782010@N00/2273118548",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Farragut Square Interview (Washington, DC)",
+    "assetId": "daab8e35-56fb-433d-8fa1-4def39c8ac83"
+  },
+  "video:Plan a realistic production": {
+    "src": "/topics/video-23-plan-a-realistic-production.jpg",
+    "alt": "Reference image for Plan a realistic production: Movie set, entertainment, filmmaking production",
+    "credit": "Unknown creator · CC0 1.0",
+    "source": "https://www.rawpixel.com/image/11189549/movie-set-entertainment-filmmaking-production",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "Movie set, entertainment, filmmaking production",
+    "assetId": "3acbc06a-ff6f-44e4-98bb-268a820680a4"
+  },
+  "video:Resolution, codecs, bit depth, and chroma": {
+    "src": "/topics/video-24-resolution-codecs-bit-depth-and-chroma.jpg",
+    "alt": "Reference image for Resolution, codecs, bit depth, and chroma: join the sadbikes slide show video",
+    "credit": "fekaylius · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/44124430429@N01/4076041",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "join the sadbikes slide show video",
+    "assetId": "6980da54-28ff-46f4-97c4-d3cd2591924d"
+  },
+  "video:Lens choice and visual perspective": {
+    "src": "/topics/video-25-lens-choice-and-visual-perspective.jpg",
+    "alt": "Reference image for Lens choice and visual perspective: CineSkates weight capacity is 5 LB",
+    "credit": "Cinetics · BY 2.0",
+    "source": "https://www.flickr.com/photos/68033373@N04/6310546624",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "CineSkates weight capacity is 5 LB",
+    "assetId": "b1f66ae8-41b3-4c7e-b696-406a8328d9d5"
+  },
+  "video:Pull focus with intention": {
+    "src": "/topics/video-26-pull-focus-with-intention.jpg",
+    "alt": "Reference image for Pull focus with intention: Filmmaking camera, location unknown, 11/29/2019",
+    "credit": "Unknown creator · CC0 1.0",
+    "source": "https://www.rawpixel.com/image/6113486/filmmaking-camera-location-unknown-11292019",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "Filmmaking camera, location unknown, 11/29/2019",
+    "assetId": "bfeb112e-f7f4-44fe-a5bf-db3b2c2009ca"
+  },
+  "video:Monitor exposure and focus on set": {
+    "src": "/topics/video-27-monitor-exposure-and-focus-on-set.jpg",
+    "alt": "Reference image for Monitor exposure and focus on set: Factory floor of the glamor industry…",
+    "credit": "jai Mansson's photography. · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/75348994@N00/318372454",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Factory floor of the glamor industry…",
+    "assetId": "170d2be4-cb35-4536-9ba3-eb8889f0c855"
+  },
+  "video:Slow motion and time-lapse with purpose": {
+    "src": "/topics/video-28-slow-motion-and-time-lapse-with-purpose.jpg",
+    "alt": "Reference image for Slow motion and time-lapse with purpose: Scientology Attacks Filmmaker Alex Gibney with New York Times ad",
+    "credit": "Truth Revealed2012 · BY 2.0",
+    "source": "https://www.flickr.com/photos/79089559@N05/16296199772",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Scientology Attacks Filmmaker Alex Gibney with New York Times ad",
+    "assetId": "c33dbddb-6143-4c51-a05b-6ec2c1a54813"
+  },
+  "video:Camera movement systems": {
+    "src": "/topics/video-29-camera-movement-systems.jpg",
+    "alt": "Reference image for Camera movement systems: CineSkates GoPro",
+    "credit": "Cinetics · BY 2.0",
+    "source": "https://www.flickr.com/photos/68033373@N04/6192265280",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "CineSkates GoPro",
+    "assetId": "cc13d709-3d05-4ebb-adb5-62ef1d22db96"
+  },
+  "video:Three-point lighting as a vocabulary": {
+    "src": "/topics/video-30-three-point-lighting-as-a-vocabulary.jpg",
+    "alt": "Reference image for Three-point lighting as a vocabulary: Wilhelm Sasnal - Tate Modern London",
+    "credit": "FaceMePLS · BY 2.0",
+    "source": "https://www.flickr.com/photos/38891071@N00/32108150204",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Wilhelm Sasnal - Tate Modern London",
+    "assetId": "7dc4f369-fb7f-41ea-b245-55d2c8680d47"
+  },
+  "video:Shape light with flags and diffusion": {
+    "src": "/topics/video-31-shape-light-with-flags-and-diffusion.jpg",
+    "alt": "Reference image for Shape light with flags and diffusion: RPFF Portraits & Features #28",
+    "credit": "Tsar Kasim · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/39460517@N03/4079157633",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "RPFF Portraits & Features #28",
+    "assetId": "85b52218-c90c-48b6-9b2e-7a48375e548e"
+  },
+  "video:Motivate light from the location": {
+    "src": "/topics/video-32-motivate-light-from-the-location.jpg",
+    "alt": "Reference image for Motivate light from the location: The Making of Harry Potter 29-05-2012",
+    "credit": "Karen Roe · BY 2.0",
+    "source": "https://www.flickr.com/photos/28752865@N08/7528107298",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "The Making of Harry Potter 29-05-2012",
+    "assetId": "fe87752e-96c1-4378-892f-cdbd180e6fe5"
+  },
+  "video:Microphone patterns and placement": {
+    "src": "/topics/video-33-microphone-patterns-and-placement.jpg",
+    "alt": "Reference image for Microphone patterns and placement: Symposium Convenor and Plenary Chair Catherine Oakley",
+    "credit": "catoakley · BY 2.0",
+    "source": "https://www.flickr.com/photos/133359192@N05/17280833303",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Symposium Convenor and Plenary Chair Catherine Oakley",
+    "assetId": "fa026ad1-193a-4ed6-ad83-f491b2b1106f"
+  },
+  "video:Set levels, headroom, and monitoring": {
+    "src": "/topics/video-34-set-levels-headroom-and-monitoring.jpg",
+    "alt": "Reference image for Set levels, headroom, and monitoring: VFS Film Production: 'Milligan’s Stew'",
+    "credit": "vancouverfilmschool · BY 2.0",
+    "source": "https://www.flickr.com/photos/38174668@N05/5476660385",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "VFS Film Production: 'Milligan’s Stew'",
+    "assetId": "eae5cf4f-f8da-4f5c-b925-cd65598ae4ae"
+  },
+  "video:Sync sound and picture": {
+    "src": "/topics/video-35-sync-sound-and-picture.jpg",
+    "alt": "Reference image for Sync sound and picture: Back of a Hawaii 5-0 slate.",
+    "credit": "jai Mansson's photography. · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/75348994@N00/6882052260",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Back of a Hawaii 5-0 slate.",
+    "assetId": "a529e223-9f5b-4519-8fcf-4f6ec04c20cc"
+  },
+  "video:Build ambience and Foley": {
+    "src": "/topics/video-36-build-ambience-and-foley.jpg",
+    "alt": "Reference image for Build ambience and Foley: Berlin - Kino International",
+    "credit": "corno.fulgur75 · BY 2.0",
+    "source": "https://www.flickr.com/photos/129231073@N06/15338788143",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Berlin - Kino International",
+    "assetId": "5bf19097-b949-47be-b110-03228fac7316"
+  },
+  "video:Media management and verified backups": {
+    "src": "/topics/video-37-media-management-and-verified-backups.jpg",
+    "alt": "Reference image for Media management and verified backups: Eagle",
+    "credit": "jdlasica · BY 2.0",
+    "source": "https://www.flickr.com/photos/36521958135@N01/5754509682",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Eagle",
+    "assetId": "2cf7d325-2456-4981-9ad4-6c37b40dd1d4"
+  },
+  "video:Organize an edit before cutting": {
+    "src": "/topics/video-38-organize-an-edit-before-cutting.jpg",
+    "alt": "Reference image for Organize an edit before cutting: White House Chief Strategist Steve Bannon at CPAC 2017 February 24th 2017 by Michael Vadon",
+    "credit": "Michael Vadon · BY 2.0",
+    "source": "https://www.flickr.com/photos/80038275@N00/32991397951",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "White House Chief Strategist Steve Bannon at CPAC 2017 February 24th 2017 by Michael Vadon",
+    "assetId": "2767e6e3-74a7-444e-b18a-fd4a36396a8f"
+  },
+  "video:Edit rhythm and pacing": {
+    "src": "/topics/video-39-edit-rhythm-and-pacing.jpg",
+    "alt": "Reference image for Edit rhythm and pacing: Samantha Harris",
+    "credit": "Eva Rinaldi Celebrity Photographer · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/58820009@N05/6999574157",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Samantha Harris",
+    "assetId": "754549d9-294d-413e-b354-5766b554a70d"
+  },
+  "video:Use J-cuts and L-cuts": {
+    "src": "/topics/video-40-use-j-cuts-and-l-cuts.webp",
+    "alt": "Reference image for Use J-cuts and L-cuts: Orange",
+    "credit": "Incase. · BY 2.0",
+    "source": "https://www.flickr.com/photos/62021300@N00/8678882316",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Orange",
+    "assetId": "726abe74-5d06-4824-954d-99b8cde3a0ff"
+  },
+  "video:Documentary edit and factual integrity": {
+    "src": "/topics/video-41-documentary-edit-and-factual-integrity.jpg",
+    "alt": "Reference image for Documentary edit and factual integrity: at the beautiful Compton Community Organic Garden fundraiser luncheon and screening of Can You Dig This? Doc film #fooddesert #filmmaking #documentary #docfilm #gardening #urbangardening #urbanfarming #metrocpc",
+    "credit": "danboarder · BY 2.0",
+    "source": "https://www.flickr.com/photos/41894167721@N01/22397142654",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "at the beautiful Compton Community Organic Garden fundraiser luncheon and screening of Can You Dig This? Doc film #fooddesert #filmmaking #documentary #docfilm #gardening #urbangardening #urbanfarming #metrocpc",
+    "assetId": "9f9aec76-7c2c-47ec-91e4-1a122c5c554f"
+  },
+  "video:Captions and accessible delivery": {
+    "src": "/topics/video-42-captions-and-accessible-delivery.jpg",
+    "alt": "Reference image for Captions and accessible delivery: Best use of captions I’ve ever seen! Deaf filmmaker Alison O’Daniel’s wondrous first feature The Tuba Thieves is loosely framed around a series of real-life tuba thefts in SoCal and expands outward into the nuanced experiences of sound, accessibility, lif",
+    "credit": "veritatem · BY 2.0",
+    "source": "https://www.flickr.com/photos/66722164@N00/52648129473",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Best use of captions I’ve ever seen! Deaf filmmaker Alison O’Daniel’s wondrous first feature The Tuba Thieves is loosely framed around a series of real-life tuba thefts in SoCal and expands outward into the nuanced experiences of sound, accessibility, lif",
+    "assetId": "3aa6d8d0-d4f6-4b98-a9b0-6599a931ef0d"
+  },
+  "video:Export a master and delivery copies": {
+    "src": "/topics/video-43-export-a-master-and-delivery-copies.jpg",
+    "alt": "Reference image for Export a master and delivery copies: Eva Aridjis, Master Filmmaker",
+    "credit": "Po'Jay · BY 2.0",
+    "source": "https://www.flickr.com/photos/10314340@N00/2862035794",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Eva Aridjis, Master Filmmaker",
+    "assetId": "bc55b0d4-5265-4488-ac11-cbcd323823b1"
+  },
+  "video:Quality-control the final file": {
+    "src": "/topics/video-44-quality-control-the-final-file.jpg",
+    "alt": "Reference image for Quality-control the final file: DSLR Video rig",
+    "credit": "Sebastiaan ter Burg · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/31013861@N00/8683992232",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "DSLR Video rig",
+    "assetId": "9e3a2bcc-308b-431a-a48a-4b989df3ce26"
+  },
+  "drawing:Train confident lines": {
+    "src": "/topics/drawing-01-train-confident-lines.jpg",
+    "alt": "Reference image for Train confident lines: Shriya",
+    "credit": "JamesKidsArts · BY 2.0",
+    "source": "https://www.flickr.com/photos/18167568@N05/2390627071",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Shriya",
+    "assetId": "004242bf-93be-4505-9b88-97d5b5c129ae"
+  },
+  "drawing:See and simplify shapes": {
+    "src": "/topics/drawing-02-see-and-simplify-shapes.jpg",
+    "alt": "Reference image for See and simplify shapes: Construction of Dials (1809) from the book by John Wilkes (1725-1797), time measurement chart shown in geometric charts and shapes. Digitally enhanced from our own original chromolithograph.",
+    "credit": "Free Public Domain Illustrations by rawpixel · BY 2.0",
+    "source": "https://www.flickr.com/photos/153584064@N07/29510233708",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Construction of Dials (1809) from the book by John Wilkes (1725-1797), time measurement chart shown in geometric charts and shapes. Digitally enhanced from our own original chromolithograph.",
+    "assetId": "916d707d-a13d-4d91-831a-fef23da6b041"
+  },
+  "drawing:Measure proportion by comparison": {
+    "src": "/topics/drawing-03-measure-proportion-by-comparison.jpg",
+    "alt": "Reference image for Measure proportion by comparison: 7 Measures of Quality in Online Learning",
+    "credit": "giulia.forsythe · CC0 1.0",
+    "source": "https://www.flickr.com/photos/59217476@N00/10164585803",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "7 Measures of Quality in Online Learning",
+    "assetId": "68129386-bf1f-41bb-9975-0cc9d0e5b7c5"
+  },
+  "drawing:Control ellipses in space": {
+    "src": "/topics/drawing-04-control-ellipses-in-space.jpg",
+    "alt": "Reference image for Control ellipses in space: 1004053",
+    "credit": "Biblioteca Rector Machado y Nuñez · PDM 1.0",
+    "source": "https://www.flickr.com/photos/37667416@N04/4030994509",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "assetTitle": "1004053",
+    "assetId": "e1279e2a-9b15-42e1-bc91-91342638b3cb"
+  },
+  "drawing:Construct objects from simple forms": {
+    "src": "/topics/drawing-05-construct-objects-from-simple-forms.jpg",
+    "alt": "Reference image for Construct objects from simple forms: Aquarium or terrarium, Rustic",
+    "credit": "Unknown creator · CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/aq421e53793-cb50-449e-ad5c-6cf8ada9d2ee",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "Aquarium or terrarium, Rustic",
+    "assetId": "76c2b46f-4195-4184-9d85-b21e1a2da3d7"
+  },
+  "drawing:One-point perspective": {
+    "src": "/topics/drawing-06-one-point-perspective.jpg",
+    "alt": "Reference image for One-point perspective: Learning to draw one point perspective.",
+    "credit": "@DrGarcia · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/62986017@N03/19489435051",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Learning to draw one point perspective.",
+    "assetId": "b6fdbbe3-15eb-4765-9d6b-0fb182fa0e2c"
+  },
+  "drawing:Two-point perspective": {
+    "src": "/topics/drawing-07-two-point-perspective.jpg",
+    "alt": "Reference image for Two-point perspective: Two point perspective, first try #drawing meh",
+    "credit": "@DrGarcia · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/62986017@N03/20907330422",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Two point perspective, first try #drawing meh",
+    "assetId": "a50d9ed4-0328-4f72-aba8-2c78e6159038"
+  },
+  "drawing:Construct a room interior": {
+    "src": "/topics/drawing-08-construct-a-room-interior.jpg",
+    "alt": "Reference image for Construct a room interior: Wimpole Estate (NT) 12-05-2012",
+    "credit": "Karen Roe · BY 2.0",
+    "source": "https://www.flickr.com/photos/28752865@N08/7857569342",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Wimpole Estate (NT) 12-05-2012",
+    "assetId": "46101c01-2ff6-45fd-b51d-87e2266ef2a8"
+  },
+  "drawing:Separate light from shadow": {
+    "src": "/topics/drawing-09-separate-light-from-shadow.jpg",
+    "alt": "Reference image for Separate light from shadow: Chasing The Sun",
+    "credit": "Black_Claw · BY 2.0",
+    "source": "https://www.flickr.com/photos/24833567@N03/6031688621",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Chasing The Sun",
+    "assetId": "60147a43-dc3f-484d-b9c4-99495de8cfca"
+  },
+  "drawing:Shade form, not symbols": {
+    "src": "/topics/drawing-10-shade-form-not-symbols.jpg",
+    "alt": "Reference image for Shade form, not symbols: “Christian Woodland” - by Rob Olivera.",
+    "credit": "Rob Olivera · BY 2.0",
+    "source": "https://www.flickr.com/photos/190269253@N07/53844714058",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "“Christian Woodland” - by Rob Olivera.",
+    "assetId": "20a64915-df80-4091-a6bd-3ee3fd5f133d"
+  },
+  "drawing:Still life in three values": {
+    "src": "/topics/drawing-11-still-life-in-three-values.jpg",
+    "alt": "Reference image for Still life in three values: Time is Money",
+    "credit": "Olivia Alcock · BY 2.0",
+    "source": "https://www.flickr.com/photos/74618217@N02/8179852279",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Time is Money",
+    "assetId": "0ed850b9-167c-45af-9a68-1b494281cea3"
+  },
+  "drawing:Block in the human figure": {
+    "src": "/topics/drawing-12-block-in-the-human-figure.jpg",
+    "alt": "Reference image for Block in the human figure: The Portage Sleigh on a Lumber Road, for 'Antoine's Moose-Yard,' for 'Harper's New Monthly Magazine,' October 1890",
+    "credit": "Frederic Remington · CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/385572",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "The Portage Sleigh on a Lumber Road, for 'Antoine's Moose-Yard,' for 'Harper's New Monthly Magazine,' October 1890",
+    "assetId": "5fff3a24-cb88-424f-9fca-e121cc7d34a2"
+  },
+  "drawing:Gesture drawing in 60 seconds": {
+    "src": "/topics/drawing-13-gesture-drawing-in-60-seconds.jpg",
+    "alt": "Reference image for Gesture drawing in 60 seconds: Gesture Drawing",
+    "credit": "Dave Kleinschmidt · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/93085601@N00/19254672",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Gesture Drawing",
+    "assetId": "921c47b7-0042-41cd-90aa-fae1db012acc"
+  },
+  "drawing:Portrait construction basics": {
+    "src": "/topics/drawing-14-portrait-construction-basics.jpg",
+    "alt": "Reference image for Portrait construction basics: Drawings Portrait Engraving Man",
+    "credit": "themet · CC0 1.0",
+    "source": "https://www.rawpixel.com/image/8126190/drawings-for-portrait-engraving-man",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "Drawings Portrait Engraving Man",
+    "assetId": "ed28a3f4-1967-4a92-9a61-ed73451e595c"
+  },
+  "drawing:Edge control and focal points": {
+    "src": "/topics/drawing-15-edge-control-and-focal-points.jpg",
+    "alt": "Reference image for Edge control and focal points: mirror's edge (original size raccomanded)",
+    "credit": "tommy the pariah[away] · BY 2.0",
+    "source": "https://www.flickr.com/photos/25045966@N05/3179329819",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "mirror's edge (original size raccomanded)",
+    "assetId": "331ec0c6-1e91-4037-b0f1-906c94745201"
+  },
+  "drawing:Design a useful practice session": {
+    "src": "/topics/drawing-16-design-a-useful-practice-session.jpg",
+    "alt": "Reference image for Design a useful practice session: Caves and Karsts",
+    "credit": "BLM Oregon & Washington · BY 2.0",
+    "source": "https://www.flickr.com/photos/50169152@N06/16904950419",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Caves and Karsts",
+    "assetId": "b647bf29-7b53-4267-bac1-747751d3ae0d"
+  },
+  "drawing:Build a finished illustration": {
+    "src": "/topics/drawing-17-build-a-finished-illustration.jpg",
+    "alt": "Reference image for Build a finished illustration: Craigdarroch Castle",
+    "credit": "Kyla Duhamel · BY 2.0",
+    "source": "https://www.flickr.com/photos/31119510@N06/3670585885",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Craigdarroch Castle",
+    "assetId": "52939923-9e7b-446b-b166-0a1aae0a8c34"
+  },
+  "drawing:Choose and control drawing materials": {
+    "src": "/topics/drawing-18-choose-and-control-drawing-materials.jpg",
+    "alt": "Reference image for Choose and control drawing materials: Punt for St. Helena - Vessels, Utility Punts",
+    "credit": "Queensland State Archives · PDM 1.0",
+    "source": "https://www.flickr.com/photos/60455048@N02/41814345142",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "assetTitle": "Punt for St. Helena - Vessels, Utility Punts",
+    "assetId": "b16e7dbc-5e05-4989-ae76-c0f39fde416b"
+  },
+  "drawing:Contour, cross-contour, and blind contour": {
+    "src": "/topics/drawing-19-contour-cross-contour-and-blind-contour.jpg",
+    "alt": "Reference image for Contour, cross-contour, and blind contour: Pose Combo Detail",
+    "credit": "eric dickman · BY 2.0",
+    "source": "https://www.flickr.com/photos/27341692@N00/1367783193",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Pose Combo Detail",
+    "assetId": "45193ae7-1130-4854-a8f9-c5ba2d9ffbb4"
+  },
+  "drawing:Use negative space to correct proportion": {
+    "src": "/topics/drawing-20-use-negative-space-to-correct-proportion.jpg",
+    "alt": "Reference image for Use negative space to correct proportion: Positive/Negative Space Drawing",
+    "credit": "iBjorn · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/93378328@N00/331161081",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Positive/Negative Space Drawing",
+    "assetId": "e2d9bfcf-6d9c-40a3-948b-71c318ac0784"
+  },
+  "drawing:Compose with thumbnails": {
+    "src": "/topics/drawing-21-compose-with-thumbnails.jpg",
+    "alt": "Reference image for Compose with thumbnails: Child of the Universe (DJ QUADS) [WWW.ETOILE.APP]05657",
+    "credit": "eXploration Etoile · BY 2.0",
+    "source": "https://www.flickr.com/photos/156182786@N06/52299896340",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Child of the Universe (DJ QUADS) [WWW.ETOILE.APP]05657",
+    "assetId": "637beb61-49ec-44ea-849e-40319edd9205"
+  },
+  "drawing:Draw from observation, memory, and imagination": {
+    "src": "/topics/drawing-22-draw-from-observation-memory-and-imagination.jpg",
+    "alt": "Reference image for Draw from observation, memory, and imagination: Art in Embassies - Nathan Huff, Negotiating Place, 2011",
+    "credit": "US Embassy New Zealand · PDM 1.0",
+    "source": "https://www.flickr.com/photos/46907600@N02/6071069590",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "assetTitle": "Art in Embassies - Nathan Huff, Negotiating Place, 2011",
+    "assetId": "7597d647-3f59-4d6a-acab-105fffa023de"
+  },
+  "drawing:Wrap cross-contours around form": {
+    "src": "/topics/drawing-23-wrap-cross-contours-around-form.jpg",
+    "alt": "Reference image for Wrap cross-contours around form: cross contour half-eaten fruit",
+    "credit": "eeekkgirl · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/36879931@N04/6849679315",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "cross contour half-eaten fruit",
+    "assetId": "dd83fb50-8057-467e-9427-19f41aa8f12e"
+  },
+  "drawing:Intersect and combine forms": {
+    "src": "/topics/drawing-24-intersect-and-combine-forms.jpg",
+    "alt": "Reference image for Intersect and combine forms: Fourteenth Street, NW between Irving and Park (demolished)",
+    "credit": "rockcreek · BY 2.0",
+    "source": "https://www.flickr.com/photos/57668330@N00/592017930",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Fourteenth Street, NW between Irving and Park (demolished)",
+    "assetId": "732ced1a-8d60-4d37-b230-cd09aae85fb1"
+  },
+  "drawing:Design objects from primitives": {
+    "src": "/topics/drawing-25-design-objects-from-primitives.jpg",
+    "alt": "Reference image for Design objects from primitives: La Balsa - Gabriel Salas Recollects Part Two",
+    "credit": "Queensland State Archives · PDM 1.0",
+    "source": "https://www.flickr.com/photos/60455048@N02/29237753104",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "assetTitle": "La Balsa - Gabriel Salas Recollects Part Two",
+    "assetId": "35341188-08c5-406b-9927-db6bb17b2b3d"
+  },
+  "drawing:Texture follows material and form": {
+    "src": "/topics/drawing-26-texture-follows-material-and-form.jpg",
+    "alt": "Reference image for Texture follows material and form: 516 - Travertine Stone Texture",
+    "credit": "Patrick Hoesly · BY 2.0",
+    "source": "https://www.flickr.com/photos/60057912@N00/4304613388",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "516 - Travertine Stone Texture",
+    "assetId": "4cefa3fa-5dbb-42e0-9ec4-e9e77d3310cd"
+  },
+  "drawing:Rotate boxes in perspective": {
+    "src": "/topics/drawing-27-rotate-boxes-in-perspective.jpg",
+    "alt": "Reference image for Rotate boxes in perspective: McGill Cash Register Patent Model",
+    "credit": "McGill, William C. · CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/ng49ca746a5-3701-704b-e053-15f76fa0b4fa",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "McGill Cash Register Patent Model",
+    "assetId": "b2ab5e51-cae1-426b-b8c0-31522f8e0be1"
+  },
+  "drawing:Three-point perspective": {
+    "src": "/topics/drawing-28-three-point-perspective.jpg",
+    "alt": "Reference image for Three-point perspective: 'Falling' version 2 with three point perspective. #drawing #draw #picture #artist #sketch #sketchbook #artsy #creative #instaartist #graphic #graphics #artoftheday #365project #comics #perspective #falling",
+    "credit": "Gideon Burton · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/33895652@N04/14453113451",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "'Falling' version 2 with three point perspective. #drawing #draw #picture #artist #sketch #sketchbook #artsy #creative #instaartist #graphic #graphics #artoftheday #365project #comics #perspective #falling",
+    "assetId": "eb580912-aa3a-4ce9-a022-becc5f2ff080"
+  },
+  "drawing:Circles, cylinders, and wheels in perspective": {
+    "src": "/topics/drawing-29-circles-cylinders-and-wheels-in-perspective.jpg",
+    "alt": "Reference image for Circles, cylinders, and wheels in perspective: Klein & Poincaré models (TikZ)",
+    "credit": "Dmitry Djouce · BY 2.0",
+    "source": "https://www.flickr.com/photos/46721940@N00/2548960134",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Klein & Poincaré models (TikZ)",
+    "assetId": "8fff4e45-2fa2-4391-9988-b491522e347e"
+  },
+  "drawing:Scale figures and objects in a scene": {
+    "src": "/topics/drawing-30-scale-figures-and-objects-in-a-scene.jpg",
+    "alt": "Reference image for Scale figures and objects in a scene: Design for a Painted Porcelain Plate, Les Fromages (Cheeses) for the Service des Objets de Dessert (Dessert Service)",
+    "credit": "Jean Charles Develly, French, 1783 - 1849 · CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/191004",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "Design for a Painted Porcelain Plate, Les Fromages (Cheeses) for the Service des Objets de Dessert (Dessert Service)",
+    "assetId": "1a6d3d8c-53ee-4476-9205-3864a4df4955"
+  },
+  "drawing:Atmospheric perspective and depth": {
+    "src": "/topics/drawing-31-atmospheric-perspective-and-depth.jpg",
+    "alt": "Reference image for Atmospheric perspective and depth: blue",
+    "credit": "dalecruse · BY 2.0",
+    "source": "https://www.flickr.com/photos/91873384@N04/54303923210",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "blue",
+    "assetId": "54156b33-40a6-4d97-a843-8a67ded281e7"
+  },
+  "drawing:Build a value scale": {
+    "src": "/topics/drawing-32-build-a-value-scale.jpg",
+    "alt": "Reference image for Build a value scale: Hardware on 17th",
+    "credit": "dalecruse · BY 2.0",
+    "source": "https://www.flickr.com/photos/91873384@N04/54480914671",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Hardware on 17th",
+    "assetId": "8ced7f3b-25f8-445e-96ab-3c6608813a29"
+  },
+  "drawing:Construct cast shadows": {
+    "src": "/topics/drawing-33-construct-cast-shadows.jpg",
+    "alt": "Reference image for Construct cast shadows: Vaillancourt Fountain",
+    "credit": "dalecruse · BY 2.0",
+    "source": "https://www.flickr.com/photos/91873384@N04/54073931814",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Vaillancourt Fountain",
+    "assetId": "b10d45dd-cba1-42f2-a2bd-184416068625"
+  },
+  "drawing:Render matte, glossy, and translucent materials": {
+    "src": "/topics/drawing-34-render-matte-glossy-and-translucent-materials.jpg",
+    "alt": "Reference image for Render matte, glossy, and translucent materials: Classroom Materials",
+    "credit": "Lyn Lomasi · BY 2.0",
+    "source": "https://www.flickr.com/photos/61350948@N03/7956993044",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Classroom Materials",
+    "assetId": "12b17ca8-a379-41e8-a220-6c05b3b99cce"
+  },
+  "drawing:Color fundamentals for drawing and painting": {
+    "src": "/topics/drawing-35-color-fundamentals-for-drawing-and-painting.jpg",
+    "alt": "Reference image for Color fundamentals for drawing and painting: Piet Mondrian's View from the Dunes with Beach and Piers, Domburg (1909) famous painting. Original from Wikimedia Commons. Digitally enhanced by rawpixel.",
+    "credit": "Free Public Domain Illustrations by rawpixel · BY 2.0",
+    "source": "https://www.flickr.com/photos/153584064@N07/51912869833",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Piet Mondrian's View from the Dunes with Beach and Piers, Domburg (1909) famous painting. Original from Wikimedia Commons. Digitally enhanced by rawpixel.",
+    "assetId": "0019f33e-4d4c-4cd4-b5b2-170e2dca5a14"
+  },
+  "drawing:Figure gesture: action before anatomy": {
+    "src": "/topics/drawing-36-figure-gesture-action-before-anatomy.jpg",
+    "alt": "Reference image for Figure gesture: action before anatomy: Naked woman posing sensually, vintage erotic art. Nude Woman by George Wesley Bellows, American. Original from Yale University Art Gallery. Digitally enhanced by rawpixel.",
+    "credit": "Free Public Domain Illustrations by rawpixel · BY 2.0",
+    "source": "https://www.flickr.com/photos/153584064@N07/52228767231",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Naked woman posing sensually, vintage erotic art. Nude Woman by George Wesley Bellows, American. Original from Yale University Art Gallery. Digitally enhanced by rawpixel.",
+    "assetId": "1c008b25-e367-46c1-8a03-376d4f36775d"
+  },
+  "drawing:Figure landmarks and proportion": {
+    "src": "/topics/drawing-37-figure-landmarks-and-proportion.jpg",
+    "alt": "Reference image for Figure landmarks and proportion: Triumph or agony sketch 'figure drawing' figure hand pencil",
+    "credit": "quinn.anya · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/53326337@N00/4570292760",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "Triumph or agony sketch 'figure drawing' figure hand pencil",
+    "assetId": "efc0de42-a5fc-4e6d-8213-f567c5193f22"
+  },
+  "drawing:Build the torso, pelvis, and limbs": {
+    "src": "/topics/drawing-38-build-the-torso-pelvis-and-limbs.jpg",
+    "alt": "Reference image for Build the torso, pelvis, and limbs: The Orestes and Pylades group (also known as San Ildefonso Group), around 10 BC, found in Rome, Museo del Prado, Madrid",
+    "credit": "Following Hadrian · BY-SA 2.0",
+    "source": "https://www.flickr.com/photos/41523983@N08/16607182609",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "assetTitle": "The Orestes and Pylades group (also known as San Ildefonso Group), around 10 BC, found in Rome, Museo del Prado, Madrid",
+    "assetId": "966a7f83-0b5e-4926-b07d-9b2e4d92810b"
+  },
+  "drawing:Draw hands and feet structurally": {
+    "src": "/topics/drawing-39-draw-hands-and-feet-structurally.jpg",
+    "alt": "Reference image for Draw hands and feet structurally: standing écorché figure, showing bone",
+    "credit": "Unknown creator · CC0 1.0",
+    "source": "https://www.rawpixel.com/image/13974763/image-cartoon-hands-person",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetTitle": "standing écorché figure, showing bone",
+    "assetId": "86f901e5-cdd9-4875-a4c7-2b2aafaa3931"
+  },
+  "drawing:Draw clothing over the body": {
+    "src": "/topics/drawing-40-draw-clothing-over-the-body.jpg",
+    "alt": "Reference image for Draw clothing over the body: A sign in chalk along the trail to Bellingham's 2018 WNBR ride that is now a piece of history",
+    "credit": "theslowlane · BY 2.0",
+    "source": "https://www.flickr.com/photos/90536753@N00/41684082135",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "A sign in chalk along the trail to Bellingham's 2018 WNBR ride that is now a piece of history",
+    "assetId": "8771771e-7b9c-4be2-81d3-773f74733335"
+  },
+  "drawing:Build a visual reference library": {
+    "src": "/topics/drawing-41-build-a-visual-reference-library.jpg",
+    "alt": "Reference image for Build a visual reference library: Herd of Sheffield 2016 – 48. The Beat Goes On",
+    "credit": "Karen Roe · BY 2.0",
+    "source": "https://www.flickr.com/photos/28752865@N08/32591172115",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Herd of Sheffield 2016 – 48. The Beat Goes On",
+    "assetId": "cc4261cd-c177-4fd9-b289-1e5e13fe5be4"
+  },
+  "drawing:Give and use critique": {
+    "src": "/topics/drawing-42-give-and-use-critique.jpg",
+    "alt": "Reference image for Give and use critique: Meghan and Adrian",
+    "credit": "flossyflotsam · BY 2.0",
+    "source": "https://www.flickr.com/photos/8260474@N07/7583226014",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "Meghan and Adrian",
+    "assetId": "4202d9fe-c248-49b5-8b4d-a1b05c1338fa"
+  },
+  "drawing:Ink with deliberate shapes": {
+    "src": "/topics/drawing-43-ink-with-deliberate-shapes.jpg",
+    "alt": "Reference image for Ink with deliberate shapes: handmade artist books examples artists book ideas famous types sketch drawings ink on paper sketches drawing Watercolor Markers raphael perez",
+    "credit": "Raphael Perez Israeli Artist · BY 2.0",
+    "source": "https://www.flickr.com/photos/99581103@N06/43308799565",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "assetTitle": "handmade artist books examples artists book ideas famous types sketch drawings ink on paper sketches drawing Watercolor Markers raphael perez",
+    "assetId": "154f3312-bf19-4093-9b4f-96f251e65d32"
+  }
+}

@@ -15,6 +15,7 @@ import { videoScope } from '../../../video-curation';
 import { lessonSources } from '../../../lesson-sources';
 import { SafetyReference } from '../../../safety-reference';
 import { VisualLesson } from '../../../visual-lessons';
+import { TopicPreview } from '../../../topic-preview';
 
 type GuidePageProps = { params: Promise<{ subject: string; slug: string }> };
 
@@ -93,6 +94,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-primary"><BookOpen className="size-4" /><span>{entry.category}</span><span className="text-muted-foreground">·</span><span className="text-muted-foreground">{entry.kind}</span><span className="text-muted-foreground">·</span><span className="text-muted-foreground">{entry.level}</span></div>
               <h1>{entry.title}</h1>
               <p className="deep-guide-deck">{entry.summary}</p>
+              <TopicPreview subjectId={subjectId} entry={entry} hero />
               <div className="deep-guide-meta"><span><Clock3 className="size-4" /> About {guide.readingMinutes} min reading</span><span><Target className="size-4" /> {entry.time} practice</span><span>{guide.chapters.length} teaching chapters</span></div>
               <div className="lesson-stage-row"><Link className="primary-link" href={`/practice/${subjectId}/${slug}`}>Practice mode</Link><Link className="secondary-link" href={'/references/'+subjectId}>Reference desk</Link><Link className="secondary-link" href={'/journal?lesson='+encodeURIComponent(lessonKey)}>Private journal + photos</Link></div>
             </header>
