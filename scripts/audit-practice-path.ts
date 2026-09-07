@@ -31,6 +31,19 @@ const safetySensitiveArcs = new Set([
   'Hosting, service timing, and recovery planning',
   'Final capstone: develop, document, serve, critique, revise, and repeat a signature menu',
 ]);
+const deepLabArcs = new Set([
+  'Sautéing vegetables without steaming',
+  'Roasting vegetables evenly',
+  'Grains by absorption',
+  'Lentils and beans',
+  'Pasta and simple sauces',
+  'Browning and searing',
+  'Protein doneness and resting',
+  'Stocks, broths, and soups',
+  'Emulsions and broken-sauce repair',
+  'Dough, hydration, and gluten',
+  'Baking structure',
+]);
 
 function requireValue(value: unknown, label: string) {
   if (
@@ -52,6 +65,12 @@ for (const level of cookingPracticePath.levels) {
     arcIds.add(arc.id);
     requireValue(arc.title, `${arc.id}: missing title`);
     requireValue(arc.outcome, `${arc.id}: missing outcome`);
+    if (deepLabArcs.has(arc.title) && arc.actions.length < 6)
+      errors.push(
+        `${arc.id}: common-food laboratory needs at least six actions.`,
+      );
+    if (arc.title === 'Egg Laboratory' && arc.actions.length < 8)
+      errors.push(`${arc.id}: Egg Laboratory needs at least eight actions.`);
     for (const action of arc.actions) {
       if (actionIds.has(action.id))
         errors.push(`Duplicate action ID: ${action.id}`);

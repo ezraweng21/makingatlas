@@ -1,3 +1,8 @@
+import {
+  deepPracticeExtras,
+  type DeepPracticeSeed,
+} from './practice-path-deep-data.ts';
+
 export type PracticeLevelId = 'beginner' | 'intermediate' | 'advanced';
 export type PracticeStatus = 'Practicing' | 'Ready' | 'Paused' | 'Revisit';
 export type SessionPace = 'short' | 'standard' | 'deep';
@@ -1686,7 +1691,9 @@ function standardAction(
     instruction,
     activeMinutes: seed.active ?? 30,
     passiveMinutes: seed.passive ?? 0,
-    equipment: seed.equipment,
+    equipment: Array.from(
+      new Set([...seed.equipment, 'digital scale', 'timer', 'practice notes']),
+    ),
     ingredients: seed.ingredients,
     repetitions: capstone
       ? {
@@ -1807,6 +1814,41 @@ function eggAction(
   };
 }
 
+function deepPracticeAction(
+  seed: ArcSeed,
+  arcNumber: number,
+  item: DeepPracticeSeed,
+  index: number,
+): PracticeAction {
+  const title = item.title;
+  return {
+    id: `cooking-${String(arcNumber).padStart(2, '0')}-${index + 4}-${slug(title)}`,
+    phase:
+      index % 3 === 0 ? 'Vary' : index % 3 === 1 ? 'Compare' : 'Demonstrate',
+    title,
+    instruction: `${item.task}. Keep a side-by-side record and change only ${item.variable}.`,
+    activeMinutes: item.active,
+    passiveMinutes: item.passive ?? 0,
+    equipment: Array.from(
+      new Set([...seed.equipment, 'digital scale', 'timer', 'practice notes']),
+    ),
+    ingredients: item.ingredients,
+    repetitions: {
+      minimum: item.repetitions[0],
+      maximum: item.repetitions[1],
+      note: `Complete the named comparison, then repeat until the result is intentional; ${item.repetitions[0]}–${item.repetitions[1]} focused attempts are suggested, not required.`,
+    },
+    sensoryCues: item.cues,
+    variable: item.variable,
+    commonFailure: item.failure,
+    correction: item.correction,
+    evidence: [{ label: 'Ready when', observation: item.evidence }],
+    lessonReferences: [seed.lesson],
+    variations: variations(seed, title),
+    safetyNotes: safetyNotes(seed),
+  };
+}
+
 const levelMeta: Record<PracticeLevelId, { title: string; purpose: string }> = {
   beginner: {
     title: 'Beginner',
@@ -1832,6 +1874,12 @@ const arcs = seeds.map((seed, index): SkillArc => {
     actions.push(
       ...eggExtras.map((item, i) => eggAction(seed, number, item, i)),
     );
+  else {
+    const extras = deepPracticeExtras.filter((item) => item.arc === seed.title);
+    actions.push(
+      ...extras.map((item, i) => deepPracticeAction(seed, number, item, i)),
+    );
+  }
   return {
     id: `cooking-arc-${String(number).padStart(2, '0')}-${slug(seed.title)}`,
     number,
