@@ -17,6 +17,7 @@ export type SavedAttempt = AttemptDraft & {
   id: string;
   lesson: string;
   created_at: string;
+  path_action_id?: string | null;
   images: EvidenceRecord[];
 };
 export function validDraft(value: unknown): value is AttemptDraft {

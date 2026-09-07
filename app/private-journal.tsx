@@ -78,7 +78,13 @@ async function prepareImage(file: File) {
     bitmap.close();
   }
 }
-export function CloudJournal({ lesson }: { lesson?: string }) {
+export function CloudJournal({
+  lesson,
+  pathAction,
+}: {
+  lesson?: string;
+  pathAction?: string;
+}) {
   const [attempts, setAttempts] = useState<SavedAttempt[]>([]),
     [draft, setDraft] = useState(blank),
     [busy, setBusy] = useState(false),
@@ -141,7 +147,7 @@ export function CloudJournal({ lesson }: { lesson?: string }) {
             'Content-Type': 'application/json',
             'x-atlas-request': '1',
           },
-          body: JSON.stringify({ ...draft, lesson }),
+          body: JSON.stringify({ ...draft, lesson, pathActionId: pathAction }),
         }),
       );
       saved = true;
@@ -238,6 +244,12 @@ export function CloudJournal({ lesson }: { lesson?: string }) {
       </div>
       {lesson && (
         <form className="attempt-form" onSubmit={save}>
+          {pathAction && (
+            <p className="practice-linked-note">
+              This detailed attempt will also count as evidence for the selected
+              Cooking Journey action.
+            </p>
+          )}
           {attemptFields.map((k) => (
             <label key={k}>
               {labels[k]}

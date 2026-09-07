@@ -10,6 +10,7 @@
     "build": "vinext build",
     "start": "wrangler dev --config dist/server/wrangler.json",
     "audit:topic-images": "node --experimental-strip-types scripts/audit-topic-images.ts",
+    "audit:practice-path": "node --experimental-strip-types scripts/audit-practice-path.ts",
     "lint": "oxlint",
     "format": "oxfmt"
   },

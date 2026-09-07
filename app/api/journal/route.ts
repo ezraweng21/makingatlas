@@ -7,6 +7,7 @@ import {
   readBoundedText,
 } from './helpers';
 import { validDraft } from '../../journal-contract';
+import { cookingActionIds, findCookingAction } from '../../practice-path-data';
 export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   const user = await identity();
@@ -20,13 +21,13 @@ export async function GET(request: Request) {
     const data = lesson
       ? await db
           .prepare(
-            'SELECT id, lesson, setup, prediction, change, result, next, created_at FROM attempts WHERE owner = ? AND lesson = ? ORDER BY created_at DESC LIMIT 100',
+            'SELECT id, lesson, setup, prediction, change, result, next, path_action_id, created_at FROM attempts WHERE owner = ? AND lesson = ? ORDER BY created_at DESC LIMIT 100',
           )
           .bind(user.userId, lesson)
           .all()
       : await db
           .prepare(
-            'SELECT id, lesson, setup, prediction, change, result, next, created_at FROM attempts WHERE owner = ? ORDER BY created_at DESC LIMIT 500',
+            'SELECT id, lesson, setup, prediction, change, result, next, path_action_id, created_at FROM attempts WHERE owner = ? ORDER BY created_at DESC LIMIT 500',
           )
           .bind(user.userId)
           .all();
@@ -61,7 +62,18 @@ export async function POST(request: Request) {
     if (text === null) return json({ error: 'Attempt is too large.' }, 413);
     const value = JSON.parse(text);
     const lesson = typeof value?.lesson === 'string' ? value.lesson : '';
-    if (!validDraft(value) || !validLesson(lesson))
+    const pathActionId =
+      typeof value?.pathActionId === 'string' ? value.pathActionId : null;
+    const linkedAction = pathActionId ? findCookingAction(pathActionId) : null;
+    if (
+      !validDraft(value) ||
+      !validLesson(lesson) ||
+      (pathActionId !== null &&
+        (!cookingActionIds.has(pathActionId) ||
+          !linkedAction?.lessonReferences.includes(
+            lesson.slice(lesson.indexOf(':') + 1),
+          )))
+    )
       return json(
         {
           error:
@@ -73,7 +85,7 @@ export async function POST(request: Request) {
       date = new Date().toISOString();
     const result = await database()
       .prepare(
-        'INSERT INTO attempts (id, owner, lesson, setup, prediction, change, result, next, created_at) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT count(*) FROM attempts WHERE owner = ?) < 500 AND (SELECT count(*) FROM attempts WHERE owner = ? AND lesson = ?) < 100',
+        'INSERT INTO attempts (id, owner, lesson, setup, prediction, change, result, next, path_action_id, created_at) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT count(*) FROM attempts WHERE owner = ?) < 500 AND (SELECT count(*) FROM attempts WHERE owner = ? AND lesson = ?) < 100',
       )
       .bind(
         id,
@@ -84,6 +96,7 @@ export async function POST(request: Request) {
         value.change,
         value.result,
         value.next,
+        pathActionId,
         date,
         user.userId,
         user.userId,
@@ -108,6 +121,7 @@ export async function POST(request: Request) {
           change: value.change,
           result: value.result,
           next: value.next,
+          path_action_id: pathActionId,
           created_at: date,
           images: [],
         },

@@ -8,6 +8,13 @@
       "when": 1788723347806,
       "tag": "0000_freezing_stranger",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1788796451220,
+      "tag": "0001_solid_captain_stacy",
+      "breakpoints": true
     }
   ]
 }
