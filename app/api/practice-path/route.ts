@@ -1,9 +1,12 @@
 import { database } from '../../../db';
 import {
-  cookingActionIds,
   type PracticeStatus,
   type SessionPace,
 } from '../../practice-path-data';
+import {
+  findPracticeAction,
+  validPracticeSubject,
+} from '../../practice-path-registry';
 import {
   identity,
   json,
@@ -20,16 +23,12 @@ const statuses = new Set<PracticeStatus>([
   'Revisit',
 ]);
 
-function validSubject(subject: string | null): subject is 'cooking' {
-  return subject === 'cooking';
-}
-
 export async function GET(request: Request) {
   const user = await identity();
   if (!user)
     return json({ error: 'Sign in to load saved practice progress.' }, 401);
   const subject = new URL(request.url).searchParams.get('subject');
-  if (!validSubject(subject))
+  if (!validPracticeSubject(subject))
     return json({ error: 'Unknown practice path.' }, 400);
   try {
     const db = database();
@@ -54,9 +53,9 @@ export async function GET(request: Request) {
         .all(),
       db
         .prepare(
-          'SELECT id, path_action_id, created_at FROM attempts WHERE owner = ? AND path_action_id IS NOT NULL ORDER BY created_at',
+          'SELECT id, path_action_id, created_at FROM attempts WHERE owner = ? AND path_action_id LIKE ? ORDER BY created_at',
         )
-        .bind(user.userId)
+        .bind(user.userId, `${subject}-%`)
         .all(),
     ]);
     return json({
@@ -82,7 +81,7 @@ export async function PATCH(request: Request) {
     const text = await readBoundedText(request, 10000);
     if (text === null) return json({ error: 'Update is too large.' }, 413);
     const value = JSON.parse(text);
-    if (value?.subject !== 'cooking')
+    if (!validPracticeSubject(value?.subject))
       return json({ error: 'Unknown practice path.' }, 400);
     const now = new Date().toISOString();
     if (typeof value.pace === 'string') {
@@ -92,13 +91,13 @@ export async function PATCH(request: Request) {
         .prepare(
           'INSERT INTO practice_path_settings (owner, subject, pace, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(owner, subject) DO UPDATE SET pace = excluded.pace, updated_at = excluded.updated_at',
         )
-        .bind(user.userId, 'cooking', value.pace, now)
+        .bind(user.userId, value.subject, value.pace, now)
         .run();
       return json({ pace: value.pace });
     }
     if (
       typeof value.actionId !== 'string' ||
-      !cookingActionIds.has(value.actionId) ||
+      findPracticeAction(value.actionId)?.path.subject !== value.subject ||
       !statuses.has(value.status)
     )
       return json({ error: 'Unknown action or status.' }, 400);
@@ -115,7 +114,7 @@ export async function PATCH(request: Request) {
       )
       .bind(
         user.userId,
-        'cooking',
+        value.subject,
         value.actionId,
         value.status,
         reflection,

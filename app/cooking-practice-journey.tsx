@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
-  cookingPracticePath,
   type PracticeAction,
+  type PracticePath,
   type PracticeStatus,
   type SessionPace,
 } from './practice-path-data';
@@ -34,20 +34,18 @@ const paceMinutes: Record<SessionPace, number> = {
   standard: 50,
   deep: 90,
 };
-const allActions = cookingPracticePath.levels.flatMap((level) =>
-  level.arcs.flatMap((arc) => arc.actions),
-);
-
 async function data(response: Response) {
   const value = (await response.json()) as ServerState & { error?: string };
   if (!response.ok) throw new Error(value.error || 'Request failed.');
   return value;
 }
 
-export function CookingPracticeJourney({
+export function PracticeJourney({
+  path,
   signedIn,
   signInPath,
 }: {
+  path: PracticePath;
   signedIn: boolean;
   signInPath: string;
 }) {
@@ -58,11 +56,16 @@ export function CookingPracticeJourney({
   const [loading, setLoading] = useState(signedIn);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  const allActions = useMemo(
+    () =>
+      path.levels.flatMap((level) => level.arcs.flatMap((arc) => arc.actions)),
+    [path],
+  );
 
   useEffect(() => {
     if (!signedIn) return;
     let active = true;
-    fetch('/api/practice-path?subject=cooking', { cache: 'no-store' })
+    fetch(`/api/practice-path?subject=${path.subject}`, { cache: 'no-store' })
       .then(data)
       .then((value) => {
         if (!active) return;
@@ -80,7 +83,7 @@ export function CookingPracticeJourney({
     return () => {
       active = false;
     };
-  }, [signedIn]);
+  }, [signedIn, path.subject]);
 
   const counts = useMemo(() => {
     const result: Record<string, number> = {};
@@ -123,7 +126,7 @@ export function CookingPracticeJourney({
             'Content-Type': 'application/json',
             'x-atlas-request': '1',
           },
-          body: JSON.stringify({ subject: 'cooking', pace: value }),
+          body: JSON.stringify({ subject: path.subject, pace: value }),
         }),
       );
     } catch (reason) {
@@ -149,7 +152,7 @@ export function CookingPracticeJourney({
             'x-atlas-request': '1',
           },
           body: JSON.stringify({
-            subject: 'cooking',
+            subject: path.subject,
             actionId,
             status,
             reflection,
@@ -175,7 +178,7 @@ export function CookingPracticeJourney({
             'Content-Type': 'application/json',
             'x-atlas-request': '1',
           },
-          body: JSON.stringify({ subject: 'cooking', actionId }),
+          body: JSON.stringify({ subject: path.subject, actionId }),
         }),
       )) as unknown as { repetition: Repetition };
       setRepetitions((current) => [...current, response.repetition]);
@@ -295,8 +298,8 @@ export function CookingPracticeJourney({
           {error}
         </p>
       )}
-      <nav className="practice-level-nav" aria-label="Cooking practice levels">
-        {cookingPracticePath.levels.map((level) => (
+      <nav className="practice-level-nav" aria-label={`${path.title} levels`}>
+        {path.levels.map((level) => (
           <a key={level.id} href={`#practice-${level.id}`}>
             {level.title}
             <small>{level.arcs.length} arcs</small>
@@ -306,15 +309,20 @@ export function CookingPracticeJourney({
       <div className="practice-method">
         <strong>How every arc works</strong>
         <span>
-          Learn → Prepare → Cook → Compare → Repeat → Vary → Demonstrate →
-          Continue
+          {path.subject === 'cooking'
+            ? 'Learn → Prepare → Cook → Compare → Repeat → Vary → Demonstrate → Continue'
+            : path.subject === 'drawing'
+              ? 'Observe → Construct → Draw → Compare → Correct → Repeat → Transfer → Finish'
+              : path.subject === 'photography'
+                ? 'Predict → Set → Shoot → Compare → Select → Reshoot → Sequence → Present'
+                : 'Plan → Rehearse → Record → Review → Edit → Test → Revise → Deliver'}
         </span>
         <p>
           Ranges are guidance, never guarantees or gates. Mark yourself Ready
           below or above a range whenever your observable evidence supports it.
         </p>
       </div>
-      {cookingPracticePath.levels.map((level) => (
+      {path.levels.map((level) => (
         <section
           className="practice-level"
           id={`practice-${level.id}`}
@@ -377,6 +385,7 @@ export function CookingPracticeJourney({
                         onState={saveState}
                         onLog={log}
                         onUndo={undo}
+                        subject={path.subject}
                       />
                     ))}
                   </div>
@@ -401,6 +410,7 @@ function ActionCard({
   onState,
   onLog,
   onUndo,
+  subject,
 }: {
   action: PracticeAction;
   state?: ActionState;
@@ -412,12 +422,13 @@ function ActionCard({
   onState: (id: string, status: PracticeStatus, reflection: string) => void;
   onLog: (id: string) => void;
   onUndo: (id: string) => void;
+  subject: PracticePath['subject'];
 }) {
   const [reflection, setReflection] = useState(state?.reflection || '');
   useEffect(() => setReflection(state?.reflection || ''), [state?.reflection]);
   const status = state?.status || 'Practicing';
   const lesson = action.lessonReferences[0];
-  const journalUrl = `/journal?lesson=${encodeURIComponent(`cooking:${lesson}`)}&pathAction=${encodeURIComponent(action.id)}`;
+  const journalUrl = `/journal?lesson=${encodeURIComponent(`${subject}:${lesson}`)}&pathAction=${encodeURIComponent(action.id)}`;
   return (
     <article className="practice-action" id={action.id}>
       <header>
@@ -449,7 +460,9 @@ function ActionCard({
         <summary>Full setup, cues, corrections, and alternatives</summary>
         <div className="practice-detail-grid">
           <section>
-            <h4>Ingredients</h4>
+            <h4>
+              {subject === 'cooking' ? 'Ingredients' : 'Materials / subjects'}
+            </h4>
             <ul>
               {action.ingredients.map((item) => (
                 <li key={item}>{item}</li>
@@ -515,7 +528,7 @@ function ActionCard({
         <p className="practice-lessons">
           <strong>Encyclopedia:</strong>{' '}
           {action.lessonReferences.map((title) => (
-            <Link key={title} href={guideUrl('cooking', title)}>
+            <Link key={title} href={guideUrl(subject, title)}>
               {title} →
             </Link>
           ))}

@@ -6,7 +6,7 @@ import {
 } from '../chatgpt-auth';
 import { CloudJournal } from '../private-journal';
 import { validLesson } from '../api/journal/helpers';
-import { cookingActionIds } from '../practice-path-data';
+import { findPracticeAction } from '../practice-path-registry';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Private practice journal — Making Atlas',
@@ -24,8 +24,7 @@ export default async function JournalPage({
       : undefined;
   const pathAction =
     typeof query.pathAction === 'string' &&
-    cookingActionIds.has(query.pathAction) &&
-    lesson?.startsWith('cooking:')
+    findPracticeAction(query.pathAction)?.path.subject === lesson?.split(':')[0]
       ? query.pathAction
       : undefined;
   return <JournalAccount lesson={lesson} pathAction={pathAction} />;

@@ -11,6 +11,7 @@
     "start": "wrangler dev --config dist/server/wrangler.json",
     "audit:topic-images": "node --experimental-strip-types scripts/audit-topic-images.ts",
     "audit:practice-path": "node --experimental-strip-types scripts/audit-practice-path.ts",
+    "audit:creative-paths": "node --experimental-strip-types scripts/audit-creative-practice-paths.ts",
     "lint": "oxlint",
     "format": "oxfmt"
   },

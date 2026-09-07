@@ -1,5 +1,8 @@
 import { database } from '../../../../db';
-import { cookingActionIds } from '../../../practice-path-data';
+import {
+  findPracticeAction,
+  validPracticeSubject,
+} from '../../../practice-path-registry';
 import {
   identity,
   json,
@@ -18,9 +21,9 @@ export async function POST(request: Request) {
     if (text === null) return json({ error: 'Request is too large.' }, 413);
     const value = JSON.parse(text);
     if (
-      value?.subject !== 'cooking' ||
+      !validPracticeSubject(value?.subject) ||
       typeof value.actionId !== 'string' ||
-      !cookingActionIds.has(value.actionId)
+      findPracticeAction(value.actionId)?.path.subject !== value.subject
     )
       return json({ error: 'Unknown practice action.' }, 400);
     const id = crypto.randomUUID(),
@@ -29,7 +32,14 @@ export async function POST(request: Request) {
       .prepare(
         'INSERT INTO practice_repetitions (id, owner, subject, action_id, created_at) SELECT ?, ?, ?, ?, ? WHERE (SELECT count(*) FROM practice_repetitions WHERE owner = ?) < 10000',
       )
-      .bind(id, user.userId, 'cooking', value.actionId, createdAt, user.userId)
+      .bind(
+        id,
+        user.userId,
+        value.subject,
+        value.actionId,
+        createdAt,
+        user.userId,
+      )
       .run();
     if (!result.meta.changes)
       return json({ error: 'Practice log limit reached.' }, 409);

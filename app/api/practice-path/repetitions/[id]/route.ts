@@ -12,10 +12,8 @@ export async function DELETE(
     return json({ error: 'Request origin rejected.' }, 403);
   const { id } = await params;
   const result = await database()
-    .prepare(
-      'DELETE FROM practice_repetitions WHERE id = ? AND owner = ? AND subject = ?',
-    )
-    .bind(id, user.userId, 'cooking')
+    .prepare('DELETE FROM practice_repetitions WHERE id = ? AND owner = ?')
+    .bind(id, user.userId)
     .run();
   if (!result.meta.changes)
     return json({ error: 'Repetition not found.' }, 404);

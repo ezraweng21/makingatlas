@@ -14,7 +14,17 @@ export type SuggestedRepetitions = {
 };
 
 export type Variation = {
-  kind: 'Vegetarian' | 'Omnivore' | 'Budget' | 'Limited equipment';
+  kind:
+    | 'Vegetarian'
+    | 'Omnivore'
+    | 'Budget'
+    | 'Limited equipment'
+    | 'Traditional'
+    | 'Digital'
+    | 'Phone'
+    | 'Interchangeable-lens'
+    | 'Camera'
+    | 'Solo';
   instruction: string;
   parallelSkill?: boolean;
 };
@@ -70,7 +80,7 @@ export type PracticeLevel = {
 
 export type PracticePath = {
   id: string;
-  subject: 'cooking';
+  subject: 'cooking' | 'drawing' | 'photography' | 'video';
   title: string;
   description: string;
   levels: PracticeLevel[];

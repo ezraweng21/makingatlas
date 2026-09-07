@@ -7,7 +7,7 @@ import {
   readBoundedText,
 } from './helpers';
 import { validDraft } from '../../journal-contract';
-import { cookingActionIds, findCookingAction } from '../../practice-path-data';
+import { findPracticeAction } from '../../practice-path-registry';
 export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   const user = await identity();
@@ -64,13 +64,14 @@ export async function POST(request: Request) {
     const lesson = typeof value?.lesson === 'string' ? value.lesson : '';
     const pathActionId =
       typeof value?.pathActionId === 'string' ? value.pathActionId : null;
-    const linkedAction = pathActionId ? findCookingAction(pathActionId) : null;
+    const linkedAction = pathActionId ? findPracticeAction(pathActionId) : null;
     if (
       !validDraft(value) ||
       !validLesson(lesson) ||
       (pathActionId !== null &&
-        (!cookingActionIds.has(pathActionId) ||
-          !linkedAction?.lessonReferences.includes(
+        (!linkedAction ||
+          !lesson.startsWith(`${linkedAction.path.subject}:`) ||
+          !linkedAction.action.lessonReferences.includes(
             lesson.slice(lesson.indexOf(':') + 1),
           )))
     )
