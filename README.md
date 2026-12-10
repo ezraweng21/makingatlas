@@ -4,6 +4,10 @@ Making Atlas is a self-paced learning site for cooking, drawing, photography, an
 
 **[Explore Making Atlas on GitHub Pages](https://ezraweng21.github.io/makingatlas/)**
 
+## Why I built this
+
+I wanted to spend more of my free time making things. Cooking and photography were the hobbies I wanted to take further, and I also wanted to try drawing and making videos. I built Making Atlas to keep lessons, references, and practice exercises for all four in one place I could come back to.
+
 ## What you can do
 
 - Follow a guided path through one of four creative subjects.
