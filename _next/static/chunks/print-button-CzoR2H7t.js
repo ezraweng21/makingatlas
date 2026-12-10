@@ -1,0 +1,1 @@
+import{r as e}from"./framework-DBTpZQOv.js";import{t}from"./button-MW3ev3k2.js";var n=e();function r(){return(0,n.jsx)(t,{variant:`outline`,onClick:()=>window.print(),children:`Print / save as PDF`})}export{r as PrintButton};

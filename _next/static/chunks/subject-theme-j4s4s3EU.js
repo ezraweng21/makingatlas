@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-CSlTu637.js";import{i as t}from"./framework-DBTpZQOv.js";var n=e(t(),1);function r({subjectId:e}){return(0,n.useEffect)(()=>{document.documentElement.dataset.subject=e},[e]),null}export{r as SubjectTheme};
